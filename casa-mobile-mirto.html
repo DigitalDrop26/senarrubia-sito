@@ -53,46 +53,67 @@
         <h2 id="t-amb" data-righe>Com’è fatta</h2>
         <p class="sotto">La pianta e, ambiente per ambiente, cosa trovi.</p>
         <figure class="pianta appare" style="margin:0 0 18px" aria-label="Pianta schematica della casa mobile Mirto">
-          <svg viewBox="0 0 860 430" role="img" aria-labelledby="pianta-t">
-            <title id="pianta-t">Pianta della casa mobile Mirto: camera matrimoniale, bagno e WC in due ambienti separati da un disimpegno, soggiorno con cucina, cameretta, veranda</title>
+          <svg viewBox="0 0 860 470" role="img" aria-labelledby="pianta-t">
+            <title id="pianta-t">Pianta della casa mobile Mirto: camera matrimoniale, WC a parte, soggiorno con cucina, bagno con doccia, cameretta con due letti singoli, veranda in parte coperta</title>
             <defs><pattern id="tratteggio" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" style="fill:var(--se-bianco)"/><line x1="0" y1="0" x2="0" y2="10" style="stroke:var(--se-sabbia)" stroke-width="4"/></pattern></defs>
-            <!-- veranda: metà coperta (tratteggio), metà scoperta -->
-            <rect class="veranda" data-vano="5" x="370" y="330" width="470" height="84" rx="4"/>
-            <line x1="605" y1="334" x2="605" y2="410" class="arco"/>
-            <text class="etichetta-s" x="388" y="400">coperta</text><text class="etichetta-s" x="622" y="400">scoperta</text>
-            <rect class="arredo" x="690" y="350" width="70" height="40" rx="6"/>
-            <!-- ambienti -->
-            <rect class="vano" data-vano="2" x="20" y="30" width="230" height="300"/>
-            <rect class="vano" data-vano="4" x="250" y="30" width="120" height="115"/>
-            <rect class="vano vano--wc" data-vano="4" x="250" y="215" width="120" height="115"/>
-            <path class="vano" data-vano="1" d="M250 145 H370 V30 H640 V330 H370 V215 H250 Z"/>
-            <rect class="vano" data-vano="3" x="640" y="30" width="200" height="300"/>
-            <!-- porte (varchi bianchi) -->
-            <line class="porta-p" x1="250" y1="160" x2="250" y2="200"/>
-            <line class="porta-p" x1="285" y1="145" x2="335" y2="145"/>
-            <line class="porta-p" x1="285" y1="215" x2="335" y2="215"/>
-            <line class="porta-p" x1="640" y1="250" x2="640" y2="300"/>
-            <line class="porta-p" x1="470" y1="330" x2="540" y2="330"/>
-            <!-- arredi -->
-            <rect class="arredo" x="55" y="80" width="150" height="190" rx="8"/><rect class="arredo" x="65" y="90" width="58" height="30" rx="6"/><rect class="arredo" x="137" y="90" width="58" height="30" rx="6"/>
-            <rect class="arredo" x="262" y="42" width="50" height="50" rx="4"/><circle class="arredo" cx="345" cy="70" r="14"/>
-            <ellipse class="arredo" cx="310" cy="290" rx="18" ry="24"/><rect class="arredo" x="294" y="306" width="32" height="16" rx="3"/>
-            <rect class="arredo" x="390" y="40" width="230" height="44" rx="4"/><circle class="arredo" cx="430" cy="62" r="10"/><circle class="arredo" cx="460" cy="62" r="10"/>
-            <rect class="arredo" x="400" y="250" width="160" height="56" rx="10"/><rect class="arredo" x="470" y="140" width="80" height="60" rx="6"/>
-            <rect class="arredo" x="665" y="60" width="60" height="150" rx="6"/><rect class="arredo" x="755" y="60" width="60" height="150" rx="6"/>
-            <!-- numeri come nella lista «Com'è fatta» -->
+            <path class="veranda" data-vano="5" d="M20 316 H294 V413 H20 Z"/>
+            <path class="veranda veranda--scoperta" data-vano="5" d="M294 316 H840 V413 H294 Z"/>
+            <rect class="vano" data-vano="2" x="20" y="30" width="191" height="286"/>
+            <rect class="vano vano--wc" data-vano="4" x="211" y="30" width="75" height="163"/>
+            <path class="vano" data-vano="1" d="M211 193 H286 V30 H594 V316 H211 Z"/>
+            <rect class="vano" data-vano="4" x="594" y="30" width="246" height="110"/>
+            <rect class="vano" data-vano="3" x="594" y="140" width="246" height="176"/>
+            <line class="porta-p" x1="211" y1="205" x2="211" y2="262"/>
+            <line class="porta-p" x1="232" y1="193" x2="276" y2="193"/>
+            <line class="porta-p" x1="594" y1="96" x2="594" y2="128"/>
+            <line class="porta-p" x1="594" y1="178" x2="594" y2="246"/>
+            <line class="porta-p" x1="449" y1="316" x2="536" y2="316"/>
+            <rect class="arredo" x="44" y="40" width="142" height="177" rx="6"/>
+            <rect class="arredo" x="50" y="46" width="62" height="26" rx="5"/>
+            <rect class="arredo" x="118" y="46" width="62" height="26" rx="5"/>
+            <rect class="arredo" x="22" y="264" width="85" height="50" rx="4"/>
+            <rect class="arredo" x="225" y="40" width="38" height="43" rx="4"/>
+            <ellipse class="arredo" cx="248" cy="150" rx="13" ry="17"/>
+            <rect class="arredo" x="233" y="124" width="30" height="12" rx="3"/>
+            <rect class="arredo" x="289" y="34" width="227" height="58" rx="6"/>
+            <rect class="arredo" x="289" y="92" width="55" height="68" rx="6"/>
+            <rect class="arredo" x="354" y="135" width="133" height="68" rx="6"/>
+            <rect class="arredo" x="372" y="213" width="34" height="20" rx="3"/>
+            <rect class="arredo" x="435" y="213" width="34" height="20" rx="3"/>
+            <rect class="arredo" x="214" y="273" width="178" height="41" rx="4"/>
+            <circle class="arredo" cx="242" cy="283" r="7"/>
+            <circle class="arredo" cx="242" cy="305" r="7"/>
+            <circle class="arredo" cx="264" cy="283" r="7"/>
+            <circle class="arredo" cx="264" cy="305" r="7"/>
+            <rect class="arredo" x="330" y="280" width="50" height="28" rx="4"/>
+            <rect class="arredo" x="525" y="34" width="66" height="54" rx="4"/>
+            <rect class="arredo" x="607" y="40" width="57" height="38" rx="4"/>
+            <rect class="arredo" x="774" y="40" width="58" height="58" rx="4"/>
+            <rect class="arredo" x="631" y="155" width="181" height="76" rx="6"/>
+            <rect class="arredo" x="780" y="161" width="26" height="64" rx="5"/>
+            <rect class="arredo" x="631" y="236" width="181" height="76" rx="6"/>
+            <rect class="arredo" x="780" y="242" width="26" height="64" rx="5"/>
             <g class="etichette">
-              <circle class="num-p" cx="505" cy="110" r="15"/><text class="num-t" x="505" y="115">1</text><text class="etichetta" x="430" y="236">Soggiorno e cucina</text><text class="etichetta-s" x="430" y="322">divano letto</text>
-              <circle class="num-p" cx="135" cy="295" r="15"/><text class="num-t" x="135" y="300">2</text><text class="etichetta" x="40" y="58">Matrimoniale</text>
-              <circle class="num-p" cx="740" cy="250" r="15"/><text class="num-t" x="740" y="255">3</text><text class="etichetta" x="660" y="306">Cameretta</text>
-              <circle class="num-p" cx="310" cy="122" r="13"/><text class="num-t" x="310" y="127">4</text><text class="etichetta-s" x="262" y="22">doccia e lavabo</text>
-              <text class="etichetta" x="262" y="250">WC</text>
-              <circle class="num-p" cx="440" cy="372" r="13"/><text class="num-t" x="440" y="377">5</text><text class="etichetta" x="462" y="378">Veranda</text>
+            <circle class="num-p" cx="418" cy="292" r="15"/><text class="num-t" x="418" y="297">1</text>
+            <text class="etichetta" x="440" y="297">Soggiorno e cucina</text>
+            <circle class="num-p" cx="42" cy="244" r="15"/><text class="num-t" x="42" y="249">2</text>
+            <text class="etichetta" x="64" y="249">Matrimoniale</text>
+            <circle class="num-p" cx="248" cy="112" r="13"/><text class="num-t" x="248" y="117">4</text>
+            <text class="etichetta-s" x="238" y="184">WC</text>
+            <circle class="num-p" cx="614" cy="118" r="13"/><text class="num-t" x="614" y="123">4</text>
+            <text class="etichetta-s" x="634" y="123">doccia e lavabo</text>
+            <circle class="num-p" cx="652" cy="234" r="15"/><text class="num-t" x="652" y="239">3</text>
+            <text class="etichetta" x="674" y="239">Cameretta</text>
+            <circle class="num-p" cx="42" cy="366" r="15"/><text class="num-t" x="42" y="371">5</text>
+            <text class="etichetta" x="64" y="371">Veranda</text>
+            <text class="etichetta-s" x="64" y="392">coperta</text>
+            <text class="etichetta-s" x="600" y="372">scoperta</text>
+            <line class="linea-m" x1="20" y1="440" x2="840" y2="440"/><line class="linea-m" x1="20" y1="434" x2="20" y2="446"/><line class="linea-m" x1="840" y1="434" x2="840" y2="446"/><text class="misura" x="430" y="460" text-anchor="middle">8,60 × 3,00 M</text>
             </g>
           </svg>
           <figcaption>
-            <div class="pianta__evidenza"><svg class="ic" aria-hidden="true"><use href="assets/icone/sistemazione.svg#separato"/></svg><span><strong>WC separato dal bagno.</strong> Doccia e lavabo da una parte, WC dall’altra: due persone possono usarli insieme.</span></div>
-            <div class="pianta__legenda"><span><i style="background:var(--se-bianco)"></i>Ambienti</span><span><i style="background:color-mix(in srgb,var(--se-cielo) 18%,var(--se-bianco))"></i>WC indipendente</span><span><i style="background:repeating-linear-gradient(45deg,var(--se-sabbia) 0 3px,var(--se-bianco) 3px 6px)"></i>Veranda coperta</span><span>Tocca un ambiente per vedere cosa c’è</span><span class="nota-bozza">Pianta indicativa: da sostituire con quella del produttore</span></div>
+            <div class="pianta__evidenza"><svg class="ic" aria-hidden="true"><use href="assets/icone/sistemazione.svg#separato"/></svg><span><strong>WC separato dal bagno.</strong> Il WC è accanto alla camera matrimoniale, doccia e lavabo dall’altra parte della casa: due persone possono usarli insieme.</span></div>
+            <div class="pianta__legenda"><span><i style="background:var(--se-bianco)"></i>Ambienti</span><span><i style="background:color-mix(in srgb,var(--se-cielo) 18%,var(--se-bianco))"></i>WC indipendente</span><span><i style="background:repeating-linear-gradient(45deg,var(--se-sabbia) 0 3px,var(--se-bianco) 3px 6px)"></i>Veranda coperta</span><span><i style="background:var(--se-bianco);border-style:dashed"></i>Veranda scoperta</span><span>Tocca un ambiente per vedere cosa c’è</span><span>Schema indicativo, misure approssimate</span></div>
           </figcaption>
         </figure>
         <div class="ambienti">

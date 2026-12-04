@@ -35,6 +35,10 @@ Vietato (◆ p.15, 21): deformare, ruotare, spostare le parti, fondi fuori palet
 - **Tre stelle** — ritagliate dal pittogramma, 7 colori (derivato; ◆ p.27 le usa nell'insegna).
 - **Immagini profilo** — 5 versioni 1080×1080.
 - **Servizi** ◇ — 24 icone dalla legenda della mappa 2025 (parcheggio, piscina, casa mobile, area cani…).
+- **Servizi · integrazione 2026** — 16 icone disegnate nello stile della mappa per la pagina Servizi
+  (piatti di terra e di mare, pizza, vegetariano, sala climatizzata, colazione, panino, bibite, aperitivo,
+  prodotti base, frutta e verdura, carne, igiene, gelato, pizzetta, cocktail, Wi-Fi). Griglia 48, contorno 1,8,
+  palette delle icone mappa. Da `scripts/icone_servizi_nuove.py`, nella stessa cartella `icone/servizi/`.
 - **Raccolta differenziata** ◇ — 6 icone dal flyer 2025.
 - **Dotazioni** — 37 icone al tratto (persone, m², letti, aria condizionata, bagno, veranda…) + 8 d'interfaccia,
   disegnate per il sito nel nov 2026 (griglia 24, tratto 1,6, currentColor). Sprite `icone/dotazioni.svg`,

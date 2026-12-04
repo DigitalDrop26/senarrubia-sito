@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Schede alloggio della bozza V2, generate dallo stesso modello di casa-mobile-mirto.html.
 
-Mirto resta fatta a mano (ha la pianta disegnata). Le altre 6 si rigenerano con:
+Mirto resta fatta a mano. Le altre 6 si rigenerano con:
     python3 genera-schede.py
 Testi presi dalle schede del sito attuale (senarrubia.com/sistemazioni/…, 13/11/2026).
 Foto: la prima è quella ad alta risoluzione in assets/foto, le altre sono quelle
 ufficiali del motore MyGuestCare (850 px) in img/alloggi/<id>/: da sostituire con gli originali.
 """
 from pathlib import Path
+
+from piante import PIANTE  # piante ridisegnate dalle planimetrie del cliente (1/12/2026)
 
 QUI = Path(__file__).parent
 IC = 'assets/icone/sistemazione.svg'
@@ -24,6 +26,30 @@ def pill(n, t):
 # foto: (file, didascalia). 'h' = foto alta risoluzione in assets/foto, numero = img/alloggi/<id>/<n>.jpg
 # ambienti: (titolo, indice foto o None, [(icona, testo)])
 ALLOGGI = [
+    # Giglio (4/12/2026): testo del cliente, foto e pianta in «00. MATERIALE DA CLIENTE». Sono due case non
+    # identiche vendute come una sola tipologia: foto di entrambe. Ancora senza ID sul motore.
+    dict(
+        id='giglio', file='casa-mobile-giglio.html', tipo='Casa mobile', nome='Giglio', zona=300,
+        persone=4, mq='26 m²', camere=2, camere_sotto='camere',
+        quarto=('clima', 'Sì', 'aria condizionata'),
+        lead='Soggiorno con angolo cottura attrezzato, una camera matrimoniale e una cameretta con due letti singoli. Fuori, una veranda in parte coperta.',
+        desc='Casa mobile Giglio: 4 persone, due camere, aria condizionata e veranda semicoperta nella pineta di Arborea.',
+        hero='giglio', hero_dida='La casa mobile Giglio nella pineta',
+        foto=[(1, 'Soggiorno e angolo cottura'), (2, 'Il soggiorno, con la porta della camera'), (0, 'La veranda')],
+        ambienti=[
+            ('Soggiorno e cucina', 1, [('cucina', 'Angolo cottura attrezzato'), ('frigorifero', 'Frigorifero grande'), ('clima', 'Aria condizionata')]),
+            ('Camera matrimoniale', None, [('matrimoniale', 'Letto matrimoniale')]),
+            ('Cameretta', None, [('singolo', '2 letti singoli')]),
+            ('Bagno', None, [('doccia', 'Doccia e lavabo'), ('wc', 'WC')]),
+            ('Veranda', 'h', [('veranda', 'Semicoperta'), ('tavolo', 'Tavolo e sedie')]),
+        ],
+        dotazioni=dict(
+            cucina=[('cucina', 'Angolo cottura attrezzato'), ('frigorifero', 'Frigorifero grande'), ('stoviglie', 'Stoviglie per 4 persone')],
+            dormire=[('matrimoniale', 'Letto matrimoniale'), ('singolo', '2 letti singoli'), ('coperta', 'Cuscini e coperte')],
+            bagno=[('doccia', 'Doccia e lavabo'), ('wc', 'WC')],
+            fuori=[('clima', 'Aria condizionata'), ('veranda', 'Veranda semicoperta'), ('tavolo', 'Tavolo e sedie'), ('scopa', 'Kit pulizie')],
+        ),
+    ),
     dict(
         id='sunset-comfort', file='casa-mobile-sunset-comfort.html', tipo='Casa mobile', nome='Sunset Comfort',
         persone=5, mq='24 m²', camere=2, camere_sotto='camere, più letto a soppalco',
@@ -184,13 +210,44 @@ def scheda(a):
             <div><h3 data-n="{n}"><span class="num">{n}</span>{t}</h3>
               <ul>{''.join(pill(i, x) for i, x in voci)}</ul></div>
           </div>'''
-    ev = (f'\n        <div class="pianta__evidenza appare" style="margin:0 0 18px">{ic("separato")}<span>{a["evidenza"]}</span></div>'
+    ev = (f'\n            <div class="pianta__evidenza">{ic("separato")}<span>{a["evidenza"]}</span></div>'
           if a.get('evidenza') else '')
+    lodge = a['tipo'] == 'Tenda lodge'
+    leg = '<span><i style="background:var(--se-bianco)"></i>Ambienti</span>'
+    if a.get('evidenza'):
+        leg += '<span><i style="background:color-mix(in srgb,var(--se-cielo) 18%,var(--se-bianco))"></i>WC indipendente</span>'
+    if lodge:
+        leg += '<span><i style="background:repeating-linear-gradient(45deg,var(--se-sabbia) 0 3px,var(--se-bianco) 3px 6px)"></i>Pedana</span>'
+    leg += '<span>Tocca un ambiente per vedere cosa c’è</span><span>Schema indicativo dalla pianta del produttore</span>'
+    pianta = f'''
+        <figure class="pianta{' pianta--verticale' if lodge else ''} appare" style="margin:0 0 18px" aria-label="Pianta {art} {a['nome']}">
+          {PIANTE[a['id']]()}
+          <figcaption>{ev}
+            <div class="pianta__legenda">{leg}</div>
+          </figcaption>
+        </figure>'''
     d = a['dotazioni']
     dot = ''.join(f'<h3>{t}</h3><ul class="dotazioni-l">{"".join(pill(i, x) for i, x in d[k])}</ul>\n    '
                   for k, t in [('cucina', 'Cucina'), ('dormire', 'Dormire'), ('bagno', 'Bagno'), ('fuori', 'Casa e fuori')])
     fl = ',\n    '.join(f"['{src(a, f)}', '{c}']" for f, c in foto)
     qi, qs, qt = a['quarto']
+    # Stesse ancore di js/mappa.js (MAPPA.zone): l'ovale della scheda è centrato su x, y.
+    ancore = {100: (72.6, 55.5), 200: (58.8, 61.8), 300: (37.8, 58), 400: (61.2, 32.5)}
+    dove = {
+        100: 'Sul lato dello stagno, dove si fa colazione con i fenicotteri.',
+        200: 'Al centro del campeggio, all’ombra della pineta.',
+        300: 'Verso il mare, la più vicina a piscina e spiaggia.',
+        400: 'Vicino al parcheggio interno e all’ingresso del campeggio.',
+    }
+    zona = a.get('zona')
+    if zona:
+        x, y = ancore[zona]
+        pin = f'<span class="zona-pin" style="left:{x}%;top:{y}%"></span>'
+        alt_mappa = 'Mappa del campeggio con la zona della casa mobile'
+        nota_zona = f'<p style="margin:14px 0 0">Zona {zona}. {dove[zona]}</p>\n            <p style="margin:8px 0 0"><span class="nota-bozza">Distanze da avere dalla struttura</span></p>'
+    else:
+        pin, alt_mappa = '', 'Mappa del campeggio'
+        nota_zona = '<p style="margin:14px 0 0"><span class="nota-bozza">Zona e distanze da avere dalla struttura</span></p>'
     return f'''<!doctype html>
 <html lang="it">
 <head>
@@ -233,14 +290,14 @@ def scheda(a):
         <div class="bottoni-i">
           <button type="button" class="chip-i" data-apri="cassetto-condizioni"><span class="chip-i__i" aria-hidden="true">i</span>Condizioni di prenotazione</button>
           <button type="button" class="chip-i" data-apri="cassetto-dotazioni"><span class="chip-i__i" aria-hidden="true">i</span>Tutte le dotazioni</button>
-          <a class="chip-i" href="#t-amb"><span class="chip-i__i" aria-hidden="true" style="font-style:normal">⌂</span>Com’è fatta</a>
+          <a class="chip-i" href="#t-amb"><span class="chip-i__i" aria-hidden="true" style="font-style:normal">⌂</span>Guarda la pianta</a>
         </div>
       </header>
 
       <!-- COM'È FATTA ------------------------------------------------->
       <section class="scheda__blocco" aria-labelledby="t-amb">
         <h2 id="t-amb" data-righe>Com’è fatta</h2>
-        <p class="sotto">Ambiente per ambiente, cosa trovi. <span class="nota-bozza">Pianta da avere dal produttore</span></p>{ev}
+        <p class="sotto">La pianta e, ambiente per ambiente, cosa trovi.</p>{pianta}
         <div class="ambienti">{amb}
         </div>
       </section>
@@ -276,7 +333,7 @@ def scheda(a):
         <h2 id="t-pos" data-righe>Dove si trova nel campeggio</h2>
         <p class="sotto">La zona e quanto cammini per arrivare a mare, piscina e servizi.</p>
         <div class="posizione">
-          <a class="posizione__mappa appare" href="mappa.html" aria-label="Apri la mappa del campeggio"><img src="img/mappa.jpg" alt="Mappa del campeggio" loading="lazy"></a>
+          <a class="posizione__mappa appare" href="mappa.html" aria-label="Apri la mappa del campeggio"><img src="img/mappa.jpg" alt="{alt_mappa}" loading="lazy">{pin}</a>
           <div class="appare">
             <ul class="distanze">
               <li><img src="assets/icone/spiaggia-cani.svg" alt=""><span>Spiaggia</span><strong><span class="vuoto-dato">—</span> m</strong></li>
@@ -284,7 +341,7 @@ def scheda(a):
               <li><img src="assets/icone/docce-servizi.svg" alt=""><span>Servizi igienici</span><strong><span class="vuoto-dato">—</span> m</strong></li>
               <li><img src="assets/icone/ristorante.svg" alt=""><span>Ristorante e bar</span><strong><span class="vuoto-dato">—</span> m</strong></li>
             </ul>
-            <p style="margin:14px 0 0"><span class="nota-bozza">Zona e distanze da avere dalla struttura</span></p>
+            {nota_zona}
           </div>
         </div>
       </section>

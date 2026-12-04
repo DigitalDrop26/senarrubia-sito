@@ -28,14 +28,17 @@ Tutte le animazioni rispettano `prefers-reduced-motion`.
 | `index.html` | Home: hero con stagione e offerte a rotazione, barra di prenotazione, sistemazioni, piazzole, «Prima di partire» |
 | `sistemazioni.html` | Elenco con filtro (tipologia, ospiti, dotazioni), ordine, vista confronto, scheda in breve («i»), cassetto date → motore |
 | `casa-mobile-mirto.html` | Scheda alloggio completa con pianta interattiva (fatta a mano) |
-| `casa-mobile-sunset-comfort.html`, `casa-mobile-sunset-comfort-plus.html`, `casa-mobile-fenicottero.html`, `casa-mobile-fenicottero-plus.html`, `tenda-lodge-safari.html`, `tenda-lodge-oasi.html` | Schede alloggio generate da `genera-schede.py` |
-| `piazzole.html` | Piazzole S/M/L, «Con cosa viaggi?», zone sulla mappa |
+| `casa-mobile-giglio.html`, `casa-mobile-sunset-comfort.html`, `casa-mobile-sunset-comfort-plus.html`, `casa-mobile-fenicottero.html`, `casa-mobile-fenicottero-plus.html`, `tenda-lodge-safari.html`, `tenda-lodge-oasi.html` | Schede alloggio generate da `genera-schede.py`, con pianta interattiva |
+| `piazzole.html` | Piazzole S/M/L, «Con cosa viaggi?», zone sulla mappa, domande frequenti sulle piazzole |
+| `servizi.html` | Ristorante e pizzeria, bar, minimarket e bazar, chiosco in piscina, piscina, animazione con le serate, sport, rimando al Pet |
+| `pet.html` | Accoglienza degli animali (voce Pet del menu) |
 | `mappa.html` | Mappa A3 ufficiale con zone e servizi attivabili |
 | `info-utili.html` | Regolamenti per tema, testo completo apribile, PDF |
+| `faq.html` | Domande frequenti (generata da `genera-faq.py`; testi ancora in approvazione dalla struttura) |
 | `offerte.html` | Offerte con la barra della stagione |
 | `lavora-con-noi.html` | Candidatura spontanea con invio CV |
 
-Le voci di menu Servizi e Pet non hanno ancora una pagina nel prototipo; Dove siamo porta alla sezione in home.
+La voce di menu Dove siamo porta alla sezione in home.
 
 ## Struttura
 
@@ -55,7 +58,9 @@ js/filtro.js            filtro della pagina Sistemazioni
 js/scheda.js            comportamento delle schede alloggio
 js/v2.js                blocchi ripetuti (compreso/non compreso, condizioni, documenti)
 js/mappa.js             coordinate di zone e servizi sulla mappa (in % dell'immagine)
-genera-schede.py        genera le 6 schede alloggio: testi e foto sono lì dentro
+genera-schede.py        genera le 7 schede alloggio: testi e foto sono lì dentro
+piante.py               piante degli alloggi (SVG), ridisegnate dalle planimetrie della struttura
+genera-faq.py           genera faq.html e il blocco FAQ di piazzole.html: i testi sono lì dentro
 documentazione/         integrazione col motore di prenotazione
 design-system/          design system completo (sorgente), vedi la sezione dedicata
 ```
@@ -67,7 +72,7 @@ Testata e piede non sono nell'HTML: li scrive `js/sito.js` su ogni pagina (array
 Ogni contenuto che cambia nel tempo sta in un solo file, letto da tutte le pagine. Sulla piattaforma definitiva
 conviene trasformarlo in campi gestibili dal cliente (custom post type / campi personalizzati o simili):
 
-- `SISTEMAZIONI` — i 7 alloggi: nome, tipo, posti, m², camere, letti, bagno, dotazioni (`tratti`), foto, pagina, ID sul motore
+- `SISTEMAZIONI` — gli 8 alloggi: nome, tipo, posti, m², camere, letti, bagno, dotazioni (`tratti`), foto, pagina, ID sul motore
 - `STAGIONE` — date di apertura e chiusura
 - `COMPRESO` / `ESCLUSO` — cosa è incluso nella tariffa
 - `CONDIZIONI` — condizioni di prenotazione
@@ -95,7 +100,8 @@ L'alloggio viene messo per primo ma gli altri restano visibili: il motore non ha
 
 ID sul motore: Mirto 71 · Fenicottero 91 · Fenicottero Plus 94 · Sunset Comfort 50 · Sunset Comfort Plus 56 ·
 Tenda Lodge Oasi 5 · Tenda Lodge Safari 105 · ACSI 39 · Tenda S/M/L 119/121/123 · Camper S/M/L 125/127/129 ·
-Roulotte S/M/L 131/133/135.
+Roulotte S/M/L 131/133/135. La Casa mobile Giglio non ha ancora un ID (`motore: null`): il suo modulo apre il motore
+senza metterla in cima.
 
 Nelle pagine i moduli di prenotazione usano `data-prenota="<id>"`. Il link «Richiedi un preventivo» porta a
 `https://www.senarrubia.com/richiesta-disponibilita/`, da mantenere o rifare sul nuovo sito.
@@ -105,8 +111,9 @@ stesso contenuto di `report.html`) e un componente barra di prenotazione autonom
 
 ## Schede alloggio
 
-Le 6 schede diverse dalla Mirto si rigenerano con `python3 genera-schede.py` (Python 3, nessuna dipendenza).
-Non modificare a mano gli HTML generati: ogni modifica va nello script. Sulla piattaforma definitiva le 7 schede
+Le 7 schede diverse dalla Mirto si rigenerano con `python3 genera-schede.py` (Python 3, nessuna dipendenza;
+le piante arrivano da `piante.py`). Allo stesso modo `python3 genera-faq.py` rigenera le FAQ.
+Non modificare a mano gli HTML generati: ogni modifica va negli script. Sulla piattaforma definitiva le 8 schede
 diventano un unico modello alimentato dai dati.
 
 ## Prima della pubblicazione
@@ -119,9 +126,12 @@ diventano un unico modello alimentato dai dati.
   - date di apertura 2027 (ora 14 maggio – 4 ottobre, dalle offerte 2026) e offerte 2027
   - misure delle piazzole S, M, L e soglia di lunghezza dei camper
   - zona e distanze di ogni zona e di ogni alloggio da spiaggia, piscina, servizi, ristorante (la Mirto ora è d'esempio in zona 300)
-  - piante degli alloggi dal produttore (quella della Mirto è indicativa)
+  - Casa mobile Giglio: ID sul motore, zona, m² (26, ricavati dalla pianta), foto di camera, cameretta e bagno
   - PDF: regolamento pet, regolamento e orari piscina, calendario raccolta differenziata
-  - foto: cameretta di Sunset Comfort, soggiorno di Sunset Comfort Plus, bagno della Tenda Safari; originali al posto delle foto da 850 px in `img/alloggi/`
+  - foto: cameretta di Sunset Comfort, soggiorno di Sunset Comfort Plus, bagno della Tenda Safari; bar, minimarket e bazar;
+    cani nella pagina Pet (ora segnaposto); originali al posto delle foto da 850 px in `img/alloggi/`
+  - calendario delle serate 2027 (pagina Servizi)
+  - testi delle FAQ: in approvazione dalla struttura
 
 ## Design system (`design-system/`)
 

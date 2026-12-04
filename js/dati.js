@@ -15,6 +15,17 @@ window.SISTEMAZIONI = [
     frigo: '204 l con ghiacciaia',
   },
   {
+    // Giglio (4/12/2026, testo del cliente): due case non identiche vendute come una tipologia. Manca l'ID sul motore.
+    id: 'giglio', motore: null, zona: 300, bagno: 'Bagno con WC, doccia e lavabo', nome: 'Casa mobile Giglio', tipo: 'casa', pagina: 'casa-mobile-giglio.html',
+    foto: 'giglio', foto2: 'giglio-soggiorno',
+    persone: 4, mq: 26, camere: 2,
+    letti: 'Matrimoniale e 2 singoli',
+    frase: 'Camera matrimoniale, cameretta con due letti singoli e veranda in parte coperta.',
+    tratti: { clima: true, wcSeparato: false, verandaCoperta: false, castello: false, divanoLetto: false, freezer: false },
+    veranda: 'Semicoperta',
+    frigo: 'Grande',
+  },
+  {
     id: 'sunset-comfort', motore: 50, bagno: 'Bagno privato con WC, doccia e lavabo', nome: 'Casa mobile Sunset Comfort', tipo: 'casa', pagina: 'casa-mobile-sunset-comfort.html',
     foto: 'sunset-comfort', foto2: 'sunset-comfort',
     persone: 5, mq: 24, camere: 2,

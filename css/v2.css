@@ -1,6 +1,6 @@
 /* ============================================================================
    S'ENA ARRUBIA — sito, bozza V2
-   Si carica DOPO assets/css/tokens.css e assets/css/sito.css (componenti base, condivisi col design system).
+   Si carica DOPO assets/css/tokens.css e assets/css/sito.css (componenti della v1, invariati).
    Qui solo i componenti nuovi nati dalle richieste del cliente. Solo token --se-*,
    tranne i 4 colori delle zone, presi dalla legenda della mappa A3 ufficiale.
    ========================================================================== */
@@ -392,3 +392,118 @@ a.taglia .link-freccia { justify-self: start; }
 .ambiente__foto--vuota { display: grid; place-items: center; background: color-mix(in srgb, var(--se-cielo) 12%, var(--se-bianco)); outline: 1.5px dashed color-mix(in srgb, var(--se-cielo) 90%, var(--se-nero)); outline-offset: -1.5px; }
 .box-prenota--cassetto { position: static; border: 0; box-shadow: none; padding: 18px 0 0; }
 .box-prenota--cassetto .box-prenota__date label, .box-prenota--cassetto .box-prenota__date input { min-width: 0; }
+
+/* ------------------------------------------------ SERVIZI (servizi.html, 1/12/2026) */
+.salta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.salta a { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 10px; border: 1.5px solid var(--se-border-soft); border-radius: var(--se-radius-pill); background: var(--se-bianco); text-decoration: none; color: var(--se-fg-title); font-weight: 700; font-size: var(--se-fs-small); transition: border-color .25s; }
+.salta a:hover { border-color: var(--se-cotto); }
+.salta img { width: 28px; height: 28px; }
+.servizio { scroll-margin-top: var(--testata-h); }
+.servizi-g--inverso > :first-child { order: 2; }
+.servizi-g__foto--vuota { display: grid; place-items: center; background: color-mix(in srgb, var(--se-cielo) 12%, var(--se-bianco)); outline: 1.5px dashed color-mix(in srgb, var(--se-cielo) 90%, var(--se-nero)); outline-offset: -1.5px; }
+.servizi-l__ic { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--se-bg-sky); color: var(--se-cotto); }
+.servizi-l__ic .ic { width: 22px; height: 22px; }
+.sezione--cotto .servizi-l li { color: var(--se-on-brand); border-color: color-mix(in srgb, var(--se-bianco) 22%, transparent); }
+.sezione--cotto .servizi-l small { color: color-mix(in srgb, var(--se-bianco) 75%, transparent); }
+.sezione--cotto .servizi-l img { background: var(--se-bianco); border-radius: 50%; padding: 6px; }
+.filiera { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--se-space-4); margin-top: clamp(56px, 7vw, 96px); }
+.filiera__voce { display: grid; gap: 6px; padding: 24px 0 0; border-top: 2px solid var(--se-cotto); }
+.filiera__n { font-weight: 800; font-size: var(--se-fs-caption); letter-spacing: .2em; color: var(--se-minio); }
+.filiera__voce strong { font-size: clamp(1.3rem, 1.8vw, 1.6rem); font-weight: 900; color: var(--se-fg-title); letter-spacing: -.01em; }
+.filiera__voce span:last-child { color: var(--se-fg-muted); font-weight: 500; }
+.bazar { border-radius: 16px; background: var(--sabbia-chiara); padding: 18px 20px; margin: -16px 0 18px; }
+.bazar h3 { margin: 0 0 10px; font-size: var(--se-fs-caption); font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--se-cotto); }
+.bazar ul, .serate ul, .pet-vicino ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.bazar li { padding: 6px 14px; border-radius: var(--se-radius-pill); background: var(--se-bianco); font-weight: 700; font-size: var(--se-fs-small); }
+.servizio__nota { display: flex; gap: 10px; align-items: center; color: var(--se-fg-muted); font-weight: 600; font-size: var(--se-fs-small); margin: 0; }
+.servizio__nota .ic { width: 20px; height: 20px; color: var(--se-cotto); flex: none; }
+.serate { margin-top: clamp(56px, 7vw, 96px); }
+.serate h3 { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; font-size: clamp(1.4rem, 2vw, 1.8rem); font-weight: 900; }
+.serate h3 img { width: 52px; height: 52px; background: var(--se-bianco); border-radius: 50%; padding: 8px; }
+.serate li { padding: 12px 22px; border-radius: var(--se-radius-pill); border: 1.5px solid color-mix(in srgb, var(--se-bianco) 40%, transparent); font-weight: 700; color: var(--se-on-brand); }
+.serate p { margin: 18px 0 0; }
+.pet-servizi { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--se-space-4); }
+.pet-servizi .pet__voce { background: var(--sabbia-chiara); }
+.pet-vicino { margin-top: clamp(28px, 3vw, 40px); padding-top: 24px; border-top: 1px solid var(--se-border-soft); }
+.pet-vicino h3 { margin: 0 0 12px; font-size: 1.05rem; font-weight: 800; }
+.pet-vicino li { font-weight: 700; font-size: var(--se-fs-small); }
+.pet-vicino p { margin: 14px 0 0; }
+@media (max-width: 900px) { .servizi-g--inverso > :first-child { order: 0; } .filiera, .pet-servizi { grid-template-columns: 1fr; } }
+.pianta .veranda--scoperta { fill: var(--se-bianco); }
+.pianta--verticale svg { max-width: 540px; margin-inline: auto; }
+
+/* Cifre del manifesto: il numero con la sua unità resta su una riga (20.000 m²) */
+.manifesto__cifre strong { white-space: nowrap; }
+
+/* ===================== SERVIZI · revisione 2/12/2026 (Roberta) ===================== */
+/* Il bottone Pet porta a una pagina a parte: colore diverso e freccia */
+.salta a.salta__pet { background: var(--se-cotto); border-color: var(--se-cotto); color: var(--se-on-brand); }
+.salta a.salta__pet:hover { background: var(--se-fg-title); }
+.salta a.salta__pet img { background: var(--se-bianco); border-radius: 50%; padding: 3px; }
+.salta a.salta__pet .ic { width: 16px; height: 16px; }
+/* Box «Buono a sapersi» = stesso stile dell'angolo bazar, anche con un testo */
+.bazar p { margin: 0; font-weight: 600; font-size: var(--se-fs-small); line-height: 1.5; color: var(--se-fg); }
+.servizio .bazar { margin-top: 0; }
+.sezione--cotto .bazar h3 { color: var(--se-cotto); }
+.sezione--cotto .bazar p { color: var(--se-fg); }
+.serate .bazar { margin-top: clamp(24px, 3vw, 36px); max-width: 640px; }
+/* Gruppi di chip (Sport) */
+.gruppo-chip { margin: 0 0 18px; }
+.gruppo-chip h3 { margin: 0 0 10px; font-size: var(--se-fs-caption); font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--se-cotto); }
+.gruppo-chip ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.gruppo-chip li { padding: 6px 14px; border-radius: var(--se-radius-pill); border: 1.5px solid var(--se-border-soft); font-weight: 700; font-size: var(--se-fs-small); color: var(--se-fg-title); }
+/* Colonne numerate sul fondo rosso (Animazione) */
+.sezione--cotto .filiera__voce { border-top-color: color-mix(in srgb, var(--se-bianco) 45%, transparent); }
+.sezione--cotto .filiera__n { color: var(--se-sabbia); }
+.sezione--cotto .filiera__voce strong { color: var(--se-on-brand); }
+.sezione--cotto .filiera__voce span:last-child { color: color-mix(in srgb, var(--se-bianco) 80%, transparent); }
+.sezione--cotto .servizi-g__foto--vuota { background: color-mix(in srgb, var(--se-bianco) 10%, transparent); outline-color: color-mix(in srgb, var(--se-bianco) 50%, transparent); }
+/* Blocco Pet su sabbia: card bianche, solo icona e nome */
+.sezione--sabbia .pet-servizi .pet__voce { background: var(--se-bianco); }
+#pet .pet__voce { grid-template-columns: 56px 1fr; align-items: center; padding: 18px 22px; }
+#pet .pet__voce img { width: 56px; height: 56px; }
+
+/* ===================== PAGINA PET (2/12/2026) ===================== */
+.spazi-cane { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--se-space-4); }
+.spazio-cane { background: var(--se-bianco); border-radius: var(--se-radius-lg); overflow: hidden; padding-bottom: 22px; }
+.spazio-cane__foto { aspect-ratio: 4 / 3; display: grid; place-items: center; align-content: center; gap: 12px; border-radius: var(--se-radius-lg) var(--se-radius-lg) 0 0; }
+.spazio-cane__foto img { width: 64px; height: 64px; }
+.spazio-cane h3 { margin: 18px 22px 6px; font-size: 1.15rem; font-weight: 900; color: var(--se-fg-title); }
+.spazio-cane p { margin: 0 22px; font-size: var(--se-fs-small); color: var(--se-fg-muted); line-height: 1.5; }
+.dove-cane { display: grid; grid-template-columns: 5fr 7fr; gap: var(--se-space-4); align-items: stretch; }
+.dove-cane__foto { border-radius: var(--se-radius-lg); min-height: 320px; }
+.dove-cane .in-breve-l { grid-template-columns: 1fr 1fr; margin: 0; align-content: start; }
+.galleria-cani { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.galleria-cani__foto { aspect-ratio: 1; border-radius: var(--se-radius-lg); }
+.galleria-cani__nota { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.chiusura-cane { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: clamp(28px, 4vw, 48px); }
+.chiusura-cane .lead { margin: 0; }
+@media (max-width: 900px) {
+  .spazi-cane { grid-template-columns: 1fr 1fr; }
+  .dove-cane, .dove-cane .in-breve-l { grid-template-columns: 1fr; }
+  .galleria-cani { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) { .spazi-cane { grid-template-columns: 1fr; } }
+.serate .bazar h3 { display: block; margin: 0 0 8px; font-size: var(--se-fs-caption); font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+
+/* ===================== FAQ (2/12/2026) ===================== */
+.faq-lista { display: grid; gap: 10px; margin-top: 20px; }
+.faq summary { font-size: 1.05rem; line-height: 1.35; }
+.faq summary .ic { flex: none; }
+.faq .esteso__testo p { margin: 0; line-height: 1.6; }
+.faq .esteso__testo a { color: var(--se-cotto); font-weight: 700; }
+.faq-blocco { display: grid; grid-template-columns: 4fr 8fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+.faq-blocco .faq-lista { margin-top: 0; }
+@media (max-width: 900px) { .faq-blocco { grid-template-columns: 1fr; } }
+
+/* Card sistemazioni: dati più leggibili sulla foto (2/12/2026) */
+.card-s::after { background: linear-gradient(180deg, rgba(40, 14, 10, 0) 35%, rgba(40, 14, 10, .55) 65%, rgba(40, 14, 10, .88) 100%); }
+.card-s__dati { gap: 6px; flex-wrap: wrap; }
+.card-s__dati span { padding: 6px 12px 6px 10px; border-radius: var(--se-radius-pill); background: rgba(40, 14, 10, .5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, .18); text-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
+
+/* Box prenota nelle schede: le due date stanno nel riquadro, icona del calendario sempre visibile (2/12/2026) */
+.box-prenota__date { grid-template-columns: minmax(0, 1fr); }
+.box-prenota__date label { min-width: 0; padding: 10px 14px; cursor: pointer; }
+.box-prenota__date label + label { border-left: 0; border-top: 1.5px solid var(--se-border-soft); }
+.box-prenota__date input { min-width: 0; font-size: 1rem; cursor: pointer; }
+.box-prenota__date input::-webkit-calendar-picker-indicator { margin-left: 2px; padding: 0; cursor: pointer; }

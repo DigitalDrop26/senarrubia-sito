@@ -1,7 +1,7 @@
 import { asset } from '../../asset';
 import { palette, type NomeColore } from '../../tokens';
 import { Icona } from '../../components/Icona';
-import { IconaServizio, SERVIZI, RIFIUTI } from '../../components/IconaServizio';
+import { IconaServizio, SERVIZI, RIFIUTI, SERVIZI_NUOVI } from '../../components/IconaServizio';
 import { IconaDotazione, DOTAZIONI, INTERFACCIA } from '../../components/IconaDotazione';
 import { Codice } from '../Codice';
 import { Tessera } from '../Tessera';
@@ -95,6 +95,20 @@ export function Icone() {
         </p>
         <div className="dx-griglia dx-griglia--icone">
           {Object.entries(SERVIZI).map(([id, nome]) => (
+            <Tessera key={id} percorso={`brand/icone/servizi/${id}`} titolo={nome} fondo={palette.bianco} />
+          ))}
+        </div>
+      </section>
+
+      <section className="dx-section">
+        <h2>Servizi · integrazione 2026</h2>
+        <p>
+          Disegnate a dicembre 2026 per la pagina Servizi del sito, dove ristorante, bar e corner shop avevano
+          una sola icona per più voci. Stesso stile e stessi colori della mappa: contorno cotto, campiture
+          rosso, bianco, rosa, pesca e azzurro, ombra sul lato destro. Griglia 48, contorno 1,8. SVG + PNG 512 px.
+        </p>
+        <div className="dx-griglia dx-griglia--icone">
+          {Object.entries(SERVIZI_NUOVI).map(([id, nome]) => (
             <Tessera key={id} percorso={`brand/icone/servizi/${id}`} titolo={nome} fondo={palette.bianco} />
           ))}
         </div>

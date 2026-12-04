@@ -56,3 +56,24 @@
     gsap.from('.orari__tratto', { scaleX: 0, transformOrigin: 'left', duration: 1.2, stagger: .25, ease: 'power3.inOut', scrollTrigger: { trigger: '#orari', start: 'top 80%' } });
   }
 })();
+
+// Pianta: ambiente sulla pianta ⇄ scheda nella lista (come in casa-mobile-mirto.html)
+(function () {
+  const svg = document.querySelector('.pianta svg');
+  if (!svg) return;
+  const vani = [...svg.querySelectorAll('[data-vano]')];
+  const schede = new Map([...document.querySelectorAll('.ambiente')].map(a => [a.querySelector('h3').dataset.n, a]));
+  const accendi = n => { vani.forEach(v => v.classList.toggle('is-acceso', v.dataset.vano === n)); schede.forEach((a, k) => a.classList.toggle('is-acceso', k === n)); };
+  vani.forEach(v => {
+    const a = schede.get(v.dataset.vano);
+    if (!a) return;
+    v.setAttribute('tabindex', '0'); v.setAttribute('role', 'button');
+    v.setAttribute('aria-label', a.querySelector('h3').textContent.trim().slice(1));
+    v.addEventListener('mouseenter', () => accendi(v.dataset.vano));
+    v.addEventListener('focus', () => accendi(v.dataset.vano));
+    const vai = () => window.lenis ? lenis.scrollTo(a, { offset: -140 }) : a.scrollIntoView({ block: 'center' });
+    v.addEventListener('click', vai); v.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); vai(); } });
+  });
+  svg.addEventListener('mouseleave', () => accendi(null));
+  schede.forEach((a, k) => { a.addEventListener('mouseenter', () => accendi(k)); a.addEventListener('mouseleave', () => accendi(null)); });
+})();

@@ -3,7 +3,7 @@ export { asset, assetUrl } from './asset';
 export { MOTORE, linkMotore, type Ricerca } from './motore';
 export { Logo, Pittogramma } from './components/Logo';
 export { Icona, ICONE, type NomeIcona } from './components/Icona';
-export { IconaServizio, SERVIZI, RIFIUTI, type NomeServizio } from './components/IconaServizio';
+export { IconaServizio, SERVIZI, RIFIUTI, SERVIZI_NUOVI, type NomeServizio } from './components/IconaServizio';
 export { IconaDotazione, DOTAZIONI, INTERFACCIA, type NomeDotazione } from './components/IconaDotazione';
 export { Etichetta } from './components/Etichetta';
 export { Bottone, LinkFreccia, type VarianteBottone } from './components/Bottone';

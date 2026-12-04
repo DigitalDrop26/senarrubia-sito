@@ -3,11 +3,11 @@
    Fondamenta: colore, tipografia, spazio, marchio.
 
    ◆ = dal «Brand Book 2024 — Linee guida di utilizzo» (DROP, 28 pp.,
-   fornito dal cliente): normativo, non si tocca.
+   ../../../Sito/Brand/): normativo, non si tocca.
    ★ = indicazione di DROP successiva al brandbook (Raleway come carattere).
    Il resto è derivato, per gli usi che il brandbook non copre (web, UI).
 
-   Stessi token del design system S'Ena Arrubia (alessiogranella.github.io/senarrubia-design-system).
+   Fonte di verità dei token. Specchio JS in ../tokens.ts: allinearli a mano.
    ========================================================================== */
 
 /* -------------------------------------------------------------- CARATTERE

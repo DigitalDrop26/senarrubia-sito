@@ -17,7 +17,16 @@ export const RIFIUTI = {
   'rifiuti-plastica': 'Plastica', 'rifiuti-vetro': 'Vetro', 'rifiuti-metallo': 'Metallo',
 } as const;
 
-export type NomeServizio = keyof typeof SERVIZI | keyof typeof RIFIUTI;
+/** Integrazione 2026: disegnate nello stile della mappa per la pagina Servizi del sito (scripts/icone_servizi_nuove.py). */
+export const SERVIZI_NUOVI = {
+  'piatti-terra-mare': 'Piatti di terra e di mare', 'pizza': 'Pizzeria', 'vegetariano': 'Vegetariano e vegano',
+  'climatizzato': 'Sala climatizzata', 'colazione': 'Colazione', 'panino': 'Pranzi veloci', 'bibite': 'Snack e bibite',
+  'aperitivo': 'Aperitivi', 'prodotti-base': 'Prodotti base', 'frutta-verdura': 'Prodotti freschi',
+  'carne': 'Carne su richiesta', 'igiene': 'Igiene personale', 'gelato': 'Caffè, bibite e gelati',
+  'pizzetta': 'Panini e pizzette', 'cocktail': 'Cocktail', 'wifi': 'Wi-Fi gratuito',
+} as const;
+
+export type NomeServizio = keyof typeof SERVIZI | keyof typeof RIFIUTI | keyof typeof SERVIZI_NUOVI;
 
 /**
  * Icona di un servizio del campeggio. Sono illustrazioni a più toni (dalla mappa):
@@ -26,7 +35,7 @@ export type NomeServizio = keyof typeof SERVIZI | keyof typeof RIFIUTI;
 export function IconaServizio({ nome, dimensione = 48, decorativa = false }: {
   nome: NomeServizio; dimensione?: number; decorativa?: boolean;
 }) {
-  const alt = decorativa ? '' : ((SERVIZI as Record<string, string>)[nome] ?? (RIFIUTI as Record<string, string>)[nome]);
+  const alt = decorativa ? '' : ((SERVIZI as Record<string, string>)[nome] ?? (RIFIUTI as Record<string, string>)[nome] ?? (SERVIZI_NUOVI as Record<string, string>)[nome]);
   return <img className="se-icona-servizio" src={asset(`brand/icone/servizi/${nome}.svg`)} alt={alt}
               style={{ height: dimensione, width: 'auto', maxWidth: dimensione * 1.6 }} />;
 }

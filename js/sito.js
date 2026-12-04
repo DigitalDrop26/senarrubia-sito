@@ -13,7 +13,7 @@
   // V2: Piazzole, Mappa e Info utili diventano voci di primo livello (richiesta del cliente).
   const VOCI = [
     ['Sistemazioni', 'sistemazioni.html'], ['Piazzole', 'piazzole.html'], ['Mappa', 'mappa.html'],
-    ['Servizi', '#'], ['Pet', '#'], ['Offerte', 'offerte.html'], ['Info utili', 'info-utili.html'], ['Dove siamo', 'index.html#dove'],
+    ['Servizi', 'servizi.html'], ['Pet', 'pet.html'], ['Offerte', 'offerte.html'], ['Info utili', 'info-utili.html'], ['Dove siamo', 'index.html#dove'],
   ];
   const qui = location.pathname.split('/').pop() || 'index.html';
   const attiva = h => (qui.startsWith('casa-mobile') && h === 'sistemazioni.html') || h === qui ? ' aria-current="page"' : '';
@@ -59,7 +59,7 @@
             <p>Strada 29 Ovest, 09092 Arborea (OR)</p>
           </div>
           <div><h3>Il campeggio</h3><ul>${VOCI.slice(0, 5).map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>
-          <div><h3>Utile</h3><ul><li><a href="offerte.html">Offerte</a></li><li><a href="info-utili.html">Regolamenti e info</a></li><li><a href="#">Traghetti</a></li><li><a href="https://www.senarrubia.com/wp-content/uploads/brochure-senarrubia.pdf">Brochure</a></li><li><a href="${MOTORE.preventivo}">Richiedi preventivo</a></li><li><a href="lavora-con-noi.html">Lavora con noi</a></li></ul></div>
+          <div><h3>Utile</h3><ul><li><a href="offerte.html">Offerte</a></li><li><a href="info-utili.html">Regolamenti e info</a></li><li><a href="faq.html">Domande frequenti</a></li><li><a href="traghetti.html">Traghetti</a></li><li><a href="https://www.senarrubia.com/wp-content/uploads/brochure-senarrubia.pdf">Brochure</a></li><li><a href="${MOTORE.preventivo}">Richiedi preventivo</a></li><li><a href="lavora-con-noi.html">Lavora con noi</a></li></ul></div>
           <div><h3>Contatti</h3><ul><li><a href="tel:+390783809011">+39 0783 809011</a></li><li><a href="https://wa.me/393456191288">WhatsApp +39 345 6191288</a></li><li><a href="mailto:booking@senarrubia.com">booking@senarrubia.com</a></li><li><a href="https://www.instagram.com/campingsenarrubia/">Instagram</a></li></ul></div>
         </div>
         <div class="piede__fondo">
@@ -346,3 +346,11 @@
     tl.from('.sparsa__titolo', { scale: .85, opacity: 0, duration: .8 }, .2);
   }
 })();
+
+/* Date: un tocco in qualunque punto del campo apre il calendario (2/12/2026) */
+document.addEventListener('click', e => {
+  const campo = e.target.closest('.box-prenota__date label, .prenota__campo');
+  const input = campo?.querySelector('input[type=date]');
+  if (!input || !input.showPicker) return;
+  try { input.showPicker(); } catch (_) {}
+});
