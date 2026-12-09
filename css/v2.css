@@ -432,7 +432,7 @@ a.taglia .link-freccia { justify-self: start; }
 .pianta .veranda--scoperta { fill: var(--se-bianco); }
 .pianta--verticale svg { max-width: 540px; margin-inline: auto; }
 
-/* Cifre del manifesto: il numero con la sua unità resta su una riga (20.000 m²) */
+/* Cifre del manifesto: il numero con la sua unità resta su una riga (120.000 m²) */
 .manifesto__cifre strong { white-space: nowrap; }
 
 /* ===================== SERVIZI · revisione 2/12/2026 (Roberta) ===================== */
