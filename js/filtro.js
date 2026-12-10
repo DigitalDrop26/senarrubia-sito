@@ -164,7 +164,7 @@
       <caption class="sr">Confronto tra gli alloggi</caption>
       <thead><tr><th scope="col">Alloggio</th><th scope="col">Persone</th><th scope="col">m²</th><th scope="col">Camere</th><th scope="col">Letti</th><th scope="col">Aria cond.</th><th scope="col">WC separato</th><th scope="col">Esterno</th><th scope="col">Frigorifero</th><th scope="col"></th></tr></thead>
       <tbody>${lista.map(s => `<tr>
-        <th scope="row"><img src="assets/foto/${s.foto}.jpg" alt="${s.alt}"><a href="${pagina(s)}">${s.nome}</a></th>
+        <th scope="row"><span class="confronto__alloggio"><img src="assets/foto/${s.foto}.jpg" alt="${s.alt}"><a href="${pagina(s)}">${s.nome}</a></span></th>
         <td><strong>${s.persone}</strong></td><td>${mq(s.mq)}</td><td>${s.camere}</td><td>${s.letti}</td>
         <td>${si(s.tratti.clima)}</td><td>${si(s.tratti.wcSeparato)}</td><td>${s.veranda}</td><td>${s.frigo}</td>
         <td><a class="link-freccia" href="${pagina(s)}">Scopri</a></td></tr>`).join('')}</tbody></table>` : '';

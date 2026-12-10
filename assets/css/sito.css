@@ -378,7 +378,8 @@ button { font: inherit; color: inherit; }
 .confronto { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 860px; }
 .confronto th, .confronto td { padding: 16px 14px; text-align: left; border-bottom: 1px solid var(--se-border-soft); vertical-align: middle; font-size: var(--se-fs-small); }
 .confronto thead th { position: sticky; top: 0; background: var(--se-bianco); font-size: var(--se-fs-caption); text-transform: uppercase; letter-spacing: .12em; color: var(--se-cotto); white-space: nowrap; }
-.confronto tbody th { display: flex; align-items: center; gap: 14px; font-weight: 800; color: var(--se-fg-title); font-size: 1rem; min-width: 260px; }
+.confronto tbody th { vertical-align: middle; font-weight: 800; color: var(--se-fg-title); font-size: 1rem; min-width: 260px; }
+.confronto__alloggio { display: flex; align-items: center; gap: 14px; }
 .confronto tbody th img { width: 76px; height: 56px; object-fit: cover; border-radius: 10px; }
 .confronto tbody th a { color: inherit; text-decoration: none; }
 .confronto tbody tr:hover td, .confronto tbody tr:hover th { background: color-mix(in srgb, var(--se-acqua) 50%, var(--se-bianco)); }
