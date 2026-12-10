@@ -1,10 +1,10 @@
-/* Filtro delle sistemazioni.
+/* Filtro degli alloggi.
    Stato: tipologia, numero di ospiti, dotazioni richieste, ordine, vista.
    Lo stato vive nell'indirizzo (?ospiti=4&tipo=casa&serve=clima,veranda) così si può condividere
    e la home può portare qui con "Quanti siete?". */
 
 (function () {
-  const S = window.SISTEMAZIONI;
+  const S = window.ALLOGGI;
   const ic = window.ic;
   const FERMO = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (window.gsap && window.Flip) gsap.registerPlugin(Flip);
@@ -90,7 +90,7 @@
     </article>`).join('') + `
     <div class="vuoto" id="vuoto" hidden>
       <img src="assets/brand/sole-minio.svg" alt="">
-      <h3>Nessuna sistemazione ha tutto questo</h3>
+      <h3>Nessun alloggio ha tutto questo</h3>
       <p id="vuoto-testo"></p>
       <button type="button" class="btn btn--scuro" data-azzera>Azzera i filtri</button>
     </div>`;
@@ -143,8 +143,8 @@
     const attivi = st.serve.size + (st.ospiti !== 2) + (st.tipo !== 'tutte');
     document.querySelectorAll('.filtro__azzera[data-azzera]').forEach(b => b.hidden = !attivi);
     $nf.textContent = st.serve.size + (st.ospiti !== 2) ? `(${st.serve.size + (st.ospiti !== 2)})` : '';
-    $conta.innerHTML = n === S.length ? `Tutte le <span>${n}</span> sistemazioni` : `<span>${n}</span> ${n === 1 ? 'sistemazione adatta' : 'sistemazioni adatte'} su ${S.length}`;
-    $vedi.textContent = n ? `Vedi ${n} ${n === 1 ? 'sistemazione' : 'sistemazioni'}` : 'Nessun risultato';
+    $conta.innerHTML = n === S.length ? `Tutti gli <span>${n}</span> alloggi` : `<span>${n}</span> ${n === 1 ? 'alloggio adatto' : 'alloggi adatti'} su ${S.length}`;
+    $vedi.textContent = n ? `Vedi ${n} ${n === 1 ? 'alloggio' : 'alloggi'}` : 'Nessun risultato';
 
     // schede: Flip registra le posizioni, poi si riordina e si anima il passaggio
     const stato = anima && !FERMO && window.Flip ? Flip.getState([...schede.values()]) : null;
@@ -161,8 +161,8 @@
     // confronto in tabella
     const si = v => v ? `<span class="si">${ic('spunta')}<span class="sr">Sì</span></span>` : '<span class="no-v">—</span>';
     $conf.innerHTML = n ? `<table class="confronto">
-      <caption class="sr">Confronto tra le sistemazioni</caption>
-      <thead><tr><th scope="col">Sistemazione</th><th scope="col">Persone</th><th scope="col">m²</th><th scope="col">Camere</th><th scope="col">Letti</th><th scope="col">Aria cond.</th><th scope="col">WC separato</th><th scope="col">Esterno</th><th scope="col">Frigorifero</th><th scope="col"></th></tr></thead>
+      <caption class="sr">Confronto tra gli alloggi</caption>
+      <thead><tr><th scope="col">Alloggio</th><th scope="col">Persone</th><th scope="col">m²</th><th scope="col">Camere</th><th scope="col">Letti</th><th scope="col">Aria cond.</th><th scope="col">WC separato</th><th scope="col">Esterno</th><th scope="col">Frigorifero</th><th scope="col"></th></tr></thead>
       <tbody>${lista.map(s => `<tr>
         <th scope="row"><img src="assets/foto/${s.foto}.jpg" alt=""><a href="${pagina(s)}">${s.nome}</a></th>
         <td><strong>${s.persone}</strong></td><td>${mq(s.mq)}</td><td>${s.camere}</td><td>${s.letti}</td>

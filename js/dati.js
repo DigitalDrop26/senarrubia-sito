@@ -1,9 +1,9 @@
-/* Sistemazioni di S'Ena Arrubia.
+/* Alloggi di S'Ena Arrubia.
    V2: aggiunti bagno, stagione, compreso/escluso, piazzole, zone, offerte.
    Dati presi dalle schede del sito attuale (senarrubia.com/sistemazioni/…, novembre 2026).
    Il filtro e le schede leggono solo da qui: per aggiungere o correggere un alloggio si tocca questo file. */
 
-window.SISTEMAZIONI = [
+window.ALLOGGI = [
   {
     id: 'mirto', motore: 71, bagno: 'Bagno con doccia e lavabo, WC in un ambiente a parte', nome: 'Casa mobile Mirto', tipo: 'casa', pagina: 'casa-mobile-mirto.html',
     foto: 'mirto-esterno', foto2: 'mirto-soggiorno',
@@ -89,7 +89,7 @@ window.SISTEMAZIONI = [
 
 /* Motore di prenotazione MyGuestCare (Mycomp): non si cambia, ci si collega con un link.
    Parametri verificati sul motore il 9/11/2026 (vedi documentazione/integrazione-myguestcare/).
-   prodotto = ID dell'alloggio sul motore (campo `motore` in SISTEMAZIONI): diventa
+   prodotto = ID dell'alloggio sul motore (campo `motore` in ALLOGGI): diventa
    productsel e mette quell'alloggio per primo nei risultati (verificato il 13/11/2026). */
 window.MOTORE = {
   url: 'https://booking.senarrubia.com/.eshop',
@@ -115,12 +115,12 @@ window.MOTORE = {
 
 /* ---------------------------------------------------------------- V2
    Tutto quello che il cliente aggiorna ogni stagione sta qui sotto.
-   I valori con «daConfermare» vengono mostrati con il bordo tratteggiato finché la struttura non li conferma. */
+   daConfermare resta nei dati, ma non disegna più note né bordi. */
 
 // Stagione: date ricavate dalle offerte 2026 (14/05 – 04/10). Da confermare per il 2027.
 window.STAGIONE = { anno: 2027, apertura: '2027-05-14', chiusura: '2027-10-04', daConfermare: true };
 
-// Cosa è compreso e cosa no, uguale per tutte le sistemazioni (dalle schede del sito attuale e dal regolamento).
+// Cosa è compreso e cosa no, uguale per tutti gli alloggi (dalle schede del sito attuale e dal regolamento).
 window.COMPRESO = [
   ['energia', 'Acqua, luce e gas', 'Tutti i consumi'],
   ['stoviglie', 'Angolo cottura e stoviglie', ''],
@@ -129,7 +129,7 @@ window.COMPRESO = [
   ['img:piscina', 'Piscina e lettini', 'Fino a esaurimento'],
   ['img:parcheggio', 'Un posto auto o moto', 'Nel parcheggio interno'],
   ['img:area-spettacoli', 'Animazione diurna e serale', 'In alta stagione'],
-  ['img:area-cani', 'Dog Park e doccia per cani', ''],
+  ['img:area-cani', 'Dog Area e doccia per cani', ''],
 ];
 window.ESCLUSO = [
   ['biancheria', 'Biancheria da letto e da bagno', 'Su richiesta: set matrimoniale € 20, singolo € 10'],
@@ -162,8 +162,8 @@ window.PIAZZOLE = [
 // Zone della mappa A3 (colori della legenda). Distanze da misurare: per ora vuote.
 window.ZONE = [
   { n: 100, nome: 'Zona 100', dove: 'Sul lato dello stagno, dove si fa colazione con i fenicotteri.', vicino: ['Oasi e bird watching', 'Reception', 'Ristorante e bar', 'Servizi igienici'], ospita: 'Piazzole, case mobili e tende lodge', distanze: { spiaggia: null, piscina: null, servizi: null } },
-  { n: 200, nome: 'Zona 200', dove: 'Al centro del campeggio, all’ombra della pineta.', vicino: ['Lavanderia', 'Servizi igienici', 'Dog area', 'Barbecue'], ospita: 'Piazzole per tende e case mobili', distanze: { spiaggia: null, piscina: null, servizi: null } },
-  { n: 300, nome: 'Zona 300', dove: 'Verso il mare, la più vicina a piscina e spiaggia.', vicino: ['Piscina', 'Spiaggia', 'Parco giochi', 'Barbecue'], ospita: 'Piazzole per camper, case mobili e tende lodge', distanze: { spiaggia: null, piscina: null, servizi: null } },
+  { n: 200, nome: 'Zona 200', dove: 'Al centro del campeggio, all’ombra della pineta.', vicino: ['Lavanderia', 'Servizi igienici', 'Dog Area', 'Barbecue'], ospita: 'Piazzole per tende e case mobili', distanze: { spiaggia: null, piscina: null, servizi: null } },
+  { n: 300, nome: 'Zona 300', dove: 'Verso il mare, la più vicina a piscina e spiaggia.', vicino: ['Piscina', 'Spiaggia', 'Area giochi bambini', 'Barbecue'], ospita: 'Piazzole per camper, case mobili e tende lodge', distanze: { spiaggia: null, piscina: null, servizi: null } },
   { n: 400, nome: 'Zona 400', dove: 'Vicino al parcheggio interno e all’ingresso del campeggio.', vicino: ['Parcheggio', 'Isola ecologica', 'Camper service', 'Servizi igienici'], ospita: 'Piazzole per camper e tende', distanze: { spiaggia: null, piscina: null, servizi: null } },
 ];
 
@@ -171,10 +171,10 @@ window.ZONE = [
 window.OFFERTE = [
   { id: 'bassa', titolo: 'Fino al 30% in bassa stagione', grande: '-30%', sotto: '7 notti · -25% con 4 notti',
     periodi: [['05-14', '06-19'], ['08-30', '10-04']], rimborsabile: true, entro: null,
-    testo: 'Fino al -30% su soggiorni di almeno 7 notti, fino al -25% su soggiorni di almeno 4 notti. Per tutte le sistemazioni.' },
+    testo: 'Fino al -30% su soggiorni di almeno 7 notti, fino al -25% su soggiorni di almeno 4 notti. Per tutti gli alloggi.' },
   { id: 'notte', titolo: 'Una notte la offriamo noi', grande: '7=6', sotto: 'Su prenotazioni rimborsabili',
     periodi: [['06-20', '07-24'], ['08-23', '08-29']], rimborsabile: true, entro: null,
-    testo: 'Prenota almeno 7 notti: una te la regaliamo. Per tutte le sistemazioni.' },
+    testo: 'Prenota almeno 7 notti: una te la regaliamo. Per tutti gli alloggi.' },
   { id: 'anticipo', titolo: 'Prenota prima, -25%', grande: '-25%', sotto: 'Minimo 7 notti',
     periodi: [['06-20', '08-29']], rimborsabile: false, entro: '28 febbraio',
     testo: 'Soggiorni di almeno 7 notti tra il 20 giugno e il 29 agosto, prenotati entro il 28 febbraio.' },

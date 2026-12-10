@@ -12,11 +12,11 @@
   /* ------------------------------------------------ testata e piede comuni */
   // V2: Piazzole, Mappa e Info utili diventano voci di primo livello (richiesta del cliente).
   const VOCI = [
-    ['Sistemazioni', 'sistemazioni.html'], ['Piazzole', 'piazzole.html'], ['Mappa', 'mappa.html'],
+    ['Alloggi', 'alloggi.html'], ['Piazzole', 'piazzole.html'], ['Mappa', 'mappa.html'],
     ['Servizi', 'servizi.html'], ['Pet', 'pet.html'], ['Offerte', 'offerte.html'], ['Info utili', 'info-utili.html'], ['Dove siamo', 'index.html#dove'],
   ];
   const qui = location.pathname.split('/').pop() || 'index.html';
-  const attiva = h => (qui.startsWith('casa-mobile') && h === 'sistemazioni.html') || h === qui ? ' aria-current="page"' : '';
+  const attiva = h => ((qui.startsWith('casa-mobile') || qui.startsWith('tenda-lodge')) && h === 'alloggi.html') || h === qui ? ' aria-current="page"' : '';
 
   const testata = document.querySelector('[data-testata]');
   if (testata) {
@@ -110,7 +110,7 @@
 
   /* ------------------------------------------ prenotazione (motore MyGuestCare)
      Ogni [data-prenota] ha date, adulti, bambini ed età. Al submit apre il motore.
-     data-prenota="mirto" (id di SISTEMAZIONI) apre il motore con quell'alloggio per primo. */
+     data-prenota="mirto" (id di ALLOGGI) apre il motore con quell'alloggio per primo. */
   const iso = d => d.toISOString().slice(0, 10);
   const opzioni = (a, b, sel) => Array.from({ length: b - a + 1 }, (_, i) => a + i).map(n => `<option value="${n}"${n === sel ? ' selected' : ''}>${n}</option>`).join('');
   window.montaPrenota = function (f) {
@@ -157,7 +157,7 @@
       if ($p.value <= $a.value) return $err.textContent = 'La partenza deve essere dopo l’arrivo.';
       const eta = $eta ? [...$eta.querySelectorAll('select')].map(s => s.value) : [];
       if (eta.includes('')) { pop?.classList.add('is-aperto'); return $err.textContent = 'Indica l’età di ogni bambino.'; }
-      const prodotto = (window.SISTEMAZIONI || []).find(x => x.id === f.dataset.prenota)?.motore;
+      const prodotto = (window.ALLOGGI || []).find(x => x.id === f.dataset.prenota)?.motore;
       window.open(MOTORE.link({ arrivo: $a.value, partenza: $p.value, adulti: st.adulti, bambini: st.bambini, eta, prodotto }), '_blank', 'noopener');
     });
     f.stato = st; f.disegna = disegna;
@@ -180,7 +180,6 @@
     };
     document.querySelectorAll('[data-stagione]').forEach(el => {
       el.textContent = testi[el.dataset.stagione];
-      if (S.daConfermare) el.closest('[data-stagione-box]')?.classList.add('da-confermare');
     });
   }
 
@@ -308,7 +307,7 @@
     gsap.fromTo(img, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
-  // SISTEMAZIONI IN ORIZZONTALE: la sezione si ferma e le card scorrono di lato
+  // ALLOGGI IN ORIZZONTALE: la sezione si ferma e le card scorrono di lato
   const orz = document.querySelector('.orizzontale');
   if (orz) {
     const bin = orz.querySelector('.orizzontale__binario');

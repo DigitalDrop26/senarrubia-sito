@@ -203,7 +203,7 @@ def scheda(a):
     amb = ''
     for n, (t, fi, voci) in enumerate(a['ambienti'], 1):
         fo = (f'<div class="ambiente__foto"><img src="{src(a, fi)}" alt="" loading="lazy"></div>' if fi is not None
-              else '<div class="ambiente__foto ambiente__foto--vuota"><span class="nota-bozza">Foto da avere</span></div>')
+              else '<div class="ambiente__foto ambiente__foto--vuota"></div>')
         amb += f'''
           <div class="ambiente appare">
             {fo}
@@ -244,10 +244,10 @@ def scheda(a):
         x, y = ancore[zona]
         pin = f'<span class="zona-pin" style="left:{x}%;top:{y}%"></span>'
         alt_mappa = 'Mappa del campeggio con la zona della casa mobile'
-        nota_zona = f'<p style="margin:14px 0 0">Zona {zona}. {dove[zona]}</p>\n            <p style="margin:8px 0 0"><span class="nota-bozza">Distanze da avere dalla struttura</span></p>'
+        nota_zona = f'<p style="margin:14px 0 0">Zona {zona}. {dove[zona]}</p>'
     else:
         pin, alt_mappa = '', 'Mappa del campeggio'
-        nota_zona = '<p style="margin:14px 0 0"><span class="nota-bozza">Zona e distanze da avere dalla struttura</span></p>'
+        nota_zona = ''
     return f'''<!doctype html>
 <html lang="it">
 <head>
@@ -268,7 +268,7 @@ def scheda(a):
 <main>
   <!-- FOTO ----------------------------------------------------------->
   <section class="scheda-apertura contenitore" aria-label="Foto">
-    <nav class="briciole" aria-label="Sei qui" style="color:var(--se-fg-muted)"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="sistemazioni.html">Sistemazioni</a><span aria-hidden="true">/</span><span>{a['nome']}</span></nav>
+    <nav class="briciole" aria-label="Sei qui" style="color:var(--se-fg-muted)"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="alloggi.html">Alloggi</a><span aria-hidden="true">/</span><span>{a['nome']}</span></nav>
     <div class="mosaico" id="mosaico">{mos}
       <div class="mosaico__tutte"><button type="button" class="btn" data-foto="0">{ic('griglia')}Tutte le {len(foto)} foto</button></div>
     </div>
@@ -304,7 +304,7 @@ def scheda(a):
 
       <!-- V2 · COMPRESO E NON COMPRESO ----------------------------------->
       <section class="scheda__blocco" aria-labelledby="t-tar">
-        <h2 id="t-tar" data-righe>Cosa è compreso, e cosa no</h2>
+        <h2 id="t-tar" data-righe>Cosa è compreso, <em>e cosa no</em></h2>
         <p class="sotto">Così sai prima cosa portare da casa e cosa si paga a parte.</p>
         <div class="compreso" id="compreso"></div>
       </section>
@@ -351,13 +351,13 @@ def scheda(a):
         <h2 id="t-grat" data-righe>Gratis nel campeggio</h2>
         <p class="sotto">Per tutti gli ospiti, senza costi in più.</p>
         <ul class="griglia-ic">
-          <li class="appare"><span><svg class="ic"><use href="{IC}#wifi"/></svg></span><span>Wi-Fi<small>Al ristorante e al bar della piscina</small></span></li>
+          <li class="appare"><span><svg class="ic"><use href="{IC}#wifi"/></svg></span><span>Wi-Fi<small>Al ristorante e al Chiosco bar in piscina</small></span></li>
           <li class="appare"><img src="assets/icone/spiaggia-cani.svg" alt=""><span>Spiaggia libera e Dog Beach</span></li>
           <li class="appare"><img src="assets/icone/campo-calcio.svg" alt=""><span>Calcetto</span></li>
           <li class="appare"><img src="assets/icone/beach-tennis-volley.svg" alt=""><span>Beach volley</span></li>
-          <li class="appare"><img src="assets/icone/area-cani.svg" alt=""><span>Dog Park</span></li>
+          <li class="appare"><img src="assets/icone/area-cani.svg" alt=""><span>Dog Area</span></li>
           <li class="appare"><img src="assets/icone/doccia-cani.svg" alt=""><span>Doccia per cani</span></li>
-          <li class="appare"><img src="assets/icone/parco-giochi.svg" alt=""><span>Parco giochi</span></li>
+          <li class="appare"><img src="assets/icone/parco-giochi.svg" alt=""><span>Area giochi bambini</span></li>
           <li class="appare"><img src="assets/icone/barbecue.svg" alt=""><span>Aree barbecue<small>Solo carbonella</small></span></li>
         </ul>
         <h3 style="margin:36px 0 14px;font-size:1.05rem;font-weight:800">Da scaricare</h3>
@@ -395,7 +395,7 @@ def scheda(a):
     <div class="contenitore">
       <div class="intesta">
         <div><p class="occhiello">Anche per {a['persone']} persone</p><h2 class="titolo-l" id="t-altre" data-righe>Potrebbero piacerti anche</h2></div>
-        <a class="link-freccia" href="sistemazioni.html?ospiti={a['persone']}">Confronta tutte {ic('freccia')}</a>
+        <a class="link-freccia" href="alloggi.html?ospiti={a['persone']}">Confrontali tutti {ic('freccia')}</a>
       </div>
       <div class="altre" id="altre" data-alloggio="{a['id']}" data-ospiti="{a['persone']}"></div>
     </div>

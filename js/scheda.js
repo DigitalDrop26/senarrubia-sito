@@ -1,14 +1,14 @@
 /* S'Ena Arrubia — bozza V2: comportamento comune delle schede alloggio generate da genera-schede.py.
-   Legge window.FOTO_SCHEDA ([src, didascalia]) e SISTEMAZIONI (dati.js). */
+   Legge window.FOTO_SCHEDA ([src, didascalia]) e ALLOGGI (dati.js). */
 (function () {
   const ic = n => `<svg class="ic" aria-hidden="true"><use href="assets/icone/sistemazione.svg#${n}"/></svg>`;
 
-  // Altre sistemazioni con almeno gli stessi posti
+  // Altri alloggi con almeno gli stessi posti
   const altre = document.getElementById('altre');
-  if (altre && window.SISTEMAZIONI) {
+  if (altre && window.ALLOGGI) {
     const id = altre.dataset.alloggio, ospiti = +altre.dataset.ospiti || 0;
-    altre.innerHTML = SISTEMAZIONI.filter(s => s.id !== id && s.persone >= ospiti).slice(0, 3).map(s => `
-      <a class="card-s appare" href="${s.pagina || 'sistemazioni.html#' + s.id}">
+    altre.innerHTML = ALLOGGI.filter(s => s.id !== id && s.persone >= ospiti).slice(0, 3).map(s => `
+      <a class="card-s appare" href="${s.pagina || 'alloggi.html#' + s.id}">
         <img src="assets/foto/${s.foto}.jpg" alt="" loading="lazy">
         <span class="card-s__vai" aria-hidden="true">${ic('freccia')}</span>
         <span class="card-s__corpo">

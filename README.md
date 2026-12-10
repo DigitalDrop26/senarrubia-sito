@@ -25,8 +25,8 @@ Tutte le animazioni rispettano `prefers-reduced-motion`.
 
 | File | Contenuto |
 |---|---|
-| `index.html` | Home: hero con stagione e offerte a rotazione, barra di prenotazione, sistemazioni, piazzole, «Prima di partire» |
-| `sistemazioni.html` | Elenco con filtro (tipologia, ospiti, dotazioni), ordine, vista confronto, scheda in breve («i»), cassetto date → motore |
+| `index.html` | Home: hero con stagione e offerte a rotazione, barra di prenotazione, alloggi, piazzole, «Prima di partire» |
+| `alloggi.html` | Elenco con filtro (tipologia, ospiti, dotazioni), ordine, vista confronto, scheda in breve («i»), cassetto date → motore |
 | `casa-mobile-mirto.html` | Scheda alloggio completa con pianta interattiva (fatta a mano) |
 | `casa-mobile-giglio.html`, `casa-mobile-sunset-comfort.html`, `casa-mobile-sunset-comfort-plus.html`, `casa-mobile-fenicottero.html`, `casa-mobile-fenicottero-plus.html`, `tenda-lodge-safari.html`, `tenda-lodge-oasi.html` | Schede alloggio generate da `genera-schede.py`, con pianta interattiva |
 | `piazzole.html` | Piazzole S/M/L, «Con cosa viaggi?», zone sulla mappa, domande frequenti sulle piazzole |
@@ -54,7 +54,7 @@ img/alloggi/<id>/       foto aggiuntive delle schede (850 px, prese dal motore: 
 img/mappa.jpg           ritaglio della mappa A3 ufficiale
 js/dati.js              TUTTI i contenuti variabili (vedi sotto)
 js/sito.js              testata, piede, animazioni comuni a tutte le pagine
-js/filtro.js            filtro della pagina Sistemazioni
+js/filtro.js            filtro della pagina Alloggi
 js/scheda.js            comportamento delle schede alloggio
 js/v2.js                blocchi ripetuti (compreso/non compreso, condizioni, documenti)
 js/mappa.js             coordinate di zone e servizi sulla mappa (in % dell'immagine)
@@ -72,7 +72,7 @@ Testata e piede non sono nell'HTML: li scrive `js/sito.js` su ogni pagina (array
 Ogni contenuto che cambia nel tempo sta in un solo file, letto da tutte le pagine. Sulla piattaforma definitiva
 conviene trasformarlo in campi gestibili dal cliente (custom post type / campi personalizzati o simili):
 
-- `SISTEMAZIONI` — gli 8 alloggi: nome, tipo, posti, m², camere, letti, bagno, dotazioni (`tratti`), foto, pagina, ID sul motore
+- `ALLOGGI` — gli 8 alloggi: nome, tipo, posti, m², camere, letti, bagno, dotazioni (`tratti`), foto, pagina, ID sul motore
 - `STAGIONE` — date di apertura e chiusura
 - `COMPRESO` / `ESCLUSO` — cosa è incluso nella tariffa
 - `CONDIZIONI` — condizioni di prenotazione
@@ -80,8 +80,8 @@ conviene trasformarlo in campi gestibili dal cliente (custom post type / campi p
 - `OFFERTE` — offerte con periodo di validità
 - `DOCUMENTI` — PDF scaricabili
 
-I valori con `daConfermare: true` e gli elementi `.nota-bozza` / `.vuoto-dato` (bordo tratteggiato azzurro)
-sono segnaposto in attesa dei dati della struttura: vanno sostituiti e i due stili eliminati prima della pubblicazione.
+`.vuoto-dato` (il trattino al posto di un numero) e i riquadri foto vuoti restano finché non arrivano dati e foto.
+`daConfermare` non disegna più un bordo, e le note `.nota-bozza` non sono più in pagina.
 
 ## Prenotazioni: motore MyGuestCare (Mycomp)
 

@@ -287,6 +287,9 @@ a.taglia .link-freccia { justify-self: start; }
 .legenda-f button img { width: 30px; height: 30px; }
 .legenda-f button:hover { border-color: var(--se-cotto); }
 .legenda-f button[aria-pressed=true] { background: var(--se-cielo); border-color: var(--se-cielo); color: var(--se-nero); }
+.filtri-mappa { display: grid; gap: 10px; margin-bottom: 16px; }
+.filtri-mappa__riga { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.filtri-mappa__riga h3 { margin: 0; font-size: var(--se-fs-caption); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--se-cotto); }
 .legenda-g { display: grid; gap: 22px; }
 .legenda-g h3 { margin: 0 0 10px; font-size: var(--se-fs-caption); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--se-cotto); }
 @media (max-width: 760px) { .mappa-int__tela { width: 230%; } .punto { width: 26px; height: 26px; } }
@@ -466,15 +469,17 @@ a.taglia .link-freccia { justify-self: start; }
 /* ===================== PAGINA PET (2/12/2026) ===================== */
 .spazi-cane { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--se-space-4); }
 .spazio-cane { background: var(--se-bianco); border-radius: var(--se-radius-lg); overflow: hidden; padding-bottom: 22px; }
-.spazio-cane__foto { aspect-ratio: 4 / 3; display: grid; place-items: center; align-content: center; gap: 12px; border-radius: var(--se-radius-lg) var(--se-radius-lg) 0 0; }
-.spazio-cane__foto img { width: 64px; height: 64px; }
-.spazio-cane h3 { margin: 18px 22px 6px; font-size: 1.15rem; font-weight: 900; color: var(--se-fg-title); }
+.spazio-cane__foto { aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--se-radius-lg) var(--se-radius-lg) 0 0; }
+.spazio-cane__foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.spazio-cane h3 { display: flex; align-items: center; gap: 10px; margin: 18px 22px 6px; font-size: 1.15rem; font-weight: 900; color: var(--se-fg-title); }
+.spazio-cane h3 img { width: 30px; height: 30px; flex: none; }
 .spazio-cane p { margin: 0 22px; font-size: var(--se-fs-small); color: var(--se-fg-muted); line-height: 1.5; }
 .dove-cane { display: grid; grid-template-columns: 5fr 7fr; gap: var(--se-space-4); align-items: stretch; }
 .dove-cane__foto { border-radius: var(--se-radius-lg); min-height: 320px; }
 .dove-cane .in-breve-l { grid-template-columns: 1fr 1fr; margin: 0; align-content: start; }
 .galleria-cani { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.galleria-cani__foto { aspect-ratio: 1; border-radius: var(--se-radius-lg); }
+.galleria-cani__foto { aspect-ratio: 1; border-radius: var(--se-radius-lg); overflow: hidden; }
+.galleria-cani__foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .galleria-cani__nota { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
 .chiusura-cane { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: clamp(28px, 4vw, 48px); }
 .chiusura-cane .lead { margin: 0; }
@@ -496,7 +501,7 @@ a.taglia .link-freccia { justify-self: start; }
 .faq-blocco .faq-lista { margin-top: 0; }
 @media (max-width: 900px) { .faq-blocco { grid-template-columns: 1fr; } }
 
-/* Card sistemazioni: dati più leggibili sulla foto (2/12/2026) */
+/* Card alloggi: dati più leggibili sulla foto (2/12/2026) */
 .card-s::after { background: linear-gradient(180deg, rgba(40, 14, 10, 0) 35%, rgba(40, 14, 10, .55) 65%, rgba(40, 14, 10, .88) 100%); }
 .card-s__dati { gap: 6px; flex-wrap: wrap; }
 .card-s__dati span { padding: 6px 12px 6px 10px; border-radius: var(--se-radius-pill); background: rgba(40, 14, 10, .5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, .18); text-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
