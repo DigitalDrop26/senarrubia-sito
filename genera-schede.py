@@ -4,8 +4,8 @@
 Mirto resta fatta a mano. Le altre 6 si rigenerano con:
     python3 genera-schede.py
 Testi presi dalle schede del sito attuale (senarrubia.com/sistemazioni/…, 13/11/2026).
-Foto: la prima è quella ad alta risoluzione in assets/foto, le altre sono quelle
-ufficiali del motore MyGuestCare (850 px) in img/alloggi/<id>/: da sostituire con gli originali.
+Foto: mosaico, lightbox e «Com'è fatta» usano i file in assets/foto/,
+con i nomi e i testi alt di _modifiche/elenco-foto.csv.
 """
 from pathlib import Path
 
@@ -23,8 +23,8 @@ def pill(n, t):
     return f'<li><svg class="ic"><use href="{IC}#{n}"/></svg>{t}</li>'
 
 
-# foto: (file, didascalia). 'h' = foto alta risoluzione in assets/foto, numero = img/alloggi/<id>/<n>.jpg
-# ambienti: (titolo, indice foto o None, [(icona, testo)])
+# mosaico e gallery: (file senza .jpg, testo alt). gallery è la lightbox, in ordine.
+# ambienti: (titolo, (file, alt) oppure None se la foto manca, [(icona, testo)])
 ALLOGGI = [
     # Giglio (4/12/2026): testo del cliente, foto e pianta in «00. MATERIALE DA CLIENTE». Sono due case non
     # identiche vendute come una sola tipologia: foto di entrambe. Ancora senza ID sul motore.
@@ -34,14 +34,24 @@ ALLOGGI = [
         quarto=('clima', 'Sì', 'aria condizionata'),
         lead='Soggiorno con angolo cottura attrezzato, una camera matrimoniale e una cameretta con due letti singoli. Fuori, una veranda in parte coperta.',
         desc='Casa mobile Giglio: 4 persone, due camere, aria condizionata e veranda semicoperta nella pineta di Arborea.',
-        hero='giglio', hero_dida='La casa mobile Giglio nella pineta',
-        foto=[(1, 'Soggiorno e angolo cottura'), (2, 'Il soggiorno, con la porta della camera'), (0, 'La veranda')],
+        mosaico=[
+            ('camping-village-sena-arrubia-casa-giglio-esterno-01', 'Casa Giglio: esterno con veranda in pineta'),
+            ('camping-village-sena-arrubia-casa-giglio-zona-giorno-01', 'Casa Giglio: zona giorno con cucina'),
+            ('camping-village-sena-arrubia-casa-giglio-cucina-01', 'Casa Giglio: cucina e tavolo'),
+            ('camping-village-sena-arrubia-casa-giglio-esterno-02', 'Casa Giglio: veranda frontale'),
+        ],
+        gallery=[
+            ('camping-village-sena-arrubia-casa-giglio-esterno-01', 'Casa Giglio: esterno con veranda in pineta'),
+            ('camping-village-sena-arrubia-casa-giglio-zona-giorno-01', 'Casa Giglio: zona giorno con cucina'),
+            ('camping-village-sena-arrubia-casa-giglio-cucina-01', 'Casa Giglio: cucina e tavolo'),
+            ('camping-village-sena-arrubia-casa-giglio-esterno-02', 'Casa Giglio: veranda frontale'),
+        ],
         ambienti=[
-            ('Soggiorno e cucina', 1, [('cucina', 'Angolo cottura attrezzato'), ('frigorifero', 'Frigorifero grande'), ('clima', 'Aria condizionata')]),
+            ('Soggiorno e cucina', ('camping-village-sena-arrubia-casa-giglio-zona-giorno-01', 'Casa Giglio: zona giorno con cucina'), [('cucina', 'Angolo cottura attrezzato'), ('frigorifero', 'Frigorifero grande'), ('clima', 'Aria condizionata')]),
             ('Camera matrimoniale', None, [('matrimoniale', 'Letto matrimoniale')]),
             ('Cameretta', None, [('singolo', '2 letti singoli')]),
             ('Bagno', None, [('doccia', 'Doccia e lavabo'), ('wc', 'WC')]),
-            ('Veranda', 'h', [('veranda', 'Semicoperta'), ('tavolo', 'Tavolo e sedie')]),
+            ('Veranda', ('camping-village-sena-arrubia-casa-giglio-esterno-01', 'Casa Giglio: esterno con veranda in pineta'), [('veranda', 'Semicoperta'), ('tavolo', 'Tavolo e sedie')]),
         ],
         dotazioni=dict(
             cucina=[('cucina', 'Angolo cottura attrezzato'), ('frigorifero', 'Frigorifero grande'), ('stoviglie', 'Stoviglie per 4 persone')],
@@ -56,14 +66,34 @@ ALLOGGI = [
         quarto=('clima', 'Sì', 'aria condizionata'),
         lead='Soggiorno con divano e angolo cottura, una camera matrimoniale e una cameretta con due letti singoli e un letto a soppalco. Fuori, una veranda coperta.',
         desc='Casa mobile Sunset Comfort: 5 persone, 24 m², due camere, aria condizionata e veranda coperta nella pineta di Arborea.',
-        hero='sunset-comfort', hero_dida='Le case mobili Sunset Comfort nella pineta',
-        foto=[(2, 'La casa mobile nella pineta'), (0, 'La veranda coperta'), (3, 'Angolo cottura'), (5, 'Camera matrimoniale'), (1, 'Il tavolo del soggiorno'), (4, 'Il bagno')],
+        mosaico=[
+            ('camping-village-sena-arrubia-sunset-comfort-esterno-01', 'Sunset Comfort: esterno con veranda'),
+            ('camping-village-sena-arrubia-sunset-comfort-esterno-02', 'Sunset Comfort: esterno, campo largo'),
+            ('camping-village-sena-arrubia-sunset-comfort-veranda-01', 'Sunset Comfort: veranda'),
+            ('camping-village-sena-arrubia-sunset-comfort-cucina-01', 'Sunset Comfort: cucina'),
+            ('camping-village-sena-arrubia-sunset-comfort-camera-01', 'Sunset Comfort: camera matrimoniale'),
+        ],
+        gallery=[
+            ('camping-village-sena-arrubia-sunset-comfort-esterno-01', 'Sunset Comfort: esterno con veranda'),
+            ('camping-village-sena-arrubia-sunset-comfort-esterno-02', 'Sunset Comfort: esterno, campo largo'),
+            ('camping-village-sena-arrubia-sunset-comfort-veranda-01', 'Sunset Comfort: veranda'),
+            ('camping-village-sena-arrubia-sunset-comfort-cucina-01', 'Sunset Comfort: cucina'),
+            ('camping-village-sena-arrubia-sunset-comfort-camera-01', 'Sunset Comfort: camera matrimoniale'),
+            ('camping-village-sena-arrubia-sunset-comfort-cameretta-01', 'Sunset Comfort: cameretta con letto a castello'),
+            ('camping-village-sena-arrubia-sunset-comfort-bagno-01', 'Sunset Comfort: bagno'),
+            ('camping-village-sena-arrubia-sunset-comfort-veranda-02', 'Sunset Comfort: veranda con pianta'),
+            ('camping-village-sena-arrubia-sunset-comfort-zona-giorno-01', 'Sunset Comfort: zona giorno'),
+            ('camping-village-sena-arrubia-sunset-comfort-camera-02', 'Sunset Comfort: camera, variante'),
+            ('camping-village-sena-arrubia-sunset-comfort-esterno-03', 'Sunset Comfort: esterno, variante'),
+            ('camping-village-sena-arrubia-sunset-comfort-cameretta-02', 'Sunset Comfort: cameretta, variante'),
+            ('camping-village-sena-arrubia-sunset-comfort-zona-giorno-02', 'Sunset Comfort: zona giorno, variante'),
+        ],
         ambienti=[
-            ('Soggiorno e cucina', 3, [('cucina', 'Angolo cottura attrezzato'), ('frigorifero', 'Frigo 93 l'), ('microonde', 'Forno a microonde'), ('clima', 'Aria condizionata')]),
-            ('Camera matrimoniale', 5, [('matrimoniale', 'Letto matrimoniale'), ('zanzariera', 'Zanzariere')]),
-            ('Cameretta', None, [('singolo', '2 letti singoli'), ('castello', 'Letto a soppalco 175 × 65 cm'), ('zanzariera', 'Zanzariere')]),
-            ('Bagno', 4, [('doccia', 'Box doccia e lavabo'), ('wc', 'WC')]),
-            ('Veranda', 0, [('veranda', 'Coperta'), ('tavolo', 'Tavolo e sedie'), ('chiave', 'Cancelletto di sicurezza')]),
+            ('Soggiorno e cucina', ('camping-village-sena-arrubia-sunset-comfort-zona-giorno-01', 'Sunset Comfort: zona giorno'), [('cucina', 'Angolo cottura attrezzato'), ('frigorifero', 'Frigo 93 l'), ('microonde', 'Forno a microonde'), ('clima', 'Aria condizionata')]),
+            ('Camera matrimoniale', ('camping-village-sena-arrubia-sunset-comfort-camera-02', 'Sunset Comfort: camera, variante'), [('matrimoniale', 'Letto matrimoniale'), ('zanzariera', 'Zanzariere')]),
+            ('Cameretta', ('camping-village-sena-arrubia-sunset-comfort-cameretta-02', 'Sunset Comfort: cameretta, variante'), [('singolo', '2 letti singoli'), ('castello', 'Letto a soppalco 175 × 65 cm'), ('zanzariera', 'Zanzariere')]),
+            ('Bagno', ('camping-village-sena-arrubia-sunset-comfort-bagno-01', 'Sunset Comfort: bagno'), [('doccia', 'Box doccia e lavabo'), ('wc', 'WC')]),
+            ('Veranda', ('camping-village-sena-arrubia-sunset-comfort-veranda-02', 'Sunset Comfort: veranda con pianta'), [('veranda', 'Coperta'), ('tavolo', 'Tavolo e sedie'), ('chiave', 'Cancelletto di sicurezza')]),
         ],
         dotazioni=dict(
             cucina=[('cucina', 'Angolo cottura attrezzato'), ('frigorifero', 'Frigo 93 l'), ('microonde', 'Forno a microonde'), ('stoviglie', 'Stoviglie per 5 persone')],
@@ -78,15 +108,33 @@ ALLOGGI = [
         quarto=('veranda', '18 m²', 'veranda coperta'),
         lead='Soggiorno con divano e angolo cottura, una camera matrimoniale, una cameretta con due letti singoli e una con letto a castello. Fuori, una veranda coperta di 18 m².',
         desc='Casa mobile Sunset Comfort Plus: 6 persone, 30 m², tre camere, aria condizionata e veranda coperta di 18 m² nella pineta di Arborea.',
-        hero='sunset-comfort-plus', hero_dida='La casa mobile con la veranda',
-        foto=[(3, 'La veranda coperta di 18 m²'), (6, 'Camera matrimoniale'), (5, 'Cameretta con due letti singoli'), (4, 'Cameretta con letto a castello'), (0, 'Il bagno con box doccia'), (1, 'Il lavabo')],
+        mosaico=[
+            ('camping-village-sena-arrubia-sunset-comfort-plus-esterno-01', 'Sunset Comfort Plus: esterno sotto il pino'),
+            ('camping-village-sena-arrubia-sunset-comfort-plus-veranda-01', 'Sunset Comfort Plus: veranda con tavolo'),
+            ('camping-village-sena-arrubia-sunset-comfort-plus-camera-01', 'Sunset Comfort Plus: camera matrimoniale'),
+            ('camping-village-sena-arrubia-sunset-comfort-plus-cameretta-01', 'Sunset Comfort Plus: cameretta'),
+            ('camping-village-sena-arrubia-sunset-comfort-plus-zona-giorno-03', 'Sunset Comfort Plus: disimpegno verso le camere'),
+        ],
+        gallery=[
+            ('camping-village-sena-arrubia-sunset-comfort-plus-esterno-01', 'Sunset Comfort Plus: esterno sotto il pino'),
+            ('camping-village-sena-arrubia-sunset-comfort-plus-veranda-01', 'Sunset Comfort Plus: veranda con tavolo'),
+            ('camping-village-sena-arrubia-sunset-comfort-plus-camera-01', 'Sunset Comfort Plus: camera matrimoniale'),
+            ('camping-village-sena-arrubia-sunset-comfort-plus-cameretta-01', 'Sunset Comfort Plus: cameretta'),
+            ('camping-village-sena-arrubia-sunset-comfort-plus-zona-giorno-03', 'Sunset Comfort Plus: disimpegno verso le camere'),
+            ('camping-village-sena-arrubia-sunset-comfort-plus-zona-giorno-01', 'Sunset Comfort Plus: zona giorno'),
+            ('camping-village-sena-arrubia-sunset-comfort-plus-zona-giorno-02', 'Sunset Comfort Plus: zona giorno, variante'),
+            ('camping-village-sena-arrubia-sunset-comfort-plus-cucina-01', 'Sunset Comfort Plus: cucina'),
+            ('camping-village-sena-arrubia-sunset-comfort-plus-cameretta-02', 'Sunset Comfort Plus: cameretta, variante'),
+            ('camping-village-sena-arrubia-sunset-comfort-plus-cucina-02', 'Sunset Comfort Plus: cucina e bagno'),
+            ('camping-village-sena-arrubia-sunset-comfort-plus-bagno-01', 'Sunset Comfort Plus: bagno'),
+        ],
         ambienti=[
-            ('Soggiorno e cucina', None, [('cucina', 'Angolo cottura con lavello'), ('frigorifero', 'Frigorifero'), ('microonde', 'Forno a microonde'), ('clima', 'Aria condizionata')]),
-            ('Camera matrimoniale', 6, [('matrimoniale', 'Letto matrimoniale'), ('zanzariera', 'Zanzariere')]),
-            ('Cameretta con due letti', 5, [('singolo', '2 letti singoli'), ('zanzariera', 'Zanzariere')]),
-            ('Cameretta con letto a castello', 4, [('castello', 'Letto a castello'), ('zanzariera', 'Zanzariere')]),
-            ('Bagno', 0, [('doccia', 'Box doccia e lavabo'), ('wc', 'WC')]),
-            ('Veranda', 3, [('veranda', 'Coperta, 18 m²'), ('tavolo', 'Tavolo e sedie'), ('chiave', 'Cancelletto di sicurezza')]),
+            ('Soggiorno e cucina', ('camping-village-sena-arrubia-sunset-comfort-plus-zona-giorno-01', 'Sunset Comfort Plus: zona giorno'), [('cucina', 'Angolo cottura con lavello'), ('frigorifero', 'Frigorifero'), ('microonde', 'Forno a microonde'), ('clima', 'Aria condizionata')]),
+            ('Camera matrimoniale', ('camping-village-sena-arrubia-sunset-comfort-plus-camera-01', 'Sunset Comfort Plus: camera matrimoniale'), [('matrimoniale', 'Letto matrimoniale'), ('zanzariera', 'Zanzariere')]),
+            ('Cameretta con due letti', ('camping-village-sena-arrubia-sunset-comfort-plus-cameretta-02', 'Sunset Comfort Plus: cameretta, variante'), [('singolo', '2 letti singoli'), ('zanzariera', 'Zanzariere')]),
+            ('Cameretta con letto a castello', ('camping-village-sena-arrubia-sunset-comfort-plus-zona-giorno-03', 'Sunset Comfort Plus: disimpegno verso le camere'), [('castello', 'Letto a castello'), ('zanzariera', 'Zanzariere')]),
+            ('Bagno', ('camping-village-sena-arrubia-sunset-comfort-plus-bagno-01', 'Sunset Comfort Plus: bagno'), [('doccia', 'Box doccia e lavabo'), ('wc', 'WC')]),
+            ('Veranda', ('camping-village-sena-arrubia-sunset-comfort-plus-veranda-01', 'Sunset Comfort Plus: veranda con tavolo'), [('veranda', 'Coperta, 18 m²'), ('tavolo', 'Tavolo e sedie'), ('chiave', 'Cancelletto di sicurezza')]),
         ],
         dotazioni=dict(
             cucina=[('cucina', 'Angolo cottura con lavello'), ('frigorifero', 'Frigorifero'), ('microonde', 'Forno a microonde'), ('stoviglie', 'Stoviglie per 6 persone')],
@@ -101,14 +149,36 @@ ALLOGGI = [
         quarto=('separato', 'Sì', 'WC separato dal bagno'),
         lead='Zona giorno di 15 m² con divano e angolo cottura, due camere con letti singoli e una matrimoniale con accesso diretto al bagno. Il bagno è diviso in due ambienti: doccia e lavabo da una parte, WC dall’altra.',
         desc='Casa mobile Fenicottero: 6 persone, 34 m², tre camere, WC separato, aria condizionata e veranda coperta nella pineta di Arborea.',
-        hero='fenicottero', hero_dida='La casa mobile Fenicottero',
-        foto=[(1, 'Zona giorno con divano e angolo cottura'), (2, 'Camera matrimoniale'), (4, 'Camera con due letti singoli'), (5, 'Zona giorno e WC indipendente'), (3, 'Box doccia e lavabo'), (6, 'Seconda camera con letti singoli'), (0, 'Le case mobili Fenicottero nella pineta')],
+        mosaico=[
+            ('camping-village-sena-arrubia-casa-fenicottero-esterno-01', 'Casa Fenicottero: casa mobile con veranda in pineta'),
+            ('camping-village-sena-arrubia-casa-fenicottero-zona-giorno-01', 'Casa Fenicottero: zona giorno'),
+            ('camping-village-sena-arrubia-casa-fenicottero-plus-camera-01', 'Fenicottero Plus: camera matrimoniale'),
+            ('camping-village-sena-arrubia-casa-fenicottero-plus-cameretta-03', 'Fenicottero Plus: cameretta, variante'),
+            ('camping-village-sena-arrubia-casa-fenicottero-zona-giorno-03', 'Casa Fenicottero: zona giorno, variante'),
+        ],
+        gallery=[
+            ('camping-village-sena-arrubia-casa-fenicottero-esterno-01', 'Casa Fenicottero: casa mobile con veranda in pineta'),
+            ('camping-village-sena-arrubia-casa-fenicottero-zona-giorno-01', 'Casa Fenicottero: zona giorno'),
+            ('camping-village-sena-arrubia-casa-fenicottero-plus-camera-01', 'Fenicottero Plus: camera matrimoniale'),
+            ('camping-village-sena-arrubia-casa-fenicottero-plus-cameretta-03', 'Fenicottero Plus: cameretta, variante'),
+            ('camping-village-sena-arrubia-casa-fenicottero-plus-bagno-01', 'Fenicottero Plus: bagno con doccia'),
+            ('camping-village-sena-arrubia-casa-fenicottero-zona-giorno-03', 'Casa Fenicottero: zona giorno, variante'),
+            ('camping-village-sena-arrubia-casa-fenicottero-esterno-05', 'Fenicottero (2023): case in pineta, campo largo'),
+            ('camping-village-sena-arrubia-casa-fenicottero-esterno-06', 'Fenicottero (2023): case mobili sotto i pini'),
+            ('camping-village-sena-arrubia-casa-fenicottero-esterno-sera-01', 'Fenicottero (2023): casa illuminata la sera'),
+            ('camping-village-sena-arrubia-casa-fenicottero-veranda-02', 'Casa Fenicottero: veranda coperta'),
+            ('camping-village-sena-arrubia-casa-fenicottero-cucina-01', 'Casa Fenicottero: cucina e divano'),
+            ('camping-village-sena-arrubia-casa-fenicottero-esterno-02', 'Casa Fenicottero: esterno in pineta'),
+            ('camping-village-sena-arrubia-casa-fenicottero-esterno-03', 'Casa Fenicottero: veranda con scalini'),
+            ('camping-village-sena-arrubia-casa-fenicottero-veranda-01', 'Casa Fenicottero: veranda in legno con fioriere'),
+            ('camping-village-sena-arrubia-casa-fenicottero-esterno-04', 'Fenicottero (2023): case mobili in pineta'),
+        ],
         ambienti=[
-            ('Zona giorno', 1, [('divano-letto', 'Divano'), ('cucina', 'Angolo cottura attrezzato'), ('frigorifero', 'Frigo 160 l + freezer 30 l'), ('microonde', 'Forno a microonde'), ('clima', 'Aria condizionata')]),
-            ('Camera matrimoniale', 2, [('matrimoniale', 'Letto matrimoniale'), ('doccia', 'Accesso diretto al bagno'), ('zanzariera', 'Zanzariere')]),
-            ('Due camere con letti singoli', 4, [('singolo', '2 letti singoli 80 × 190 cm per camera'), ('zanzariera', 'Zanzariere')]),
-            ('Bagno e WC separati', 3, [('doccia', 'Box doccia e lavabo'), ('wc', 'WC in un ambiente a parte')]),
-            ('Veranda', 0, [('veranda', 'In legno, coperta'), ('tavolo', 'Tavolo e sedie'), ('chiave', 'Cancelletto di sicurezza')]),
+            ('Zona giorno', ('camping-village-sena-arrubia-casa-fenicottero-cucina-01', 'Casa Fenicottero: cucina e divano'), [('divano-letto', 'Divano'), ('cucina', 'Angolo cottura attrezzato'), ('frigorifero', 'Frigo 160 l + freezer 30 l'), ('microonde', 'Forno a microonde'), ('clima', 'Aria condizionata')]),
+            ('Camera matrimoniale', ('camping-village-sena-arrubia-casa-fenicottero-plus-camera-01', 'Fenicottero Plus: camera matrimoniale'), [('matrimoniale', 'Letto matrimoniale'), ('doccia', 'Accesso diretto al bagno'), ('zanzariera', 'Zanzariere')]),
+            ('Due camere con letti singoli', ('camping-village-sena-arrubia-casa-fenicottero-plus-cameretta-03', 'Fenicottero Plus: cameretta, variante'), [('singolo', '2 letti singoli 80 × 190 cm per camera'), ('zanzariera', 'Zanzariere')]),
+            ('Bagno e WC separati', ('camping-village-sena-arrubia-casa-fenicottero-plus-bagno-01', 'Fenicottero Plus: bagno con doccia'), [('doccia', 'Box doccia e lavabo'), ('wc', 'WC in un ambiente a parte')]),
+            ('Veranda', ('camping-village-sena-arrubia-casa-fenicottero-veranda-02', 'Casa Fenicottero: veranda coperta'), [('veranda', 'In legno, coperta'), ('tavolo', 'Tavolo e sedie'), ('chiave', 'Cancelletto di sicurezza')]),
         ],
         evidenza='<strong>WC separato dal bagno.</strong> Doccia e lavabo da una parte, WC dall’altra: due persone possono usarli insieme.',
         dotazioni=dict(
@@ -124,14 +194,37 @@ ALLOGGI = [
         quarto=('separato', 'Sì', 'WC separato dal bagno'),
         lead='La più grande: zona giorno di 17,5 m² con divano e angolo cottura, due camere con letti singoli e una matrimoniale con accesso diretto al bagno. Il bagno è diviso in due ambienti.',
         desc='Casa mobile Fenicottero Plus: 6 persone, 36,4 m², tre camere, WC separato, aria condizionata e veranda coperta nella pineta di Arborea.',
-        hero='fenicottero-plus', hero_dida='La veranda coperta',
-        foto=[(2, 'Zona giorno di 17,5 m²'), (3, 'Camera matrimoniale'), (8, 'Camera con due letti singoli'), (7, 'La veranda coperta'), (6, 'Seconda camera con letti singoli'), (4, 'Box doccia e lavabo'), (5, 'Zona giorno e WC indipendente'), (1, 'Le case mobili nella pineta')],
+        mosaico=[
+            ('camping-village-sena-arrubia-casa-fenicottero-plus-esterno-01', 'Fenicottero Plus: casa mobile con veranda coperta nella pineta'),
+            ('camping-village-sena-arrubia-casa-fenicottero-plus-zona-giorno-02', 'Fenicottero Plus: zona giorno luminosa'),
+            ('camping-village-sena-arrubia-casa-fenicottero-plus-camera-01', 'Fenicottero Plus: camera matrimoniale'),
+            ('camping-village-sena-arrubia-casa-fenicottero-plus-cameretta-01', 'Fenicottero Plus: cameretta con due letti'),
+            ('camping-village-sena-arrubia-casa-fenicottero-plus-cucina-01', 'Fenicottero Plus: cucina e soggiorno'),
+        ],
+        gallery=[
+            ('camping-village-sena-arrubia-casa-fenicottero-plus-esterno-01', 'Fenicottero Plus: casa mobile con veranda coperta nella pineta'),
+            ('camping-village-sena-arrubia-casa-fenicottero-plus-veranda-01', 'Fenicottero Plus: veranda coperta'),
+            ('camping-village-sena-arrubia-casa-fenicottero-plus-zona-giorno-01', 'Fenicottero Plus: zona giorno con divano blu'),
+            ('camping-village-sena-arrubia-casa-fenicottero-plus-camera-01', 'Fenicottero Plus: camera matrimoniale'),
+            ('camping-village-sena-arrubia-casa-fenicottero-plus-cameretta-01', 'Fenicottero Plus: cameretta con due letti'),
+            ('camping-village-sena-arrubia-casa-fenicottero-plus-cucina-01', 'Fenicottero Plus: cucina e soggiorno'),
+            ('camping-village-sena-arrubia-casa-fenicottero-plus-zona-giorno-03', 'Fenicottero Plus: divano e cucina'),
+            ('camping-village-sena-arrubia-casa-fenicottero-plus-zona-giorno-04', 'Fenicottero Plus: tavolo e disimpegno'),
+            ('camping-village-sena-arrubia-casa-fenicottero-plus-cameretta-02', 'Fenicottero Plus: cameretta, luce scura'),
+            ('camping-village-sena-arrubia-casa-fenicottero-plus-zona-giorno-05', 'Fenicottero Plus: zona giorno, campo largo'),
+            ('camping-village-sena-arrubia-casa-fenicottero-plus-camera-02', 'Fenicottero Plus: camera matrimoniale, variante'),
+            ('camping-village-sena-arrubia-casa-fenicottero-plus-zona-giorno-06', 'Fenicottero Plus: zona pranzo e bagno'),
+            ('camping-village-sena-arrubia-casa-fenicottero-plus-zona-giorno-07', 'Fenicottero Plus: soggiorno con orchidea'),
+            ('camping-village-sena-arrubia-casa-fenicottero-plus-bagno-01', 'Fenicottero Plus: bagno con doccia'),
+            ('camping-village-sena-arrubia-casa-fenicottero-plus-cameretta-03', 'Fenicottero Plus: cameretta, variante'),
+            ('camping-village-sena-arrubia-casa-fenicottero-plus-zona-giorno-02', 'Fenicottero Plus: zona giorno luminosa'),
+        ],
         ambienti=[
-            ('Zona giorno', 2, [('divano-letto', 'Divano'), ('cucina', 'Angolo cottura attrezzato'), ('frigorifero', 'Frigo 160 l + freezer 30 l'), ('microonde', 'Forno a microonde'), ('clima', 'Aria condizionata')]),
-            ('Camera matrimoniale', 3, [('matrimoniale', 'Letto matrimoniale'), ('doccia', 'Accesso diretto al bagno'), ('zanzariera', 'Zanzariere')]),
-            ('Due camere con letti singoli', 8, [('singolo', '2 letti singoli 80 × 190 cm per camera'), ('zanzariera', 'Zanzariere')]),
-            ('Bagno e WC separati', 4, [('doccia', 'Box doccia e lavabo'), ('wc', 'WC in un ambiente a parte')]),
-            ('Veranda', 7, [('veranda', 'In legno, coperta'), ('tavolo', 'Tavolo e sedie'), ('chiave', 'Cancelletto di sicurezza')]),
+            ('Zona giorno', ('camping-village-sena-arrubia-casa-fenicottero-plus-zona-giorno-07', 'Fenicottero Plus: soggiorno con orchidea'), [('divano-letto', 'Divano'), ('cucina', 'Angolo cottura attrezzato'), ('frigorifero', 'Frigo 160 l + freezer 30 l'), ('microonde', 'Forno a microonde'), ('clima', 'Aria condizionata')]),
+            ('Camera matrimoniale', ('camping-village-sena-arrubia-casa-fenicottero-plus-camera-01', 'Fenicottero Plus: camera matrimoniale'), [('matrimoniale', 'Letto matrimoniale'), ('doccia', 'Accesso diretto al bagno'), ('zanzariera', 'Zanzariere')]),
+            ('Due camere con letti singoli', ('camping-village-sena-arrubia-casa-fenicottero-plus-cameretta-03', 'Fenicottero Plus: cameretta, variante'), [('singolo', '2 letti singoli 80 × 190 cm per camera'), ('zanzariera', 'Zanzariere')]),
+            ('Bagno e WC separati', ('camping-village-sena-arrubia-casa-fenicottero-plus-bagno-01', 'Fenicottero Plus: bagno con doccia'), [('doccia', 'Box doccia e lavabo'), ('wc', 'WC in un ambiente a parte')]),
+            ('Veranda', ('camping-village-sena-arrubia-casa-fenicottero-plus-veranda-01', 'Fenicottero Plus: veranda coperta'), [('veranda', 'In legno, coperta'), ('tavolo', 'Tavolo e sedie'), ('chiave', 'Cancelletto di sicurezza')]),
         ],
         evidenza='<strong>WC separato dal bagno.</strong> Doccia e lavabo da una parte, WC dall’altra: due persone possono usarli insieme.',
         dotazioni=dict(
@@ -147,14 +240,30 @@ ALLOGGI = [
         quarto=('tavolo', 'Sì', 'tavolo e sedie fuori'),
         lead='I comfort di una casa per chi ama la vita all’aria aperta. Una camera matrimoniale, una cameretta con letto singolo e letto a castello, cucina attrezzata e bagno con doccia. L’ingresso si chiude con la zip.',
         desc='Tenda Lodge Safari: 5 persone, 27 m², due camere, cucina e bagno privato, nella pineta di Arborea.',
-        hero='tenda-safari', hero_dida='La tenda Safari nella pineta',
-        foto=[(1, 'La zona giorno con il frigorifero'), (2, 'Cucina e ingresso sulla pedana'), (4, 'Camera matrimoniale'), (3, 'Cameretta con letto singolo e castello'), (0, 'Le tende Safari nella pineta')],
+        mosaico=[
+            ('camping-village-sena-arrubia-tenda-safari-esterno-01', 'Tenda Safari: esterno tra i pini'),
+            ('camping-village-sena-arrubia-tenda-safari-zona-giorno-01', 'Tenda Safari: zona pranzo'),
+            ('camping-village-sena-arrubia-tenda-safari-cucina-01', 'Tenda Safari: angolo cottura'),
+            ('camping-village-sena-arrubia-tenda-safari-camera-01', 'Tenda Safari: camera matrimoniale'),
+            ('camping-village-sena-arrubia-tenda-safari-cameretta-01', 'Tenda Safari: cameretta con letto a castello'),
+        ],
+        gallery=[
+            ('camping-village-sena-arrubia-tenda-safari-esterno-01', 'Tenda Safari: esterno tra i pini'),
+            ('camping-village-sena-arrubia-tenda-safari-zona-giorno-01', 'Tenda Safari: zona pranzo'),
+            ('camping-village-sena-arrubia-tenda-safari-cucina-01', 'Tenda Safari: angolo cottura'),
+            ('camping-village-sena-arrubia-tenda-safari-camera-01', 'Tenda Safari: camera matrimoniale'),
+            ('camping-village-sena-arrubia-tenda-safari-cameretta-01', 'Tenda Safari: cameretta con letto a castello'),
+            ('camping-village-sena-arrubia-tenda-safari-veranda-01', 'Tenda Safari: veranda con ombrellone'),
+            ('camping-village-sena-arrubia-tenda-safari-veranda-02', 'Tenda Safari: ingresso e veranda in legno'),
+            ('camping-village-sena-arrubia-tenda-safari-esterno-02', 'Tenda Safari: esterno in pineta, controluce'),
+            ('camping-village-sena-arrubia-tenda-safari-bagno-01', 'Tenda Safari: bagno'),
+        ],
         ambienti=[
-            ('Cucina', 2, [('cucina', 'Piano cottura e lavello'), ('frigorifero', 'Frigorifero'), ('stoviglie', 'Stoviglie')]),
-            ('Camera matrimoniale', 4, [('matrimoniale', 'Letto matrimoniale')]),
-            ('Cameretta', 3, [('singolo', 'Letto singolo'), ('castello', 'Letto a castello')]),
-            ('Bagno', None, [('doccia', 'Doccia e lavabo'), ('wc', 'WC')]),
-            ('Fuori', 0, [('tavolo', 'Tavolo e sedie'), ('chiave', 'Ingresso con chiusura a zip')]),
+            ('Cucina', ('camping-village-sena-arrubia-tenda-safari-cucina-01', 'Tenda Safari: angolo cottura'), [('cucina', 'Piano cottura e lavello'), ('frigorifero', 'Frigorifero'), ('stoviglie', 'Stoviglie')]),
+            ('Camera matrimoniale', ('camping-village-sena-arrubia-tenda-safari-camera-01', 'Tenda Safari: camera matrimoniale'), [('matrimoniale', 'Letto matrimoniale')]),
+            ('Cameretta', ('camping-village-sena-arrubia-tenda-safari-cameretta-01', 'Tenda Safari: cameretta con letto a castello'), [('singolo', 'Letto singolo'), ('castello', 'Letto a castello')]),
+            ('Bagno', ('camping-village-sena-arrubia-tenda-safari-bagno-01', 'Tenda Safari: bagno'), [('doccia', 'Doccia e lavabo'), ('wc', 'WC')]),
+            ('Fuori', ('camping-village-sena-arrubia-tenda-safari-veranda-01', 'Tenda Safari: veranda con ombrellone'), [('tavolo', 'Tavolo e sedie'), ('chiave', 'Ingresso con chiusura a zip')]),
         ],
         dotazioni=dict(
             cucina=[('cucina', 'Piano cottura e lavello'), ('frigorifero', 'Frigorifero'), ('stoviglie', 'Stoviglie per 5 persone')],
@@ -169,14 +278,27 @@ ALLOGGI = [
         quarto=('chiave', 'Sì', 'si chiude a chiave'),
         lead='L’atmosfera del campeggio senza rinunciare ai comfort di casa. Una camera matrimoniale, una cameretta con letto singolo e letto a castello, cucina attrezzata e bagno privato. Si chiude a chiave.',
         desc='Tenda Lodge Oasi: 5 persone, 27 m², due camere, cucina e bagno privato, chiudibile a chiave, nella pineta di Arborea.',
-        hero='tenda-oasi', hero_dida='La tenda Oasi nella pineta',
-        foto=[(5, 'La cucina'), (4, 'Camera matrimoniale'), (2, 'Cameretta con letto singolo e castello'), (3, 'Il bagno'), (0, 'Le tende Oasi')],
+        mosaico=[
+            ('camping-village-sena-arrubia-tenda-oasi-esterno-01', 'Tenda Oasi: veranda con bicicletta sotto il pino'),
+            ('camping-village-sena-arrubia-tenda-oasi-cucina-01', 'Tenda Oasi: cucina e zona pranzo'),
+            ('camping-village-sena-arrubia-tenda-oasi-camera-01', 'Tenda Oasi: camera'),
+            ('camping-village-sena-arrubia-tenda-oasi-cameretta-01', 'Tenda Oasi: cameretta con letto a castello'),
+            ('camping-village-sena-arrubia-tenda-oasi-bagno-01', 'Tenda Oasi: bagno'),
+        ],
+        gallery=[
+            ('camping-village-sena-arrubia-tenda-oasi-esterno-01', 'Tenda Oasi: veranda con bicicletta sotto il pino'),
+            ('camping-village-sena-arrubia-tenda-oasi-cucina-01', 'Tenda Oasi: cucina e zona pranzo'),
+            ('camping-village-sena-arrubia-tenda-oasi-camera-01', 'Tenda Oasi: camera'),
+            ('camping-village-sena-arrubia-tenda-oasi-cameretta-01', 'Tenda Oasi: cameretta con letto a castello'),
+            ('camping-village-sena-arrubia-tenda-oasi-bagno-01', 'Tenda Oasi: bagno'),
+            ('camping-village-sena-arrubia-tenda-oasi-esterno-02', 'Tenda Oasi: esterno in pineta'),
+        ],
         ambienti=[
-            ('Cucina', 5, [('cucina', 'Cucina attrezzata'), ('frigorifero', 'Frigorifero'), ('stoviglie', 'Stoviglie')]),
-            ('Camera matrimoniale', 4, [('matrimoniale', 'Letto matrimoniale')]),
-            ('Cameretta', 2, [('singolo', 'Letto singolo'), ('castello', 'Letto a castello')]),
-            ('Bagno', 3, [('doccia', 'Doccia e lavabo'), ('wc', 'WC')]),
-            ('Fuori', 'h', [('ombrellone', 'Ombrellone'), ('tavolo', 'Tavolo e sedie'), ('chiave', 'Cancelletto di sicurezza')]),
+            ('Cucina', ('camping-village-sena-arrubia-tenda-oasi-cucina-01', 'Tenda Oasi: cucina e zona pranzo'), [('cucina', 'Cucina attrezzata'), ('frigorifero', 'Frigorifero'), ('stoviglie', 'Stoviglie')]),
+            ('Camera matrimoniale', ('camping-village-sena-arrubia-tenda-oasi-camera-01', 'Tenda Oasi: camera'), [('matrimoniale', 'Letto matrimoniale')]),
+            ('Cameretta', ('camping-village-sena-arrubia-tenda-oasi-cameretta-01', 'Tenda Oasi: cameretta con letto a castello'), [('singolo', 'Letto singolo'), ('castello', 'Letto a castello')]),
+            ('Bagno', ('camping-village-sena-arrubia-tenda-oasi-bagno-01', 'Tenda Oasi: bagno'), [('doccia', 'Doccia e lavabo'), ('wc', 'WC')]),
+            ('Fuori', ('camping-village-sena-arrubia-tenda-oasi-esterno-01', 'Tenda Oasi: veranda con bicicletta sotto il pino'), [('ombrellone', 'Ombrellone'), ('tavolo', 'Tavolo e sedie'), ('chiave', 'Cancelletto di sicurezza')]),
         ],
         dotazioni=dict(
             cucina=[('cucina', 'Cucina attrezzata'), ('frigorifero', 'Frigorifero'), ('stoviglie', 'Stoviglie per 5 persone')],
@@ -188,22 +310,27 @@ ALLOGGI = [
 ]
 
 
-def src(a, f):
-    return f'assets/foto/{a["hero"]}.jpg' if f == 'h' else f'img/alloggi/{a["id"]}/{f}.jpg'
+def foto_src(nome):
+    return f'assets/foto/{nome}.jpg'
 
 
 def scheda(a):
     nome_pieno = f'{a["tipo"]} {a["nome"]}'
     art = 'della casa mobile' if a['tipo'] == 'Casa mobile' else 'della tenda lodge'
-    # in testa la foto ad alta risoluzione, poi quelle del motore
-    foto = [('h', a['hero_dida'])] + a['foto']
+    gallery = a['gallery']
+    pos = {}
+    for i, (f, _) in enumerate(gallery):
+        pos.setdefault(f, i)
     mos = ''.join(
-        f'\n      <button type="button" data-foto="{i}"><img src="{src(a, f)}" alt="{d}"></button>'
-        for i, (f, d) in enumerate(foto[:5]))
+        f'\n      <button type="button" data-foto="{pos[f]}"><img src="{foto_src(f)}" alt="{d}"></button>'
+        for f, d in a['mosaico'])
     amb = ''
     for n, (t, fi, voci) in enumerate(a['ambienti'], 1):
-        fo = (f'<div class="ambiente__foto"><img src="{src(a, fi)}" alt="" loading="lazy"></div>' if fi is not None
-              else '<div class="ambiente__foto ambiente__foto--vuota"></div>')
+        if fi is None:
+            fo = '<div class="ambiente__foto ambiente__foto--vuota"></div>'
+        else:
+            f, alt = fi
+            fo = f'<div class="ambiente__foto"><img src="{foto_src(f)}" alt="{alt}" loading="lazy"></div>'
         amb += f'''
           <div class="ambiente appare">
             {fo}
@@ -229,7 +356,7 @@ def scheda(a):
     d = a['dotazioni']
     dot = ''.join(f'<h3>{t}</h3><ul class="dotazioni-l">{"".join(pill(i, x) for i, x in d[k])}</ul>\n    '
                   for k, t in [('cucina', 'Cucina'), ('dormire', 'Dormire'), ('bagno', 'Bagno'), ('fuori', 'Casa e fuori')])
-    fl = ',\n    '.join(f"['{src(a, f)}', '{c}']" for f, c in foto)
+    fl = ',\n    '.join(f"['{foto_src(f)}', '{c.replace(chr(39), chr(92)+chr(39))}']" for f, c in gallery)
     qi, qs, qt = a['quarto']
     # Stesse ancore di js/mappa.js (MAPPA.zone): l'ovale della scheda è centrato su x, y.
     ancore = {100: (72.6, 55.5), 200: (58.8, 61.8), 300: (37.8, 58), 400: (61.2, 32.5)}
@@ -270,7 +397,7 @@ def scheda(a):
   <section class="scheda-apertura contenitore" aria-label="Foto">
     <nav class="briciole" aria-label="Sei qui" style="color:var(--se-fg-muted)"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="alloggi.html">Alloggi</a><span aria-hidden="true">/</span><span>{a['nome']}</span></nav>
     <div class="mosaico" id="mosaico">{mos}
-      <div class="mosaico__tutte"><button type="button" class="btn" data-foto="0">{ic('griglia')}Tutte le {len(foto)} foto</button></div>
+      <div class="mosaico__tutte"><button type="button" class="btn" data-foto="0">{ic('griglia')}Tutte le {len(gallery)} foto</button></div>
     </div>
   </section>
 

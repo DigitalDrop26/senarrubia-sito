@@ -6,7 +6,8 @@
 window.ALLOGGI = [
   {
     id: 'mirto', motore: 71, bagno: 'Bagno con doccia e lavabo, WC in un ambiente a parte', nome: 'Casa mobile Mirto', tipo: 'casa', pagina: 'casa-mobile-mirto.html',
-    foto: 'mirto-esterno', foto2: 'mirto-soggiorno',
+    foto: 'camping-village-sena-arrubia-casa-mirto-esterno-01', alt: 'Casa Mirto: esterno in pineta',
+    foto2: 'camping-village-sena-arrubia-casa-mirto-cucina-01', alt2: 'Casa Mirto: cucina e zona pranzo',
     persone: 5, mq: 26, camere: 2,
     letti: 'Matrimoniale, 2 singoli e divano letto',
     frase: 'Soggiorno con divano letto, due camere e WC in un ambiente separato dal bagno.',
@@ -17,7 +18,8 @@ window.ALLOGGI = [
   {
     // Giglio (4/12/2026, testo del cliente): due case non identiche vendute come una tipologia. Manca l'ID sul motore.
     id: 'giglio', motore: null, zona: 300, bagno: 'Bagno con WC, doccia e lavabo', nome: 'Casa mobile Giglio', tipo: 'casa', pagina: 'casa-mobile-giglio.html',
-    foto: 'giglio', foto2: 'giglio-soggiorno',
+    foto: 'camping-village-sena-arrubia-casa-giglio-esterno-01', alt: 'Casa Giglio: esterno con veranda in pineta',
+    foto2: 'camping-village-sena-arrubia-casa-giglio-zona-giorno-01', alt2: 'Casa Giglio: zona giorno con cucina',
     persone: 4, mq: 26, camere: 2,
     letti: 'Matrimoniale e 2 singoli',
     frase: 'Camera matrimoniale, cameretta con due letti singoli e veranda in parte coperta.',
@@ -27,7 +29,8 @@ window.ALLOGGI = [
   },
   {
     id: 'sunset-comfort', motore: 50, bagno: 'Bagno privato con WC, doccia e lavabo', nome: 'Casa mobile Sunset Comfort', tipo: 'casa', pagina: 'casa-mobile-sunset-comfort.html',
-    foto: 'sunset-comfort', foto2: 'sunset-comfort',
+    foto: 'camping-village-sena-arrubia-sunset-comfort-esterno-01', alt: 'Sunset Comfort: esterno con veranda',
+    foto2: 'camping-village-sena-arrubia-sunset-comfort-zona-giorno-01', alt2: 'Sunset Comfort: zona giorno',
     persone: 5, mq: 24, camere: 2,
     letti: 'Matrimoniale, 2 singoli e letto a soppalco',
     frase: 'Camera matrimoniale e cameretta con due letti singoli e un letto a soppalco.',
@@ -37,7 +40,8 @@ window.ALLOGGI = [
   },
   {
     id: 'sunset-comfort-plus', motore: 56, bagno: 'Bagno privato con WC, doccia e lavabo', nome: 'Casa mobile Sunset Comfort Plus', tipo: 'casa', pagina: 'casa-mobile-sunset-comfort-plus.html',
-    foto: 'sunset-comfort-plus', foto2: 'sunset-comfort-plus',
+    foto: 'camping-village-sena-arrubia-sunset-comfort-plus-esterno-01', alt: 'Sunset Comfort Plus: esterno sotto il pino',
+    foto2: 'camping-village-sena-arrubia-sunset-comfort-plus-cucina-01', alt2: 'Sunset Comfort Plus: cucina',
     persone: 6, mq: 30, camere: 3,
     letti: 'Matrimoniale, 2 singoli e letto a castello',
     frase: 'Tre camere e una veranda coperta di 18 m².',
@@ -47,7 +51,8 @@ window.ALLOGGI = [
   },
   {
     id: 'fenicottero', motore: 91, bagno: 'Bagno diviso in due: doccia e lavabo da una parte, WC dall’altra', nome: 'Casa mobile Fenicottero', tipo: 'casa', pagina: 'casa-mobile-fenicottero.html',
-    foto: 'fenicottero', foto2: 'fenicottero-interno',
+    foto: 'camping-village-sena-arrubia-casa-fenicottero-esterno-01', alt: 'Casa Fenicottero: casa mobile con veranda in pineta',
+    foto2: 'camping-village-sena-arrubia-casa-fenicottero-zona-giorno-01', alt2: 'Casa Fenicottero: zona giorno',
     persone: 6, mq: 34, camere: 3,
     letti: 'Matrimoniale e 4 singoli',
     frase: 'Zona giorno di 15 m², tre camere e bagno diviso in due ambienti.',
@@ -57,7 +62,8 @@ window.ALLOGGI = [
   },
   {
     id: 'fenicottero-plus', motore: 94, bagno: 'Bagno diviso in due: doccia e lavabo da una parte, WC dall’altra', nome: 'Casa mobile Fenicottero Plus', tipo: 'casa', pagina: 'casa-mobile-fenicottero-plus.html',
-    foto: 'fenicottero-plus', foto2: 'fenicottero-plus-interno',
+    foto: 'camping-village-sena-arrubia-casa-fenicottero-plus-esterno-01', alt: 'Fenicottero Plus: casa mobile con veranda coperta nella pineta',
+    foto2: 'camping-village-sena-arrubia-casa-fenicottero-plus-zona-giorno-02', alt2: 'Fenicottero Plus: zona giorno luminosa',
     persone: 6, mq: 36.4, camere: 3,
     letti: 'Matrimoniale e 4 singoli',
     frase: 'La più grande: zona giorno di 17,5 m², tre camere e bagno diviso in due ambienti.',
@@ -67,7 +73,8 @@ window.ALLOGGI = [
   },
   {
     id: 'tenda-safari', motore: 105, bagno: 'Bagno privato con doccia, WC e lavabo', nome: 'Tenda Lodge Safari', tipo: 'tenda', pagina: 'tenda-lodge-safari.html',
-    foto: 'tenda-safari', foto2: 'tenda-safari-interno',
+    foto: 'camping-village-sena-arrubia-tenda-safari-esterno-01', alt: 'Tenda Safari: esterno tra i pini',
+    foto2: 'camping-village-sena-arrubia-tenda-safari-veranda-02', alt2: 'Tenda Safari: ingresso e veranda in legno',
     persone: 5, mq: 27, camere: 2,
     letti: 'Matrimoniale, singolo e letto a castello',
     frase: 'I comfort di una casa per chi ama la vita all’aria aperta. Ingresso con chiusura a zip.',
@@ -77,7 +84,8 @@ window.ALLOGGI = [
   },
   {
     id: 'tenda-oasi', motore: 5, bagno: 'Bagno privato con doccia, WC e lavabo', nome: 'Tenda Lodge Oasi', tipo: 'tenda', pagina: 'tenda-lodge-oasi.html',
-    foto: 'tenda-oasi', foto2: 'tenda-oasi-interno',
+    foto: 'camping-village-sena-arrubia-tenda-oasi-esterno-01', alt: 'Tenda Oasi: veranda con bicicletta sotto il pino',
+    foto2: 'camping-village-sena-arrubia-tenda-oasi-cucina-01', alt2: 'Tenda Oasi: cucina e zona pranzo',
     persone: 5, mq: 27, camere: 2,
     letti: 'Matrimoniale, singolo e letto a castello',
     frase: 'L’atmosfera del campeggio, chiusa a chiave, con ombrellone, tavolo e sedie fuori.',

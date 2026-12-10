@@ -475,7 +475,8 @@ a.taglia .link-freccia { justify-self: start; }
 .spazio-cane h3 img { width: 30px; height: 30px; flex: none; }
 .spazio-cane p { margin: 0 22px; font-size: var(--se-fs-small); color: var(--se-fg-muted); line-height: 1.5; }
 .dove-cane { display: grid; grid-template-columns: 5fr 7fr; gap: var(--se-space-4); align-items: stretch; }
-.dove-cane__foto { border-radius: var(--se-radius-lg); min-height: 320px; }
+.dove-cane__foto { position: relative; border-radius: var(--se-radius-lg); min-height: 320px; overflow: hidden; }
+.dove-cane__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .dove-cane .in-breve-l { grid-template-columns: 1fr 1fr; margin: 0; align-content: start; }
 .galleria-cani { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .galleria-cani__foto { aspect-ratio: 1; border-radius: var(--se-radius-lg); overflow: hidden; }

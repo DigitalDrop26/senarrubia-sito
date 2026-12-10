@@ -55,8 +55,8 @@
   $ris.innerHTML = S.map(s => `
     <article class="alloggio" id="${s.id}" data-id="${s.id}">
       <a class="alloggio__foto" href="${pagina(s)}" tabindex="-1" aria-hidden="true">
-        <img src="assets/foto/${s.foto}.jpg" alt="" loading="lazy">
-        ${s.foto2 !== s.foto ? `<img src="assets/foto/${s.foto2}.jpg" alt="" loading="lazy">` : ''}
+        <img src="assets/foto/${s.foto}.jpg" alt="${s.alt}" loading="lazy">
+        ${s.foto2 !== s.foto ? `<img src="assets/foto/${s.foto2}.jpg" alt="${s.alt2}" loading="lazy">` : ''}
       </a>
       <button type="button" class="info-i" aria-expanded="false" aria-controls="info-${s.id}" aria-label="In breve: ${s.nome}"><span class="info-i__i" aria-hidden="true">i</span>${ic('chiudi', 'ic info-i__x')}</button>
       <div class="alloggio__info" id="info-${s.id}" role="region" aria-label="${s.nome} in breve">
@@ -164,7 +164,7 @@
       <caption class="sr">Confronto tra gli alloggi</caption>
       <thead><tr><th scope="col">Alloggio</th><th scope="col">Persone</th><th scope="col">m²</th><th scope="col">Camere</th><th scope="col">Letti</th><th scope="col">Aria cond.</th><th scope="col">WC separato</th><th scope="col">Esterno</th><th scope="col">Frigorifero</th><th scope="col"></th></tr></thead>
       <tbody>${lista.map(s => `<tr>
-        <th scope="row"><img src="assets/foto/${s.foto}.jpg" alt=""><a href="${pagina(s)}">${s.nome}</a></th>
+        <th scope="row"><img src="assets/foto/${s.foto}.jpg" alt="${s.alt}"><a href="${pagina(s)}">${s.nome}</a></th>
         <td><strong>${s.persone}</strong></td><td>${mq(s.mq)}</td><td>${s.camere}</td><td>${s.letti}</td>
         <td>${si(s.tratti.clima)}</td><td>${si(s.tratti.wcSeparato)}</td><td>${s.veranda}</td><td>${s.frigo}</td>
         <td><a class="link-freccia" href="${pagina(s)}">Scopri</a></td></tr>`).join('')}</tbody></table>` : '';
