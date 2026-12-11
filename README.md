@@ -50,7 +50,7 @@ assets/font/            Raleway variabile (licenza SIL OFL)
 assets/brand/           logo, pittogramma, sole (SVG ufficiali)
 assets/icone/           icone servizi della mappa A3 + sprite dotazioni `sistemazione.svg`
 assets/foto/            foto ad alta risoluzione
-img/alloggi/<id>/       foto aggiuntive delle schede (850 px, prese dal motore: da sostituire con gli originali)
+assets/video/           video della hero
 img/mappa.jpg           ritaglio della mappa A3 ufficiale
 js/dati.js              TUTTI i contenuti variabili (vedi sotto)
 js/sito.js              testata, piede, animazioni comuni a tutte le pagine
@@ -129,7 +129,7 @@ diventano un unico modello alimentato dai dati.
   - Casa mobile Giglio: ID sul motore, zona, m² (26, ricavati dalla pianta), foto di camera, cameretta e bagno
   - PDF: regolamento pet, regolamento e orari piscina, calendario raccolta differenziata
   - foto: cameretta di Sunset Comfort, soggiorno di Sunset Comfort Plus, bagno della Tenda Safari; bar, minimarket e bazar;
-    cani nella pagina Pet (ora segnaposto); originali al posto delle foto da 850 px in `img/alloggi/`
+    cani nella pagina Pet (ora segnaposto)
   - calendario delle serate 2027 (pagina Servizi)
   - testi delle FAQ: in approvazione dalla struttura
 
