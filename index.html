@@ -18,16 +18,19 @@
   <!-- HERO ------------------------------------------------------------->
   <section class="hero" aria-label="S'Ena Arrubia">
     <div class="hero__media">
-      <img src="assets/foto/spiaggia-drone.jpg" alt="Il mare della Marina di Arborea visto dall'alto">
-      <img src="assets/foto/pineta-casette.jpg" alt="Le case mobili all'ombra della pineta">
-      <img src="assets/foto/ds-oasi-fenicotteri.jpg" alt="Fenicotteri nello stagno dell'oasi">
-      <img src="assets/foto/piscina.jpg" alt="La piscina del campeggio">
+      <video muted loop playsinline preload="auto" aria-hidden="true" poster="assets/video/camping-village-sena-arrubia-hero-poster.jpg">
+        <source src="assets/video/camping-village-sena-arrubia-hero.mp4" type="video/mp4">
+      </video>
+      <div class="hero__velo" aria-hidden="true"></div>
     </div>
     <div class="hero__corpo contenitore">
       <h1 class="hero__titolo">Immersi<br><em>in un’oasi naturale</em></h1>
       <p class="hero__sotto"><img src="assets/brand/sole-bianco.svg" alt=""> Camping Village ad Arborea, Sardegna</p>
     </div>
-    <div class="hero__punti"></div>
+    <button type="button" class="hero__video" aria-label="Metti in pausa il video">
+      <svg class="ic hero__video-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="ic hero__video-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11l9-5.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    </button>
 
     <!-- V2 · info che ruotano (rif. campingpiomboni.it): la data di apertura per prima -->
     <aside class="hero__stagione ruota" data-stagione-box aria-label="Informazioni sulla stagione" aria-live="off">

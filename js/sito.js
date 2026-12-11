@@ -224,35 +224,46 @@
     });
   });
 
+  /* ------------------------------------------------------- video della hero
+     Prima del controllo su GSAP: la riproduzione non dipende dalle animazioni.
+     Con «riduci movimento» il pulsante è nascosto dal CSS e qui non si avvia nulla. */
+  const videoHero = document.querySelector('.hero video');
+  const tastoVideo = document.querySelector('.hero__video');
+  if (videoHero && tastoVideo && !FERMO) {
+    let pausaUtente = false;
+    const aggiorna = () => {
+      const fermo = videoHero.paused;
+      tastoVideo.classList.toggle('is-pausa', fermo);
+      tastoVideo.setAttribute('aria-label', fermo ? 'Riproduci il video' : 'Metti in pausa il video');
+    };
+    const avvia = () => videoHero.play().catch(() => aggiorna());
+    tastoVideo.addEventListener('click', () => {
+      if (videoHero.paused) { pausaUtente = false; avvia(); }
+      else { pausaUtente = true; videoHero.pause(); }
+    });
+    videoHero.addEventListener('play', aggiorna);
+    videoHero.addEventListener('pause', aggiorna);
+    new IntersectionObserver(([e]) => {
+      if (pausaUtente) return;
+      if (e.isIntersecting) avvia();
+      else videoHero.pause();
+    }).observe(videoHero.closest('.hero'));
+    avvia();
+  }
+
   /* ------------------------------------------------------- animazioni */
-  if (FERMO || !window.gsap) { document.querySelectorAll('.hero__media img')[0]?.classList.add('is-attiva'); return; }
+  if (FERMO || !window.gsap) return;
   gsap.registerPlugin(ScrollTrigger, SplitText);
   window.addEventListener('load', () => ScrollTrigger.refresh());
 
-  // HERO: immagini che si alternano con zoom lento, titolo che sale riga per riga
+  // HERO: il titolo sale riga per riga; il video è già avviato sopra
   const hero = document.querySelector('.hero');
   if (hero) {
-    const imgs = [...hero.querySelectorAll('.hero__media img')];
-    const punti = hero.querySelector('.hero__punti');
-    punti.innerHTML = imgs.map((_, i) => `<button type="button" aria-label="Foto ${i + 1}"><i></i></button>`).join('');
-    const barre = [...punti.querySelectorAll('i')];
-    let i = 0, giro;
-    const mostra = n => {
-      giro?.kill();
-      const prec = imgs[i]; i = n;
-      gsap.set(barre, { scaleX: 0 }); barre.slice(0, n).forEach(b => gsap.set(b, { scaleX: 1 }));
-      gsap.fromTo(imgs[i], { opacity: 0, scale: 1.14 }, { opacity: 1, duration: 1.4, ease: 'power2.out' });
-      gsap.to(imgs[i], { scale: 1, duration: 7, ease: 'none' });
-      if (prec !== imgs[i]) gsap.to(prec, { opacity: 0, duration: 1.4, delay: .2 });
-      giro = gsap.to(barre[i], { scaleX: 1, duration: 6, ease: 'none', onComplete: () => mostra((i + 1) % imgs.length) });
-    };
-    punti.querySelectorAll('button').forEach((b, n) => b.addEventListener('click', () => mostra(n)));
     const tit = hero.querySelector('.hero__titolo');
     const sp = new SplitText(tit, { type: 'lines', mask: 'lines' });
     const tl = gsap.timeline({ delay: .15 });
-    tl.add(() => mostra(0))
-      .from(sp.lines, { yPercent: 110, duration: 1.2, stagger: .12, ease: 'power4.out' }, .2)
-      .from('.hero__sotto, .hero__punti', { opacity: 0, y: 20, duration: .9, ease: 'power3.out' }, .8)
+    tl.from(sp.lines, { yPercent: 110, duration: 1.2, stagger: .12, ease: 'power4.out' }, .2)
+      .from('.hero__sotto', { opacity: 0, y: 20, duration: .9, ease: 'power3.out' }, .8)
       .from('.prenota', { y: 60, opacity: 0, duration: 1.1, ease: 'power3.out' }, .7)
       .from('.testata > *', { y: -24, opacity: 0, duration: .9, stagger: .08, ease: 'power3.out', clearProps: 'transform,opacity' }, .5);
     // il contenuto della hero si allontana mentre si scorre

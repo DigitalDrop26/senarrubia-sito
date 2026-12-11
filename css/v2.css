@@ -51,7 +51,7 @@
   .hero__stagione .ruota__grande em::before { content: " "; white-space: pre; }
   .hero__stagione .ruota__sotto, .hero__stagione .ruota__punti { display: none; }
   .hero__stagione .ruota__piede { margin: 0; flex: none; }
-  .hero__punti { display: none; }
+  .hero__video { bottom: calc(186px + 3.2rem * .92 * 2 + var(--se-space-6) + 34px + 22px + 16px); }
 }
 
 /* ------------------------------------------------ STRISCIA con le info che scorrono */
