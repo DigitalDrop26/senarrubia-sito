@@ -184,7 +184,7 @@ button { font: inherit; color: inherit; }
 .manifesto__testo { font-size: clamp(1.8rem, 3.8vw, 3.6rem); font-weight: 700; line-height: 1.18; letter-spacing: -.02em; color: var(--se-fg-title); max-width: 24ch; margin: 0 auto; text-align: center; }
 .manifesto__testo .parola { opacity: .16; }
 .manifesto__icona { width: 64px; margin: 0 auto 40px; }
-.manifesto__cifre { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--se-space-8); max-width: 960px; margin: clamp(64px, 8vw, 110px) auto 0; text-align: center; }
+.manifesto__cifre { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(48px, 5vw, 88px); max-width: 1140px; margin: clamp(64px, 8vw, 110px) auto 0; text-align: center; }
 .manifesto__cifre strong { display: block; font-size: clamp(2.6rem, 5vw, 4.2rem); font-weight: 900; color: var(--se-minio); line-height: 1; letter-spacing: -.03em; }
 .manifesto__cifre span { display: block; margin-top: 10px; font-weight: 600; color: var(--se-fg); }
 @media (max-width: 640px) { .manifesto__cifre { grid-template-columns: 1fr; gap: 36px; } }

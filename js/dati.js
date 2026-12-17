@@ -126,7 +126,7 @@ window.MOTORE = {
    daConfermare resta nei dati, ma non disegna più note né bordi. */
 
 // Stagione: date ricavate dalle offerte 2026 (14/05 – 04/10). Da confermare per il 2027.
-window.STAGIONE = { anno: 2027, apertura: '2027-05-14', chiusura: '2027-10-04', daConfermare: true };
+window.STAGIONE = { anno: 2027, apertura: '2027-05-13', chiusura: '2027-10-03', daConfermare: true };
 
 // Cosa è compreso e cosa no, uguale per tutti gli alloggi (dalle schede del sito attuale e dal regolamento).
 window.COMPRESO = [

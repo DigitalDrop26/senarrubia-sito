@@ -479,6 +479,7 @@ a.taglia .link-freccia { justify-self: start; }
 .dove-cane__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .dove-cane .in-breve-l { grid-template-columns: 1fr 1fr; margin: 0; align-content: start; }
 .galleria-cani { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.galleria-cani--3 { grid-template-columns: repeat(3, 1fr); }
 .galleria-cani__foto { aspect-ratio: 1; border-radius: var(--se-radius-lg); overflow: hidden; }
 .galleria-cani__foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .galleria-cani__nota { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
@@ -488,6 +489,7 @@ a.taglia .link-freccia { justify-self: start; }
   .spazi-cane { grid-template-columns: 1fr 1fr; }
   .dove-cane, .dove-cane .in-breve-l { grid-template-columns: 1fr; }
   .galleria-cani { grid-template-columns: 1fr 1fr; }
+  .galleria-cani--3 .galleria-cani__foto:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 2 / 1; }
 }
 @media (max-width: 560px) { .spazi-cane { grid-template-columns: 1fr; } }
 .serate .bazar h3 { display: block; margin: 0 0 8px; font-size: var(--se-fs-caption); font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
