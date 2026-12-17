@@ -130,7 +130,9 @@ Per aggiungere o sostituire una foto:
 3. Nel codice l'immagine si scrive con `img_web()` nei generatori Python o con `fotoWeb()` negli script. Mai un `<img src="….jpg">` scritto a mano. In una pagina scritta a mano, come la Mirto, il tag lo produce `img_web()` e si incolla nell'HTML.
 4. Se la foto è in una scheda alloggio generata, rigenera con `python3 genera-schede.py`.
 
-La versione più grande, senza scelta del browser, è quella delle foto a tutta apertura: apertura di pagina, pannelli della home, foto grande del mosaico, foto grande dei servizi, Dove siamo, foto delle piazzole, Dove può stare il cane. Anche la lightbox apre il file più grande disponibile.
+Aperture, pannelli e Dove può stare il cane non hanno `srcset`: si carica il file più grande. Anche la lightbox apre il file più grande disponibile.
+
+La foto grande del mosaico, la foto grande dei servizi, Dove siamo e la foto delle piazzole hanno il `srcset` per il telefono. Sotto la soglia del telefono il valore è la larghezza mostrata lì; sul computer è abbastanza alto da far scegliere sempre il file più grande.
 
 Gli altri riquadri usano le versioni ridotte: le quattro foto piccole del mosaico, la foto piccola dei servizi, le gallerie, le porte, Motivo e Motivo largo, gli spazi del cane, le foto di «Com'è fatta», la mini-mappa, le card della home, «Potrebbero piacerti», le card del filtro e la miniatura del confronto. Il `sizes` è almeno la larghezza della foto mostrata, in pixel CSS, arrotondata per eccesso. Solo soglie `(max-width: …px)` con valori in px o vw. Niente `max()`, `min()`, `calc()` né `vh`: con quelle funzioni Chrome ignora `sizes` e scarica il file più grande.
 

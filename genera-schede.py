@@ -342,7 +342,7 @@ def scheda(a):
     mos = ''
     for i, (f, d) in enumerate(a['mosaico']):
         if i == 0:
-            tag = img_web(f, d, '', lazy=False, fetchpriority='high', srcset=False)
+            tag = img_web(f, d, sizes_cover(f, 'mosaico_grande'), lazy=False, fetchpriority='high')
         else:
             tag = img_web(f, d, sizes_cover(f, 'mosaico_piccola'), lazy=False)
         mos += f'\n      <button type="button" data-foto="{pos[f]}">{tag}</button>'

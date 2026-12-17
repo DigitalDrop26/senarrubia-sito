@@ -4,8 +4,11 @@
     sizes_cover(nome, tipo, orfana=False)
     percorso(nome, massima=False)
 
-Le foto grandi (apertura, pannello, mosaico grande, servizi-g, dove,
-piazzole, dove-cane) non hanno srcset: src è il file più grande.
+Aperture, pannelli e «Dove può stare il cane» non hanno srcset:
+src è il file più grande. La foto grande del mosaico, la foto grande
+dei servizi, Dove siamo e la foto delle piazzole hanno il srcset:
+sul telefono sizes è la larghezza mostrata, sul computer un valore
+sopra i 1600 px così il browser sceglie sempre il file più grande.
 
 Negli altri riquadri sizes usa solo soglie (max-width: …px) e valori
 in px o vw. Niente max(), min(), calc() né vh: con quelle funzioni
@@ -57,11 +60,17 @@ def percorso(nome, massima=False):
     return _file(voce, _scegli(voce, massima))
 
 
-# Foto a tutta apertura: niente srcset, si carica il file più grande.
-GRANDI = {'apertura', 'pannello', 'mosaico_grande', 'servizi', 'dove', 'piazzole', 'dovecane'}
+# Niente srcset: si carica il file più grande.
+GRANDI = {'apertura', 'pannello', 'dovecane'}
 
 # Soglie in px o vw, almeno la larghezza della foto mostrata nel caso più stretto.
+# Le quattro foto grandi: sul telefono la larghezza della tabella (px CSS),
+# sul computer oltre 1600 px così vince sempre il file più grande.
 _SIZES = {
+    'mosaico_grande': '(max-width: 760px) 386px, 1700px',
+    'servizi': '(max-width: 900px) 322px, 1700px',
+    'dove': '(max-width: 860px) 416px, 1700px',
+    'piazzole': '(max-width: 860px) 390px, 1700px',
     'mosaico_piccola': '(max-width: 760px) 100vw, 520px',
     'servizi2': '(max-width: 900px) 75vw, 500px',
     'galleria': '(max-width: 900px) 85vw, 540px',
