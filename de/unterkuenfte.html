@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>⟦IT: Alloggi · S'Ena Arrubia Camping Village⟧</title>
-<meta name="description" content="⟦IT: Case mobili, tende lodge e piazzole nella pineta di Arborea. Filtra per numero di ospiti e dotazioni e confronta gli alloggi.⟧">
+<title>Unterkünfte · S'Ena Arrubia Camping Village</title>
+<meta name="description" content="Mobilheime, Lodge-Zelte und Stellplätze im Pinienwald von Arborea. Filtern Sie nach Gästezahl und Ausstattung und vergleichen Sie die Unterkünfte.">
 <!-- LINGUE:INIZIO -->
 <link rel="canonical" href="https://www.senarrubia.com/de/unterkuenfte">
 <link rel="alternate" hreflang="it" href="https://www.senarrubia.com/alloggi">
@@ -23,53 +23,53 @@
 
 <main>
   <section class="apertura" style="height:62svh">
-    <div class="apertura__img"><img src="../assets/foto/web/camping-village-sena-arrubia-campeggio-pineta-casette-04-2400.webp" width="2400" height="1600" alt="⟦IT: Case mobili tra i tronchi dei pini⟧" fetchpriority="high" decoding="async"></div>
+    <div class="apertura__img"><img src="../assets/foto/web/camping-village-sena-arrubia-campeggio-pineta-casette-04-2400.webp" width="2400" height="1600" alt="Mobilheime zwischen den Pinienstämmen" fetchpriority="high" decoding="async"></div>
     <div class="apertura__corpo contenitore">
       <nav class="briciole" aria-label="Sie sind hier"><a href="../de">Startseite</a><span aria-hidden="true">/</span><span>Unterkünfte</span></nav>
-      <h1>⟦IT: Trova il tuo alloggio⟧</h1>
-      <p>⟦IT: Sei case mobili e due tende lodge nella pineta, a pochi passi dal mare. Dicci quanti siete e cosa ti serve: vedrai solo quelle adatte a te.⟧</p>
+      <h1>Finden Sie Ihre Unterkunft</h1>
+      <p>Sechs Mobilheime und zwei Lodge-Zelte im Pinienwald, wenige Schritte vom Meer. Sagen Sie uns, wie viele Sie sind und was Sie brauchen: Sie sehen nur die passenden.</p>
     </div>
   </section>
 
   <!-- FILTRO ------------------------------------------------------------>
   <div class="filtro" id="filtro">
     <div class="contenitore filtro__riga">
-      <div class="segmento segmento--tipo" role="group" aria-label="⟦IT: Tipologia⟧">
+      <div class="segmento segmento--tipo" role="group" aria-label="Typ">
         <span class="segmento__cursore" aria-hidden="true"></span>
-        <button type="button" data-tipo="tutte" aria-pressed="true">⟦IT: Tutte⟧</button>
-        <button type="button" data-tipo="casa" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="../assets/icone/sistemazione.svg#casa-mobile"/></svg>⟦IT: Case⟧<span class="solo-largo">⟦IT: mobili⟧</span></button>
-        <button type="button" data-tipo="tenda" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="../assets/icone/sistemazione.svg#tenda"/></svg>⟦IT: Tende⟧<span class="solo-largo">⟦IT: lodge⟧</span></button>
+        <button type="button" data-tipo="tutte" aria-pressed="true">Alle</button>
+        <button type="button" data-tipo="casa" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="../assets/icone/sistemazione.svg#casa-mobile"/></svg>Mobil<span class="solo-largo">heime</span></button>
+        <button type="button" data-tipo="tenda" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="../assets/icone/sistemazione.svg#tenda"/></svg>Lodge<span class="solo-largo">-Zelte</span></button>
       </div>
 
-      <div class="foglio" id="foglio" role="dialog" aria-label="⟦IT: Filtri⟧">
-        <div class="foglio__testa">⟦IT: <strong>Filtri</strong>⟧<button type="button" class="tondo" data-chiudi-foglio aria-label="Schließen"><svg class="ic"><use href="../assets/icone/sistemazione.svg#chiudi"/></svg></button></div>
+      <div class="foglio" id="foglio" role="dialog" aria-label="Filter">
+        <div class="foglio__testa"><strong>Filter</strong><button type="button" class="tondo" data-chiudi-foglio aria-label="Schließen"><svg class="ic"><use href="../assets/icone/sistemazione.svg#chiudi"/></svg></button></div>
         <div class="foglio__gruppo">
-          <span>⟦IT: Quanti siete⟧</span>
+          <span>Wie viele sind Sie</span>
           <div class="filtro__ospiti">
-            <span>⟦IT: Siamo in⟧</span>
+            <span>Wir sind</span>
             <span class="contatore__ctrl">
-              <button type="button" class="tondo" id="osp-meno" aria-label="⟦IT: Una persona in meno⟧"><svg class="ic"><use href="../assets/icone/sistemazione.svg#meno"/></svg></button>
+              <button type="button" class="tondo" id="osp-meno" aria-label="Eine Person weniger"><svg class="ic"><use href="../assets/icone/sistemazione.svg#meno"/></svg></button>
               <output id="osp" aria-live="polite">2</output>
-              <button type="button" class="tondo" id="osp-piu" aria-label="⟦IT: Una persona in più⟧"><svg class="ic"><use href="../assets/icone/sistemazione.svg#piu"/></svg></button>
+              <button type="button" class="tondo" id="osp-piu" aria-label="Eine Person mehr"><svg class="ic"><use href="../assets/icone/sistemazione.svg#piu"/></svg></button>
             </span>
           </div>
         </div>
         <div class="foglio__gruppo">
-          <span>⟦IT: Ti serve⟧</span>
-          <div class="filtro__chips" id="chips" role="group" aria-label="⟦IT: Dotazioni⟧"></div>
+          <span>Sie brauchen</span>
+          <div class="filtro__chips" id="chips" role="group" aria-label="Ausstattung"></div>
         </div>
         <div class="foglio__piede">
-          <button type="button" class="btn btn--linea" data-azzera>⟦IT: Azzera⟧</button>
-          <button type="button" class="btn btn--scuro" data-chiudi-foglio id="vedi">⟦IT: Vedi 8 alloggi⟧</button>
+          <button type="button" class="btn btn--linea" data-azzera>Zurücksetzen</button>
+          <button type="button" class="btn btn--scuro" data-chiudi-foglio id="vedi">8 Unterkünfte ansehen</button>
         </div>
       </div>
 
       <div class="filtro__dx">
-        <button type="button" class="chip-f filtro__apri" id="apri-foglio"><svg class="ic" aria-hidden="true"><use href="../assets/icone/sistemazione.svg#filtro"/></svg>⟦IT: Filtri⟧<span id="n-filtri"></span></button>
-        <div class="segmento vista" role="group" aria-label="⟦IT: Vista⟧">
+        <button type="button" class="chip-f filtro__apri" id="apri-foglio"><svg class="ic" aria-hidden="true"><use href="../assets/icone/sistemazione.svg#filtro"/></svg>Filter<span id="n-filtri"></span></button>
+        <div class="segmento vista" role="group" aria-label="Ansicht">
           <span class="segmento__cursore" aria-hidden="true"></span>
-          <button type="button" data-vista="schede" aria-pressed="true" aria-label="⟦IT: Schede⟧"><svg class="ic"><use href="../assets/icone/sistemazione.svg#griglia"/></svg></button>
-          <button type="button" data-vista="confronto" aria-pressed="false" aria-label="⟦IT: Confronta in tabella⟧"><svg class="ic"><use href="../assets/icone/sistemazione.svg#tabella"/></svg>⟦IT: Confronta⟧</button>
+          <button type="button" data-vista="schede" aria-pressed="true" aria-label="Karten"><svg class="ic"><use href="../assets/icone/sistemazione.svg#griglia"/></svg></button>
+          <button type="button" data-vista="confronto" aria-pressed="false" aria-label="In einer Tabelle vergleichen"><svg class="ic"><use href="../assets/icone/sistemazione.svg#tabella"/></svg>Vergleichen</button>
         </div>
       </div>
     </div>
@@ -80,13 +80,13 @@
     <div class="filtro__esito">
       <p class="filtro__conta" id="conta" aria-live="polite"></p>
       <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
-        <label class="filtro__ordina">⟦IT: Ordina⟧<select class="campo-select" id="ordina">
-            <option value="consigliate">⟦IT: Consigliate⟧</option>
-            <option value="spazio">⟦IT: Più spaziose⟧</option>
-            <option value="posti">⟦IT: Più posti letto⟧</option>
+        <label class="filtro__ordina">Sortieren<select class="campo-select" id="ordina">
+            <option value="consigliate">Empfohlen</option>
+            <option value="spazio">Geräumigere</option>
+            <option value="posti">Mehr Schlafplätze</option>
           </select>
         </label>
-        <button type="button" class="filtro__azzera" data-azzera hidden>⟦IT: Azzera filtri⟧</button>
+        <button type="button" class="filtro__azzera" data-azzera hidden>Filter zurücksetzen</button>
       </div>
     </div>
     <div class="risultati" id="risultati"></div>
@@ -98,10 +98,10 @@
     <div class="contenitore">
       <div class="intesta">
         <div>
-          <p class="occhiello">⟦IT: In ogni alloggio⟧</p>
-          <h2 class="titolo-l" id="t-incl" data-righe>⟦IT: Cosa è compreso, <em>e cosa no</em>⟧</h2>
+          <p class="occhiello">In jeder Unterkunft</p>
+          <h2 class="titolo-l" id="t-incl" data-righe>Was enthalten ist, <em>und was nicht</em></h2>
         </div>
-        <button type="button" class="chip-i appare" data-apri="cassetto-condizioni"><span class="chip-i__i" aria-hidden="true">i</span>⟦IT: Condizioni di prenotazione⟧</button>
+        <button type="button" class="chip-i appare" data-apri="cassetto-condizioni"><span class="chip-i__i" aria-hidden="true">i</span>Buchungsbedingungen</button>
       </div>
       <div class="compreso" id="compreso"></div>
     </div>
@@ -111,17 +111,17 @@
   <section class="sezione" aria-labelledby="t-piaz">
     <div class="contenitore">
       <div class="piazzole appare">
-        <div class="piazzole__foto"><img src="../assets/foto/web/camping-village-sena-arrubia-piazzole-camper-relax-01-1600.webp" srcset="../assets/foto/web/camping-village-sena-arrubia-piazzole-camper-relax-01-800.webp 800w, ../assets/foto/web/camping-village-sena-arrubia-piazzole-camper-relax-01-1600.webp 1600w, ../assets/foto/web/camping-village-sena-arrubia-piazzole-camper-relax-01-2400.webp 2000w" sizes="(max-width: 860px) 390px, 1700px" width="2000" height="1333" alt="⟦IT: Ragazza si rilassa accanto al camper⟧" loading="lazy" decoding="async"></div>
+        <div class="piazzole__foto"><img src="../assets/foto/web/camping-village-sena-arrubia-piazzole-camper-relax-01-1600.webp" srcset="../assets/foto/web/camping-village-sena-arrubia-piazzole-camper-relax-01-800.webp 800w, ../assets/foto/web/camping-village-sena-arrubia-piazzole-camper-relax-01-1600.webp 1600w, ../assets/foto/web/camping-village-sena-arrubia-piazzole-camper-relax-01-2400.webp 2000w" sizes="(max-width: 860px) 390px, 1700px" width="2000" height="1333" alt="Mädchen entspannt sich neben dem Wohnmobil" loading="lazy" decoding="async"></div>
         <div class="piazzole__corpo">
-          <p class="occhiello">⟦IT: Hai la tua casa con te?⟧</p>
-          <h2 class="titolo-l" id="t-piaz">⟦IT: Piazzole per camper, caravan e tende⟧</h2>
+          <p class="occhiello">Haben Sie Ihr Zuhause dabei?</p>
+          <h2 class="titolo-l" id="t-piaz">Stellplätze für Wohnmobile, Wohnwagen und Zelte</h2>
           <ul>
-            <li><img src="../assets/icone/camper-roulotte.svg" alt="">⟦IT: Fondo sabbioso, ben ombreggiate nella pineta⟧</li>
-            <li><img src="../assets/icone/camper-service.svg" alt="">⟦IT: La maggior parte con corrente a 6 ampere⟧</li>
-            <li><img src="../assets/icone/docce-servizi.svg" alt="">⟦IT: Due servizi igienici con doccia calda gratuita⟧</li>
-            <li><img src="../assets/icone/bird-watching.svg" alt="">⟦IT: Davanti all’oasi o vicino a piscina e spiaggia⟧</li>
+            <li><img src="../assets/icone/camper-roulotte.svg" alt="">Sandiger Boden, gut beschattet im Pinienwald</li>
+            <li><img src="../assets/icone/camper-service.svg" alt="">Die meisten mit Strom bei 6 Ampere</li>
+            <li><img src="../assets/icone/docce-servizi.svg" alt="">Zwei Sanitäranlagen mit kostenloser warmer Dusche</li>
+            <li><img src="../assets/icone/bird-watching.svg" alt="">Vor der Oase oder nah am Pool und am Strand</li>
           </ul>
-          <a class="btn btn--bianco" href="../de/stellplaetze" style="justify-self:start">⟦IT: Piazzole S, M e L⟧<svg class="ic" aria-hidden="true"><use href="../assets/icone/sistemazione.svg#freccia"/></svg></a>
+          <a class="btn btn--bianco" href="../de/stellplaetze" style="justify-self:start">Stellplätze S, M und L<svg class="ic" aria-hidden="true"><use href="../assets/icone/sistemazione.svg#freccia"/></svg></a>
         </div>
       </div>
     </div>
@@ -131,16 +131,16 @@
 <div data-piede></div>
 
 <aside class="cassetto" id="cassetto-condizioni" role="dialog" aria-modal="true" aria-labelledby="t-cond" hidden>
-  <div class="cassetto__testa"><h2 id="t-cond"><span class="chip-i__i" aria-hidden="true">i</span>⟦IT: Condizioni di prenotazione⟧</h2><button type="button" class="tondo cassetto__chiudi" aria-label="Schließen"><svg class="ic"><use href="../assets/icone/sistemazione.svg#chiudi"/></svg></button></div>
-  <div class="cassetto__corpo"><dl class="lista-def" id="condizioni"></dl><h3>⟦IT: Documenti⟧</h3><ul class="documenti" id="documenti"></ul></div>
+  <div class="cassetto__testa"><h2 id="t-cond"><span class="chip-i__i" aria-hidden="true">i</span>Buchungsbedingungen</h2><button type="button" class="tondo cassetto__chiudi" aria-label="Schließen"><svg class="ic"><use href="../assets/icone/sistemazione.svg#chiudi"/></svg></button></div>
+  <div class="cassetto__corpo"><dl class="lista-def" id="condizioni"></dl><h3>Dokumente</h3><ul class="documenti" id="documenti"></ul></div>
 </aside>
 
 <!-- V2 · date e ospiti per l'alloggio scelto: apre il motore con quell'alloggio in cima -->
 <aside class="cassetto" id="cassetto-date" role="dialog" aria-modal="true" aria-labelledby="t-date" hidden>
-  <div class="cassetto__testa"><h2 id="t-date">⟦IT: Verifica le date⟧</h2><button type="button" class="tondo cassetto__chiudi" aria-label="Schließen"><svg class="ic"><use href="../assets/icone/sistemazione.svg#chiudi"/></svg></button></div>
+  <div class="cassetto__testa"><h2 id="t-date">Die Termine prüfen</h2><button type="button" class="tondo cassetto__chiudi" aria-label="Schließen"><svg class="ic"><use href="../assets/icone/sistemazione.svg#chiudi"/></svg></button></div>
   <div class="cassetto__corpo">
     <form class="box-prenota box-prenota--cassetto" id="form-date" data-prenota="" novalidate aria-label="Verfügbarkeit prüfen">
-      <div class="box-prenota__testa">⟦IT: <strong id="date-nome">Alloggio</strong>⟧<span id="date-posti"></span></div>
+      <div class="box-prenota__testa"><strong id="date-nome">Unterkunft</strong><span id="date-posti"></span></div>
       <div class="box-prenota__date">
         <label>Anreise<input type="date" data-arrivo required></label>
         <label>Abreise<input type="date" data-partenza required></label>
@@ -156,7 +156,7 @@
       <div class="eta-bimbi" data-eta hidden></div>
       <p class="box-prenota__errore" data-errore role="alert"></p>
       <button type="submit" class="btn btn--pieno">Verfügbarkeit und Preise prüfen</button>
-      <p class="box-prenota__nota">⟦IT: Si apre il nostro sistema di prenotazione, con questo alloggio per primo.<br>Preferisci parlarci? <a href="https://www.senarrubia.com/richiesta-disponibilita/" target="_blank" rel="noopener">Richiedi un preventivo</a>⟧</p>
+      <p class="box-prenota__nota">Unser Buchungssystem öffnet sich, diese Unterkunft zuerst.<br>Möchten Sie lieber mit uns sprechen? <a href="https://www.senarrubia.com/richiesta-disponibilita/" target="_blank" rel="noopener">Angebot anfordern</a></p>
     </form>
   </div>
 </aside>
