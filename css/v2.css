@@ -501,7 +501,7 @@ a.taglia .link-freccia { justify-self: start; }
   .spazi-cane { grid-template-columns: 1fr 1fr; }
   .dove-cane, .dove-cane .in-breve-l { grid-template-columns: 1fr; }
   .galleria-cani { grid-template-columns: 1fr 1fr; }
-  .galleria-cani--3 .galleria-cani__foto:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 2 / 1; }
+  .galleria-cani .galleria-cani__foto:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 2 / 1; }
 }
 @media (max-width: 560px) { .spazi-cane { grid-template-columns: 1fr; } }
 .serate .bazar h3 { display: block; margin: 0 0 8px; font-size: var(--se-fs-caption); font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }

@@ -155,7 +155,7 @@ window.CONDIZIONI = [
   ['Arrivo', 'L’alloggio è pronto dalle 16:30 alle 20:00.'],
   ['Partenza', 'Entro le 10:30. Dopo, si paga anche il giorno di partenza.'],
   ['Pagamento', 'Il saldo si paga all’arrivo, al check-in.'],
-  ['Cauzione', '€ 100 in contanti, assegno o carta. Si restituisce alla partenza.'],
+  ['Cauzione', '€ 100 in contanti o carta. Si restituisce alla partenza.'],
   ['Mancato arrivo', 'Se non arrivi entro le 12:00 del giorno dopo e non avvisi, la prenotazione può essere annullata.'],
   ['Cambio alloggio', 'Se possibile: si paga l’eventuale differenza di tariffa più € 40 di pulizie.'],
   ['Documenti', 'Ogni ospite si registra con un documento e riceve un braccialetto da tenere per tutto il soggiorno.'],
@@ -180,24 +180,25 @@ window.ZONE = [
 // Offerte: testi e date del sito attuale (stagione 2026). Si aggiornano qui.
 window.OFFERTE = [
   { id: 'bassa', titolo: 'Fino al 30% in bassa stagione', grande: '-30%', sotto: '7 notti · -25% con 4 notti',
-    periodi: [['05-14', '06-19'], ['08-30', '10-04']], rimborsabile: true, entro: null,
+    periodi: [['05-13', '06-25'], ['09-05', '10-03']], rimborsabile: true, entro: null,
     testo: 'Fino al -30% su soggiorni di almeno 7 notti, fino al -25% su soggiorni di almeno 4 notti. Per tutti gli alloggi.' },
-  { id: 'notte', titolo: 'Una notte la offriamo noi', grande: '7=6', sotto: 'Su prenotazioni rimborsabili',
-    periodi: [['06-20', '07-24'], ['08-23', '08-29']], rimborsabile: true, entro: null,
+  { id: 'notte', titolo: 'Una notte la offriamo noi', grande: '7=6', sotto: 'Su prenotazioni Standard',
+    periodi: [['06-26', '07-30'], ['08-28', '09-04']], rimborsabile: true, entro: null,
     testo: 'Prenota almeno 7 notti: una te la regaliamo. Per tutti gli alloggi.' },
-  { id: 'anticipo', titolo: 'Prenota prima, -25%', grande: '-25%', sotto: 'Minimo 7 notti',
-    periodi: [['06-20', '08-29']], rimborsabile: false, entro: '28 febbraio',
-    testo: 'Soggiorni di almeno 7 notti tra il 20 giugno e il 29 agosto, prenotati entro il 28 febbraio.' },
+  { id: 'anticipo', titolo: 'Prenota prima', grande: '-20%', sotto: 'Minimo 7 notti',
+    periodi: [['06-26', '09-04']], rimborsabile: false, entro: '28 febbraio',
+    testo: 'Soggiorni di almeno 7 notti tra il 26 giugno e il 4 settembre, prenotati entro il 28 febbraio.' },
   { id: 'agosto', titolo: 'Agosto flessibile, -10%', grande: '-10%', sotto: 'Minimo 7 notti',
-    periodi: [['07-25', '08-22']], rimborsabile: true, entro: '28 febbraio',
-    testo: 'Soggiorni di almeno 7 notti tra il 25 luglio e il 22 agosto, con la libertà di cambiare idea.' },
+    periodi: [['07-31', '08-27']], rimborsabile: true, entro: '28 febbraio',
+    testo: 'Soggiorni di almeno 7 notti tra il 31 luglio e il 27 agosto, con la libertà di cambiare idea.' },
 ];
 
 // Documenti scaricabili. Quelli senza url vanno chiesti alla struttura.
 window.DOCUMENTI = [
-  { id: 'regolamento', nome: 'Regolamento di soggiorno', url: 'https://www.senarrubia.com/wp-content/uploads/regolamento-italiano.pdf', peso: 'PDF · 5 pagine' },
+  { id: 'regolamento', nome: 'Regolamento di soggiorno', url: 'assets/documenti/regolamento-di-soggiorno-2027.pdf', peso: 'PDF · 6 pagine' },
   { id: 'mappa', nome: 'Mappa del campeggio', url: 'assets/documenti/mappa-2027.pdf', peso: 'PDF · A3' },
-  { id: 'pet', nome: 'Regolamento pet', url: null, peso: 'PDF' },
-  { id: 'piscina', nome: 'Regolamento piscina', url: null, peso: 'PDF' },
-  { id: 'rifiuti', nome: 'Calendario raccolta differenziata', url: null, peso: 'PDF' },
+  { id: 'pet', nome: 'Regolamento Dog Beach', url: 'assets/documenti/regolamento-dog-beach.pdf', peso: 'PDF · 1 pagina' },
+  { id: 'piscina', nome: 'Regolamento piscina', url: 'assets/documenti/regolamento-piscina.pdf', peso: 'PDF · 1 pagina' },
+  { id: 'barbecue', nome: 'Regolamento barbecue', url: 'assets/documenti/regolamento-barbecue.pdf', peso: 'PDF · 1 pagina' },
+  { id: 'rifiuti', nome: 'Istruzioni raccolta differenziata', url: 'assets/documenti/istruzioni-raccolta-differenziata.pdf', peso: 'PDF' },
 ];

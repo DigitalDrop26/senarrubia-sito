@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Offerte · S'Ena Arrubia Camping Village</title>
-<meta name="description" content="Le offerte del campeggio S'Ena Arrubia: fino al 30% in bassa stagione, una notte gratis, -25% prenotando entro febbraio.">
+<meta name="description" content="Le offerte del campeggio S'Ena Arrubia: fino al 30% in bassa stagione, una notte gratis, -20% prenotando entro febbraio.">
 <meta name="robots" content="noindex">
 <!-- BOZZA V2 · richiesta del cliente: «sezione offerte». Testi e date dalla pagina offerte attuale (2026). -->
 <link rel="icon" href="assets/brand/pittogramma-ufficiale.svg">
@@ -34,9 +34,8 @@
       <div class="offerte-l" id="offerte"></div>
 
       <div class="sapere" style="margin-top:clamp(40px,5vw,64px)">
-        <div class="appare"><h3><svg class="ic" aria-hidden="true"><use href="assets/icone/sistemazione.svg#spunta"/></svg>Rimborsabile</h3><p>Se cambi idea puoi cancellare secondo le condizioni della tariffa.</p></div>
+        <div class="appare"><h3><svg class="ic" aria-hidden="true"><use href="assets/icone/sistemazione.svg#spunta"/></svg>Standard</h3><p>Se cambi idea puoi cancellare secondo le condizioni della tariffa.</p></div>
         <div class="appare is-avviso"><h3><svg class="ic" aria-hidden="true"><use href="assets/icone/sistemazione.svg#info"/></svg>Non rimborsabile</h3><p>Costa meno, ma il soggiorno non si rimborsa se annulli.</p></div>
-        <div class="appare"><h3><svg class="ic" aria-hidden="true"><use href="assets/icone/sistemazione.svg#no"/></svg>Non cumulabili</h3><p>Le offerte non si sommano tra loro: il sistema applica quella valida per le tue date.</p></div>
       </div>
     </div>
   </section>
@@ -65,7 +64,7 @@
         <div class="barra-st__mesi" aria-hidden="true"><span>Mag</span><span>Giu</span><span>Lug</span><span>Ago</span><span>Set</span><span>Ott</span></div>
         <div class="barra-st__date">${o.periodi.map(([a, b]) => `${it(a)} – ${it(b)}`).join(' · ')}</div>
       </div>
-      <div class="offerta__etichette"><span${o.rimborsabile ? '' : ' class="is-no"'}>${o.rimborsabile ? 'Rimborsabile' : 'Non rimborsabile'}</span><span>${o.sotto}</span>${o.entro ? `<span>Prenota entro il ${o.entro}</span>` : ''}</div>
+      <div class="offerta__etichette"><span${o.rimborsabile ? '' : ' class="is-no"'}>${o.rimborsabile ? 'Standard' : 'Non rimborsabile'}</span><span>${o.sotto}</span>${o.entro ? `<span>Prenota entro il ${o.entro}</span>` : ''}</div>
       <div class="offerta__piede"><a class="btn ${k === 0 ? 'btn--bianco' : 'btn--pieno'}" href="${MOTORE.link()}" target="_blank" rel="noopener">Prenota con l’offerta ${ic('freccia')}</a></div>
     </article>`).join('');
   if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches)
