@@ -49,16 +49,19 @@ css/v2.css              componenti aggiuntivi delle pagine (stagione, mappa, com
 assets/font/            Raleway variabile (licenza SIL OFL)
 assets/brand/           logo, pittogramma, sole (SVG ufficiali)
 assets/icone/           icone servizi della mappa A3 + sprite dotazioni `sistemazione.svg`
-assets/foto/            foto ad alta risoluzione
+assets/foto/            JPG originali; le pagine usano assets/foto/web/
 assets/video/           video della hero
-img/mappa.jpg           ritaglio della mappa A3 ufficiale
+img/mappa.jpg           originale della mappa; le pagine usano img/web/
 js/dati.js              TUTTI i contenuti variabili (vedi sotto)
+js/foto-web.js          elenco delle versioni WebP
+js/foto-tag.js          scrive il tag delle foto negli script
 js/sito.js              testata, piede, animazioni comuni a tutte le pagine
 js/filtro.js            filtro della pagina Alloggi
 js/scheda.js            comportamento delle schede alloggio
 js/v2.js                blocchi ripetuti (compreso/non compreso, condizioni, documenti)
 js/mappa.js             coordinate di zone e servizi sulla mappa (in % dell'immagine)
-genera-schede.py        genera le 7 schede alloggio: testi e foto sono lì dentro
+genera-schede.py        genera le 7 schede alloggio: i testi sono lì dentro
+ottimizza-foto.py       crea le versioni WebP e aggiorna il manifest
 piante.py               piante degli alloggi (SVG), ridisegnate dalle planimetrie della struttura
 genera-faq.py           genera faq.html e il blocco FAQ di piazzole.html: i testi sono lì dentro
 documentazione/         integrazione col motore di prenotazione
@@ -80,7 +83,7 @@ conviene trasformarlo in campi gestibili dal cliente (custom post type / campi p
 - `OFFERTE` — offerte con periodo di validità
 - `DOCUMENTI` — PDF scaricabili
 
-`.vuoto-dato` (il trattino al posto di un numero) e i riquadri foto vuoti restano finché non arrivano dati e foto.
+`.vuoto-dato` (il trattino al posto di un numero) resta finché non arriva il dato.
 `daConfermare` non disegna più un bordo, e le note `.nota-bozza` non sono più in pagina.
 
 ## Prenotazioni: motore MyGuestCare (Mycomp)
@@ -116,6 +119,23 @@ le piante arrivano da `piante.py`). Allo stesso modo `python3 genera-faq.py` rig
 Non modificare a mano gli HTML generati: ogni modifica va negli script. Sulla piattaforma definitiva le 8 schede
 diventano un unico modello alimentato dai dati.
 
+## Foto
+
+Gli originali sono i JPG in `assets/foto/`: sRGB, lato lungo al massimo 2400 px, nome `camping-village-sena-arrubia-….jpg`. Le pagine non li usano. Usano le versioni WebP in `assets/foto/web/`.
+
+Per aggiungere o sostituire una foto:
+
+1. Metti il JPG in `assets/foto/`.
+2. Lancia `python3 ottimizza-foto.py`. Crea le versioni WebP e aggiorna `assets/foto/web/manifest.json` e `js/foto-web.js`. Non ingrandisce: se l'originale è più stretto di una misura, quella versione resta alla larghezza dell'originale.
+3. Nel codice l'immagine si scrive con `img_web()` nei generatori Python o con `fotoWeb()` negli script. Mai un `<img src="….jpg">` scritto a mano. In una pagina scritta a mano, come la Mirto, il tag lo produce `img_web()` e si incolla nell'HTML.
+4. Se la foto è in una scheda alloggio generata, rigenera con `python3 genera-schede.py`.
+
+La versione più grande, senza scelta del browser, è quella delle foto a tutta apertura: apertura di pagina, pannelli della home, foto grande del mosaico, foto grande dei servizi, Dove siamo, foto delle piazzole, Dove può stare il cane. Anche la lightbox apre il file più grande disponibile.
+
+Gli altri riquadri usano le versioni ridotte: le quattro foto piccole del mosaico, la foto piccola dei servizi, le gallerie, le porte, Motivo e Motivo largo, gli spazi del cane, le foto di «Com'è fatta», la mini-mappa, le card della home, «Potrebbero piacerti», le card del filtro e la miniatura del confronto. Il `sizes` è almeno la larghezza della foto mostrata, in pixel CSS, arrotondata per eccesso. Solo soglie `(max-width: …px)` con valori in px o vw. Niente `max()`, `min()`, `calc()` né `vh`: con quelle funzioni Chrome ignora `sizes` e scarica il file più grande.
+
+La mappa parte da `img/mappa.jpg`. Lo stesso script scrive le versioni in `img/web/`.
+
 ## Prima della pubblicazione
 
 - Togliere `<meta name="robots" content="noindex">` da tutte le pagine (c'è perché l'anteprima è pubblica)
@@ -128,8 +148,6 @@ diventano un unico modello alimentato dai dati.
   - zona e distanze di ogni zona e di ogni alloggio da spiaggia, piscina, servizi, ristorante (la Mirto ora è d'esempio in zona 300)
   - Casa mobile Giglio: ID sul motore, zona, m² (26, ricavati dalla pianta), foto di camera, cameretta e bagno
   - PDF: regolamento pet, regolamento e orari piscina, calendario raccolta differenziata
-  - foto: cameretta di Sunset Comfort, soggiorno di Sunset Comfort Plus, bagno della Tenda Safari; bar, minimarket e bazar;
-    cani nella pagina Pet (ora segnaposto)
   - calendario delle serate 2027 (pagina Servizi)
   - testi delle FAQ: in approvazione dalla struttura
 
