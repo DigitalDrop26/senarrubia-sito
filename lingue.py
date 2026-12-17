@@ -25,6 +25,9 @@ la frase italiana.
 In una frase restano solo i tag di formattazione: em, strong, b, i, u, small,
 br, a. Span, svg, img e ogni altro elemento sono un confine: il testo prima e
 dopo si traduce a parte. Gli elementi con data-stagione diventano {{nome}}.
+costruisci rifiuta una traduzione già compilata se tag, href o segnaposto
+{{…}} non sono gli stessi dell’italiano, nello stesso ordine. Span entra nel
+controllo solo perché una frase degli script lo usa.
 """
 import difflib
 import html as html_lib
@@ -864,11 +867,66 @@ def prima_differenza(attesi, ottenuti):
     return None
 
 
+TAG_NOTI = {'em', 'strong', 'b', 'i', 'u', 'small', 'br', 'a', 'span'}
+MARCATORE = re.compile(r'\{\{[^{}]+\}\}|</?[A-Za-z][^>]*>')
+
+
+def scheletro(frase):
+    """Tag di formattazione, href e segnaposto, nell’ordine in cui compaiono."""
+    out = []
+    for trovato in MARCATORE.finditer(frase):
+        pezzo = trovato.group(0)
+        if pezzo.startswith('{{'):
+            out.append(pezzo)
+            continue
+        chiusura = pezzo.startswith('</')
+        corpo = pezzo[2:-1] if chiusura else pezzo[1:-1]
+        corpo = corpo.strip()
+        if corpo.endswith('/'):
+            corpo = corpo[:-1].strip()
+            chiusura = False
+        nome = corpo.split()[0].lower()
+        if nome not in TAG_NOTI:
+            out.append(f'<{nome}?>')
+            continue
+        if nome == 'br':
+            out.append('<br>')
+            continue
+        if chiusura:
+            out.append(f'</{nome}>')
+            continue
+        if nome == 'a':
+            href = re.search(r'href\s*=\s*"([^"]*)"', pezzo, re.I)
+            out.append('<a href="%s">' % (href.group(1) if href else ''))
+            continue
+        out.append(f'<{nome}>')
+    return out
+
+
+def controlla_traduzioni(cataloghi):
+    for lingua, catalogo in cataloghi.items():
+        for chiave, valore in catalogo.items():
+            if not valore:
+                continue
+            attesi, ottenuti = scheletro(chiave), scheletro(valore)
+            if attesi == ottenuti:
+                continue
+            breve = chiave.replace('\n', ' ')
+            if len(breve) > 160:
+                breve = breve[:157] + '...'
+            raise SystemExit(
+                f'{lingua}: la traduzione non combacia con «{breve}»\n'
+                f'  italiano: {attesi}\n'
+                f'  {lingua}: {ottenuti}'
+            )
+
+
 def costruisci(prova):
     config = json.loads(CONFIG.read_text(encoding='utf-8'))
     controlla_tabella(config)
     scrivi_cataloghi(frasi_script())
     cataloghi = {lingua: carica(QUI / 'lingue' / f'{lingua}.json') for lingua in ('en', 'de')}
+    controlla_traduzioni(cataloghi)
     indice = indice_pagine(config)
     mancanti = []
     errori = []

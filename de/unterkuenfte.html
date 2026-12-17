@@ -25,7 +25,7 @@
   <section class="apertura" style="height:62svh">
     <div class="apertura__img"><img src="../assets/foto/web/camping-village-sena-arrubia-campeggio-pineta-casette-04-2400.webp" width="2400" height="1600" alt="⟦IT: Case mobili tra i tronchi dei pini⟧" fetchpriority="high" decoding="async"></div>
     <div class="apertura__corpo contenitore">
-      <nav class="briciole" aria-label="⟦IT: Sei qui⟧">⟦IT: <a href="../de">Home</a>⟧<span aria-hidden="true">/</span><span>⟦IT: Alloggi⟧</span></nav>
+      <nav class="briciole" aria-label="Sie sind hier"><a href="../de">Startseite</a><span aria-hidden="true">/</span><span>Unterkünfte</span></nav>
       <h1>⟦IT: Trova il tuo alloggio⟧</h1>
       <p>⟦IT: Sei case mobili e due tende lodge nella pineta, a pochi passi dal mare. Dicci quanti siete e cosa ti serve: vedrai solo quelle adatte a te.⟧</p>
     </div>
@@ -42,7 +42,7 @@
       </div>
 
       <div class="foglio" id="foglio" role="dialog" aria-label="⟦IT: Filtri⟧">
-        <div class="foglio__testa">⟦IT: <strong>Filtri</strong>⟧<button type="button" class="tondo" data-chiudi-foglio aria-label="⟦IT: Chiudi⟧"><svg class="ic"><use href="../assets/icone/sistemazione.svg#chiudi"/></svg></button></div>
+        <div class="foglio__testa">⟦IT: <strong>Filtri</strong>⟧<button type="button" class="tondo" data-chiudi-foglio aria-label="Schließen"><svg class="ic"><use href="../assets/icone/sistemazione.svg#chiudi"/></svg></button></div>
         <div class="foglio__gruppo">
           <span>⟦IT: Quanti siete⟧</span>
           <div class="filtro__ospiti">
@@ -131,31 +131,31 @@
 <div data-piede></div>
 
 <aside class="cassetto" id="cassetto-condizioni" role="dialog" aria-modal="true" aria-labelledby="t-cond" hidden>
-  <div class="cassetto__testa"><h2 id="t-cond"><span class="chip-i__i" aria-hidden="true">i</span>⟦IT: Condizioni di prenotazione⟧</h2><button type="button" class="tondo cassetto__chiudi" aria-label="⟦IT: Chiudi⟧"><svg class="ic"><use href="../assets/icone/sistemazione.svg#chiudi"/></svg></button></div>
+  <div class="cassetto__testa"><h2 id="t-cond"><span class="chip-i__i" aria-hidden="true">i</span>⟦IT: Condizioni di prenotazione⟧</h2><button type="button" class="tondo cassetto__chiudi" aria-label="Schließen"><svg class="ic"><use href="../assets/icone/sistemazione.svg#chiudi"/></svg></button></div>
   <div class="cassetto__corpo"><dl class="lista-def" id="condizioni"></dl><h3>⟦IT: Documenti⟧</h3><ul class="documenti" id="documenti"></ul></div>
 </aside>
 
 <!-- V2 · date e ospiti per l'alloggio scelto: apre il motore con quell'alloggio in cima -->
 <aside class="cassetto" id="cassetto-date" role="dialog" aria-modal="true" aria-labelledby="t-date" hidden>
-  <div class="cassetto__testa"><h2 id="t-date">⟦IT: Verifica le date⟧</h2><button type="button" class="tondo cassetto__chiudi" aria-label="⟦IT: Chiudi⟧"><svg class="ic"><use href="../assets/icone/sistemazione.svg#chiudi"/></svg></button></div>
+  <div class="cassetto__testa"><h2 id="t-date">⟦IT: Verifica le date⟧</h2><button type="button" class="tondo cassetto__chiudi" aria-label="Schließen"><svg class="ic"><use href="../assets/icone/sistemazione.svg#chiudi"/></svg></button></div>
   <div class="cassetto__corpo">
-    <form class="box-prenota box-prenota--cassetto" id="form-date" data-prenota="" novalidate aria-label="⟦IT: Verifica disponibilità⟧">
+    <form class="box-prenota box-prenota--cassetto" id="form-date" data-prenota="" novalidate aria-label="Verfügbarkeit prüfen">
       <div class="box-prenota__testa">⟦IT: <strong id="date-nome">Alloggio</strong>⟧<span id="date-posti"></span></div>
       <div class="box-prenota__date">
-        <label>⟦IT: Arrivo⟧<input type="date" data-arrivo required></label>
-        <label>⟦IT: Partenza⟧<input type="date" data-partenza required></label>
+        <label>Anreise<input type="date" data-arrivo required></label>
+        <label>Abreise<input type="date" data-partenza required></label>
       </div>
       <div class="contatore" data-conta="adulti">
-        <span class="contatore__nome">⟦IT: Adulti<small>Dai 18 anni</small>⟧</span>
-        <span class="contatore__ctrl"><button type="button" class="tondo" data-meno aria-label="⟦IT: Meno adulti⟧"><svg class="ic"><use href="../assets/icone/sistemazione.svg#meno"/></svg></button><output>2</output><button type="button" class="tondo" data-piu aria-label="⟦IT: Più adulti⟧"><svg class="ic"><use href="../assets/icone/sistemazione.svg#piu"/></svg></button></span>
+        <span class="contatore__nome">Erwachsene<small>Ab 18 Jahren</small></span>
+        <span class="contatore__ctrl"><button type="button" class="tondo" data-meno aria-label="Weniger Erwachsene"><svg class="ic"><use href="../assets/icone/sistemazione.svg#meno"/></svg></button><output>2</output><button type="button" class="tondo" data-piu aria-label="Mehr Erwachsene"><svg class="ic"><use href="../assets/icone/sistemazione.svg#piu"/></svg></button></span>
       </div>
       <div class="contatore" data-conta="bambini">
-        <span class="contatore__nome">⟦IT: Bambini<small>Da 0 a 17 anni</small>⟧</span>
-        <span class="contatore__ctrl"><button type="button" class="tondo" data-meno aria-label="⟦IT: Meno bambini⟧"><svg class="ic"><use href="../assets/icone/sistemazione.svg#meno"/></svg></button><output>0</output><button type="button" class="tondo" data-piu aria-label="⟦IT: Più bambini⟧"><svg class="ic"><use href="../assets/icone/sistemazione.svg#piu"/></svg></button></span>
+        <span class="contatore__nome">Kinder<small>Von 0 bis 17 Jahren</small></span>
+        <span class="contatore__ctrl"><button type="button" class="tondo" data-meno aria-label="Weniger Kinder"><svg class="ic"><use href="../assets/icone/sistemazione.svg#meno"/></svg></button><output>0</output><button type="button" class="tondo" data-piu aria-label="Mehr Kinder"><svg class="ic"><use href="../assets/icone/sistemazione.svg#piu"/></svg></button></span>
       </div>
       <div class="eta-bimbi" data-eta hidden></div>
       <p class="box-prenota__errore" data-errore role="alert"></p>
-      <button type="submit" class="btn btn--pieno">⟦IT: Verifica disponibilità e prezzi⟧</button>
+      <button type="submit" class="btn btn--pieno">Verfügbarkeit und Preise prüfen</button>
       <p class="box-prenota__nota">⟦IT: Si apre il nostro sistema di prenotazione, con questo alloggio per primo.<br>Preferisci parlarci? <a href="https://www.senarrubia.com/richiesta-disponibilita/" target="_blank" rel="noopener">Richiedi un preventivo</a>⟧</p>
     </form>
   </div>
