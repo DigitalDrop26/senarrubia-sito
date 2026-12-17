@@ -51,6 +51,8 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="js/dati.js"></script>
+<script src="js/foto-web.js"></script>
+<script src="js/foto-tag.js"></script>
 <script src="js/mappa.js"></script>
 <script>
 (function () {
@@ -70,7 +72,7 @@
       </div>
     </button>`).join('');
 
-  const mappa = montaMappa(document.getElementById('mappa'), { punti: true });
+  const mappa = montaMappa(document.getElementById('mappa'), { punti: true, sizes: '(max-width: 760px) 230vw, 1200px', lazy: false, fetchpriority: 'high' });
   const premi = id => {
     document.querySelectorAll('[data-cerca]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cerca === id));
     mappa.mostra(id); mappa.zona(null);
@@ -86,7 +88,6 @@
   premi('reception');
 })();
 </script>
-<script src="js/foto-web.js"></script>
 <script src="js/sito.js"></script>
 </body>
 </html>

@@ -44,10 +44,15 @@ window.MAPPA = {
 };
 
 window.montaMappa = function (el, o = {}) {
+  if (!o.sizes) throw new Error('montaMappa: sizes mancante');
   const M = window.MAPPA, zone = o.aree || M.zone, idMaschera = 'velo-' + (window.__veli = (window.__veli || 0) + 1);
   const goccia = '<svg viewBox="0 0 46 58" aria-hidden="true"><path d="M23 56C23 56 43 35 43 22A20 20 0 1 0 3 22C3 35 23 56 23 56Z" fill="var(--se-cotto)" stroke="#fff" stroke-width="3"/><circle cx="23" cy="22" r="8" fill="#fff"/></svg>';
+  const foto = window.fotoWeb('mappa', "Mappa del campeggio S'Ena Arrubia: la spiaggia a ovest, lo stagno a est, le quattro zone al centro", o.sizes, {
+    lazy: o.lazy !== false,
+    fetchpriority: o.fetchpriority || '',
+  });
   el.innerHTML = `<div class="mappa-int__scorri"><div class="mappa-int__tela">
-    <img src="img/mappa.jpg" alt="Mappa del campeggio S'Ena Arrubia: la spiaggia a ovest, lo stagno a est, le quattro zone al centro">
+    ${foto}
     <svg class="velo" aria-hidden="true"></svg>
     ${zone.map(z => `<button type="button" class="zona-area" data-zona="${z.n}" style="left:${z.x}%;top:${z.y}%;width:${z.w}%;height:${z.h}%" aria-label="Zona ${z.n}"></button>`).join('')}
     ${o.punti ? M.servizi.flatMap(([id, nome, , , pos]) => pos.map(([x, y, lato]) => `<button type="button" class="punto${lato ? ' punto--sotto' : ''}${x < 20 ? ' punto--sx' : x > 84 ? ' punto--dx' : ''}" data-punto="${id}" style="left:${x}%;top:${y}%" tabindex="-1" aria-label="${nome}">${goccia}<span>${nome}</span></button>`)).join('') : ''}

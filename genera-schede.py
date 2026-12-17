@@ -4,11 +4,11 @@
 Mirto resta fatta a mano. Le altre 6 si rigenerano con:
     python3 genera-schede.py
 Testi presi dalle schede del sito attuale (senarrubia.com/sistemazioni/…, 13/11/2026).
-Foto: mosaico, lightbox e «Com'è fatta» usano i file in assets/foto/,
-con i nomi e i testi alt di _modifiche/elenco-foto.csv.
+Foto: mosaico, «Com'è fatta» e la mini-mappa escono da foto_web.py.
 """
 from pathlib import Path
 
+from foto_web import img_web, sizes_cover
 from piante import PIANTE  # piante ridisegnate dalle planimetrie del cliente (1/12/2026)
 
 QUI = Path(__file__).parent
@@ -343,16 +343,20 @@ def scheda(a):
     pos = {}
     for i, (f, _) in enumerate(gallery):
         pos.setdefault(f, i)
-    mos = ''.join(
-        f'\n      <button type="button" data-foto="{pos[f]}"><img src="{foto_src(f)}" alt="{d}"></button>'
-        for f, d in a['mosaico'])
+    mos = ''
+    for i, (f, d) in enumerate(a['mosaico']):
+        if i == 0:
+            tag = img_web(f, d, '', lazy=False, fetchpriority='high', srcset=False)
+        else:
+            tag = img_web(f, d, sizes_cover(f, 'mosaico_piccola'), lazy=False)
+        mos += f'\n      <button type="button" data-foto="{pos[f]}">{tag}</button>'
     amb = ''
     for n, (t, fi, voci) in enumerate(a['ambienti'], 1):
         if fi is None:
             fo = '<div class="ambiente__foto ambiente__foto--vuota"></div>'
         else:
             f, alt = fi
-            fo = f'<div class="ambiente__foto"><img src="{foto_src(f)}" alt="{alt}" loading="lazy"></div>'
+            fo = f'<div class="ambiente__foto">{img_web(f, alt, sizes_cover(f, "ambiente"))}</div>'
         amb += f'''
           <div class="ambiente appare">
             {fo}
@@ -476,7 +480,7 @@ def scheda(a):
         <h2 id="t-pos" data-righe>Dove si trova nel campeggio</h2>
         <p class="sotto">La zona e quanto cammini per arrivare a mare, piscina e servizi.</p>
         <div class="posizione">
-          <a class="posizione__mappa appare" href="mappa.html" aria-label="Apri la mappa del campeggio"><img src="img/mappa.jpg" alt="{alt_mappa}" loading="lazy">{pin}</a>
+          <a class="posizione__mappa appare" href="mappa.html" aria-label="Apri la mappa del campeggio">{img_web('mappa', alt_mappa, sizes_cover('mappa', 'posizione'))}{pin}</a>
           <div class="appare">
             <ul class="distanze">
               <li><img src="assets/icone/spiaggia-cani.svg" alt=""><span>Spiaggia</span><strong>{spiaggia}</strong></li>
@@ -584,6 +588,7 @@ def scheda(a):
   ];</script>
 <script src="js/scheda.js"></script>
 <script src="js/foto-web.js"></script>
+<script src="js/foto-tag.js"></script>
 <script src="js/sito.js"></script>
 <script src="js/v2.js"></script>
 </body>
