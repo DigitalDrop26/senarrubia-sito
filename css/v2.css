@@ -193,9 +193,9 @@
 
 /* ------------------------------------------------ DOVE SI TROVA nel campeggio (mini mappa) */
 .posizione { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: center; }
-.posizione__mappa { position: relative; border-radius: var(--se-radius-lg); overflow: hidden; aspect-ratio: 3307 / 1468; background: var(--se-bg-sky); }
+.posizione__mappa { position: relative; border-radius: var(--se-radius-lg); overflow: hidden; aspect-ratio: 5072 / 2837; background: var(--se-bg-sky); }
 .posizione__mappa img { width: 100%; height: 100%; object-fit: cover; }
-.posizione__mappa .zona-pin { position: absolute; translate: -50% -50%; width: 26%; aspect-ratio: 1.6; border-radius: 50%; border: 3px solid var(--se-cotto); box-shadow: 0 0 0 9999px rgba(40, 14, 10, .38); }
+.posizione__mappa svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .distanze { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .distanze li { display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: center; padding: 10px 14px 10px 10px; border-radius: 14px; border: 1px solid var(--se-border-soft); font-weight: 700; font-size: var(--se-fs-small); }
 .distanze img { width: 44px; height: 44px; object-fit: contain; }
@@ -267,7 +267,7 @@ a.taglia .link-freccia { justify-self: start; }
 
 /* ------------------------------------------------ MAPPA interattiva */
 .mappa-int { position: relative; border-radius: var(--se-radius-lg); overflow: hidden; background: var(--se-bg-sky); box-shadow: 0 30px 60px -40px rgba(80, 25, 18, .45); }
-.mappa-int__tela { position: relative; aspect-ratio: 3307 / 1468; }
+.mappa-int__tela { position: relative; aspect-ratio: 5072 / 2837; }
 .mappa-int__tela > img { width: 100%; height: 100%; display: block; }
 .mappa-int__scorri { overflow: auto; overscroll-behavior-x: contain; }
 .zona-area { position: absolute; translate: -50% -50%; border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: transparent; }
@@ -276,12 +276,21 @@ a.taglia .link-freccia { justify-self: start; }
 .zona-area.is-attiva::after { animation: respira 2.2s var(--ease) infinite; }
 @keyframes respira { 50% { transform: scale(1.04); } }
 .mappa-int.ha-zona .mappa-int__tela::after { content: ""; position: absolute; inset: 0; background: rgba(40, 14, 10, .0); pointer-events: none; }
-.punto { position: absolute; translate: -50% -50%; width: 30px; height: 30px; border-radius: 50%; border: 0; padding: 0; background: var(--se-cotto); color: var(--se-bianco);
-  display: grid; place-items: center; cursor: pointer; opacity: 0; transform: scale(.4); transition: opacity .35s, transform .45s var(--ease); pointer-events: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--se-bianco) 85%, transparent); }
-.punto.is-visibile { opacity: 1; transform: none; pointer-events: auto; }
-.punto.is-visibile::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 2px solid var(--se-cotto); animation: onda 1.8s ease-out infinite; }
-@keyframes onda { from { opacity: .9; transform: scale(.6); } to { opacity: 0; transform: scale(1.5); } }
-.punto span { position: absolute; left: 50%; bottom: calc(100% + 10px); translate: -50% 0; white-space: nowrap; background: var(--se-bianco); color: var(--se-cotto); font-weight: 800; font-size: var(--se-fs-caption); padding: 5px 10px; border-radius: 8px; box-shadow: var(--se-shadow-md); }
+.velo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.punto { position: absolute; z-index: 2; width: 0; height: 0; border: 0; padding: 0; background: none; cursor: pointer; display: none; }
+.punto.is-visibile { display: block; }
+.punto::before, .punto::after { content: ""; position: absolute; box-sizing: border-box; left: -27px; top: -27px; width: 54px; height: 54px; border-radius: 50%; border: 4px solid var(--se-cotto); }
+.punto::before { box-shadow: 0 0 0 3px var(--se-bianco), inset 0 0 0 2px var(--se-bianco); }
+.punto::after { animation: onda 1.6s ease-out infinite; }
+@keyframes onda { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(1.9); } }
+.punto svg { position: absolute; left: -23px; bottom: 28px; width: 46px; height: 58px; max-width: none; filter: drop-shadow(0 4px 5px rgba(0, 0, 0, .35)); animation: cade .45s cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes cade { from { transform: translateY(-26px); opacity: 0; } }
+.punto span { position: absolute; left: 0; bottom: 92px; translate: -50% 0; white-space: nowrap; background: var(--se-cotto); color: var(--se-bianco); font-weight: 800; font-size: 15px; line-height: 1.5; padding: 6px 13px; border-radius: 9px; border: 2px solid var(--se-bianco); box-shadow: 0 4px 10px rgba(0, 0, 0, .3); }
+.punto--sx span { translate: -25% 0; }
+.punto--dx span { translate: -75% 0; }
+.punto--sotto svg { bottom: auto; top: 28px; rotate: 180deg; }
+.punto--sotto span { bottom: auto; top: 92px; }
+@media (prefers-reduced-motion: reduce) { .punto::after, .punto svg { animation: none; } }
 .legenda-f { display: flex; flex-wrap: wrap; gap: 8px; }
 .legenda-f button { border: 1.5px solid var(--se-border-soft); background: var(--se-bianco); border-radius: var(--se-radius-pill); padding: 6px 14px 6px 6px; display: inline-flex; gap: 8px; align-items: center; font-weight: 700; font-size: var(--se-fs-small); cursor: pointer; transition: background .25s, border-color .25s; }
 .legenda-f button img { width: 30px; height: 30px; }
@@ -292,7 +301,7 @@ a.taglia .link-freccia { justify-self: start; }
 .filtri-mappa__riga h3 { margin: 0; font-size: var(--se-fs-caption); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--se-cotto); }
 .legenda-g { display: grid; gap: 22px; }
 .legenda-g h3 { margin: 0 0 10px; font-size: var(--se-fs-caption); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--se-cotto); }
-@media (max-width: 760px) { .mappa-int__tela { width: 230%; } .punto { width: 26px; height: 26px; } }
+@media (max-width: 760px) { .mappa-int__tela { width: 230%; } }
 
 /* ------------------------------------------------ INFO UTILI / REGOLAMENTI */
 .regole-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; }

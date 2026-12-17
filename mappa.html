@@ -24,7 +24,7 @@
         <h1 class="titolo-xl" data-righe style="margin-bottom:12px">La mappa <em>del campeggio</em></h1>
         <p class="sotto-titolo">Il mare a ovest, lo stagno dei fenicotteri a est, in mezzo la pineta.<br>Tocca un servizio per vederlo sulla mappa.</p>
       </div>
-      <a class="btn btn--linea" href="https://www.senarrubia.com/wp-content/uploads/mappa-2025.pdf" target="_blank" rel="noopener">Scarica in PDF <svg class="ic" aria-hidden="true" style="transform:rotate(90deg)"><use href="assets/icone/sistemazione.svg#freccia"/></svg></a>
+      <a class="btn btn--linea" href="assets/documenti/mappa-2027.pdf" target="_blank" rel="noopener">Scarica in PDF <svg class="ic" aria-hidden="true" style="transform:rotate(90deg)"><use href="assets/icone/sistemazione.svg#freccia"/></svg></a>
     </div>
 
     <div class="filtri-mappa" id="filtri" role="group" aria-label="Cosa cerchi"></div>
@@ -78,6 +78,8 @@
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-cerca]');
     if (b) premi(b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.cerca);
+    const za = e.target.closest('#mappa .zona-area');
+    if (za) { premi(null); mappa.zona(+za.dataset.zona); }
     const z = e.target.closest('[data-zona-c]');
     if (z) { premi(null); mappa.zona(+z.dataset.zonaC); window.lenis ? lenis.scrollTo('#mappa', { offset: -140 }) : document.getElementById('mappa').scrollIntoView({ block: 'center' }); }
   });

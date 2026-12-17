@@ -169,10 +169,10 @@ window.PIAZZOLE = [
 
 // Zone della mappa A3 (colori della legenda). Distanze da misurare: per ora vuote.
 window.ZONE = [
-  { n: 100, nome: 'Zona 100', dove: 'Sul lato dello stagno, dove si fa colazione con i fenicotteri.', vicino: ['Oasi e bird watching', 'Reception', 'Ristorante e bar', 'Servizi igienici'], ospita: 'Piazzole, case mobili e tende lodge', distanze: { spiaggia: null, piscina: null, servizi: null } },
-  { n: 200, nome: 'Zona 200', dove: 'Al centro del campeggio, all’ombra della pineta.', vicino: ['Lavanderia', 'Servizi igienici', 'Dog Area', 'Barbecue'], ospita: 'Piazzole per tende e case mobili', distanze: { spiaggia: null, piscina: null, servizi: null } },
-  { n: 300, nome: 'Zona 300', dove: 'Verso il mare, la più vicina a piscina e spiaggia.', vicino: ['Piscina', 'Spiaggia', 'Area giochi bambini', 'Barbecue'], ospita: 'Piazzole per camper, case mobili e tende lodge', distanze: { spiaggia: null, piscina: null, servizi: null } },
-  { n: 400, nome: 'Zona 400', dove: 'Vicino al parcheggio interno e all’ingresso del campeggio.', vicino: ['Parcheggio', 'Isola ecologica', 'Camper service', 'Servizi igienici'], ospita: 'Piazzole per camper e tende', distanze: { spiaggia: null, piscina: null, servizi: null } },
+  { n: 100, nome: 'Zona 100', dove: 'Sul lato dello stagno, dove si fa colazione con i fenicotteri.', vicino: ['Oasi e bird watching', 'Reception', 'Ristorante e bar', 'Servizi igienici', 'Barbecue'], ospita: 'Piazzole, case mobili e tende lodge', distanze: { spiaggia: null, piscina: null, servizi: null } },
+  { n: 200, nome: 'Zona 200', dove: 'Al centro del campeggio, all’ombra della pineta.', vicino: ['Lavanderia', 'Servizi igienici', 'Dog Area', 'Barbecue'], ospita: 'Case mobili e tende lodge', distanze: { spiaggia: null, piscina: null, servizi: null } },
+  { n: 300, nome: 'Zona 300', dove: 'Verso il mare, la più vicina a piscina e spiaggia.', vicino: ['Piscina', 'Spiaggia', 'Area giochi bambini', 'Barbecue'], ospita: 'Piazzole, case mobili e tende lodge', distanze: { spiaggia: null, piscina: null, servizi: null } },
+  { n: 400, nome: 'Zona 400', dove: 'Vicino al parcheggio interno e all’ingresso laterale.', vicino: ['Parcheggio', 'Isola ecologica', 'Camper service', 'Servizi igienici'], ospita: 'Piazzole per camper e tende', distanze: { spiaggia: null, piscina: null, servizi: null } },
 ];
 
 // Offerte: testi e date del sito attuale (stagione 2026). Si aggiornano qui.
@@ -194,7 +194,7 @@ window.OFFERTE = [
 // Documenti scaricabili. Quelli senza url vanno chiesti alla struttura.
 window.DOCUMENTI = [
   { id: 'regolamento', nome: 'Regolamento di soggiorno', url: 'https://www.senarrubia.com/wp-content/uploads/regolamento-italiano.pdf', peso: 'PDF · 5 pagine' },
-  { id: 'mappa', nome: 'Mappa del campeggio', url: 'https://www.senarrubia.com/wp-content/uploads/mappa-2025.pdf', peso: 'PDF · A3' },
+  { id: 'mappa', nome: 'Mappa del campeggio', url: 'assets/documenti/mappa-2027.pdf', peso: 'PDF · A3' },
   { id: 'pet', nome: 'Regolamento pet', url: null, peso: 'PDF' },
   { id: 'piscina', nome: 'Regolamento piscina', url: null, peso: 'PDF' },
   { id: 'rifiuti', nome: 'Calendario raccolta differenziata', url: null, peso: 'PDF' },
