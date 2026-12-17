@@ -583,6 +583,7 @@ def scheda(a):
     {fl},
   ];</script>
 <script src="js/scheda.js"></script>
+<script src="js/foto-web.js"></script>
 <script src="js/sito.js"></script>
 <script src="js/v2.js"></script>
 </body>

@@ -2,6 +2,43 @@
    Movimento: GSAP + ScrollTrigger + SplitText (come La Sala Plaza) e Lenis per lo scorrimento morbido.
    Tutto rispetta prefers-reduced-motion: se l'utente lo chiede, niente animazioni. */
 
+/* Tag delle foto WebP. Legge window.FOTO_WEB (js/foto-web.js, caricato prima).
+   src: versione più grande fino a 1600 px. srcset: solo i file del manifest, larghezza vera.
+   lazy e fetchpriority sono indipendenti. fetchpriority si passa solo per la foto
+   grande del mosaico e per le aperture. Nella home tutte le foto restano lazy,
+   senza priorità: in apertura si vede il video. Le foto piccole del mosaico
+   sono visibili e quindi senza lazy, ma senza priorità.
+   fotoPercorso(nome, true) è il file più grande, per la lightbox. */
+window.fotoPercorso = function (nome, massima) {
+  const voce = window.FOTO_WEB && window.FOTO_WEB[nome];
+  if (!voce) throw new Error('foto assente dal manifest: ' + nome);
+  const versioni = voce.versioni;
+  const scelta = massima ? versioni[versioni.length - 1] : (versioni.filter(v => v.w <= 1600).pop() || versioni[0]);
+  return voce.base + '/' + scelta.file;
+};
+window.fotoWeb = function (nome, alt, sizes, opzioni) {
+  const o = opzioni || {};
+  const voce = window.FOTO_WEB && window.FOTO_WEB[nome];
+  if (!voce) throw new Error('foto assente dal manifest: ' + nome);
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const srcset = voce.versioni.map(v => `${voce.base}/${v.file} ${v.w}w`).join(', ');
+  const att = [
+    `src="${esc(window.fotoPercorso(nome))}"`,
+    `srcset="${esc(srcset)}"`,
+    `sizes="${esc(sizes)}"`,
+    `width="${voce.w}"`,
+    `height="${voce.h}"`,
+    `alt="${esc(alt)}"`,
+  ];
+  if (o.fetchpriority) att.push(`fetchpriority="${esc(o.fetchpriority)}"`);
+  if (o.lazy !== false) att.push('loading="lazy"');
+  att.push('decoding="async"');
+  if (o.classe) att.push(`class="${esc(o.classe)}"`);
+  if (o.stile) att.push(`style="${esc(o.stile)}"`);
+  if (o.attributi) att.push(String(o.attributi).trim());
+  return '<img ' + att.join(' ') + '>';
+};
+
 (function () {
   const R = document.documentElement;
   R.classList.add('js');
