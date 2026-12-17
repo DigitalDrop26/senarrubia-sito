@@ -4,11 +4,11 @@
 Mirto resta fatta a mano. Le altre 6 si rigenerano con:
     python3 genera-schede.py
 Testi presi dalle schede del sito attuale (senarrubia.com/sistemazioni/…, 13/11/2026).
-Foto: mosaico, «Com'è fatta» e la mini-mappa escono da foto_web.py.
+Foto: mosaico, «Com'è fatta», la mini-mappa e la lightbox escono da foto_web.py.
 """
 from pathlib import Path
 
-from foto_web import img_web, sizes_cover
+from foto_web import img_web, percorso, sizes_cover
 from piante import PIANTE  # piante ridisegnate dalle planimetrie del cliente (1/12/2026)
 
 QUI = Path(__file__).parent
@@ -320,10 +320,6 @@ ALLOGGI = [
 ]
 
 
-def foto_src(nome):
-    return f'assets/foto/{nome}.jpg'
-
-
 # Ellissi sulla mappa nuova (Mappa/posizione-alloggi-codice.txt). Una per scheda; la Oasi ne ha due.
 POSIZIONI = {
     'giglio': '<svg aria-hidden="true"><mask id="posizione"><rect width="100%" height="100%" fill="#fff"/><ellipse cx="38.4%" cy="62.7%" rx="12.7%" ry="14.2%"/></mask><rect width="100%" height="100%" fill="#280e0a" opacity=".38" mask="url(#posizione)"/><ellipse cx="38.4%" cy="62.7%" rx="12.7%" ry="14.2%" fill="none" stroke="var(--se-cotto)" stroke-width="3"/></svg>',
@@ -382,7 +378,7 @@ def scheda(a):
     d = a['dotazioni']
     dot = ''.join(f'<h3>{t}</h3><ul class="dotazioni-l">{"".join(pill(*v) for v in d[k])}</ul>\n    '
                   for k, t in [('cucina', 'Cucina'), ('dormire', 'Dormire'), ('bagno', 'Bagno'), ('fuori', 'Casa e fuori')])
-    fl = ',\n    '.join(f"['{foto_src(f)}', '{c.replace(chr(39), chr(92)+chr(39))}']" for f, c in gallery)
+    fl = ',\n    '.join(f"['{percorso(f, massima=True)}', '{c.replace(chr(39), chr(92)+chr(39))}']" for f, c in gallery)
     qi, qs, qt = a['quarto']
     dove = {
         100: 'Sul lato dello stagno, dove si fa colazione con i fenicotteri.',
@@ -583,12 +579,12 @@ def scheda(a):
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="js/dati.js"></script>
+<script src="js/foto-web.js"></script>
+<script src="js/foto-tag.js"></script>
 <script>window.FOTO_SCHEDA = [
     {fl},
   ];</script>
 <script src="js/scheda.js"></script>
-<script src="js/foto-web.js"></script>
-<script src="js/foto-tag.js"></script>
 <script src="js/sito.js"></script>
 <script src="js/v2.js"></script>
 </body>

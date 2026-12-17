@@ -4,6 +4,7 @@ Una volta sola, sulle pagine del blocco C. I nomi escono dal manifest, via img_w
 Non tocca le icone, il poster del video, né i tag dentro <script>.
 """
 
+import html
 import re
 from collections import Counter
 from pathlib import Path
@@ -22,24 +23,11 @@ PAGINE = [
     'casa-mobile-mirto.html',
 ]
 
+# Elenco dei riquadri. Il testo di sizes sta in foto_web.sizes_cover.
 SIZES = {
-    'apertura': '100vw',
-    'pannello': '100vw',
-    'mosaico_grande': '(max-width: 760px) 88vw, 600px',
-    'mosaico_piccola': '(max-width: 760px) 88vw, 300px',
-    'servizi': '(max-width: 900px) 90vw, 640px',
-    'servizi2': '(max-width: 900px) 42vw, 300px',
-    'galleria': '(max-width: 900px) 50vw, 300px',
-    'galleria3': '(max-width: 900px) 50vw, 400px',
-    'porta': '(max-width: 900px) 100vw, 420px',
-    'forza_larga': '(max-width: 900px) 100vw, 800px',
-    'forza': '(max-width: 600px) 100vw, (max-width: 900px) 50vw, 420px',
-    'dove': '(max-width: 860px) 100vw, 620px',
-    'piazzole': '(max-width: 860px) 100vw, 640px',
-    'spazio': '(max-width: 560px) 100vw, (max-width: 900px) 50vw, 300px',
-    'dovecane': '(max-width: 900px) 100vw, 520px',
-    'ambiente': '(max-width: 640px) 100vw, 200px',
-    'posizione': '(max-width: 860px) 100vw, 440px',
+    'apertura', 'pannello', 'mosaico_grande', 'mosaico_piccola', 'servizi', 'servizi2',
+    'galleria', 'galleria3', 'porta', 'forza_larga', 'forza', 'dove', 'piazzole',
+    'spazio', 'dovecane', 'ambiente', 'posizione',
 }
 
 VOID = {
@@ -210,10 +198,16 @@ def converti(text, pagina):
         lazy, priorita = _carica(pagina, tipo, servizi_visti)
         if tipo == 'servizi':
             servizi_visti += 1
+        alt = diz.get('alt', '')
+        while True:
+            piano = html.unescape(alt)
+            if piano == alt:
+                break
+            alt = piano
         if tipo in GRANDI:
-            nuovo = img_web(nome, diz.get('alt', ''), '', lazy=lazy, fetchpriority=priorita, attributi=_extra(attrs), srcset=False)
+            nuovo = img_web(nome, alt, '', lazy=lazy, fetchpriority=priorita, attributi=_extra(attrs), srcset=False)
         else:
-            nuovo = img_web(nome, diz.get('alt', ''), sizes_cover(nome, tipo, m.start() in orfane), lazy=lazy, fetchpriority=priorita, attributi=_extra(attrs))
+            nuovo = img_web(nome, alt, sizes_cover(nome, tipo, m.start() in orfane), lazy=lazy, fetchpriority=priorita, attributi=_extra(attrs))
         pezzi.append(text[ultimo:m.start()])
         pezzi.append(nuovo)
         ultimo = m.end()

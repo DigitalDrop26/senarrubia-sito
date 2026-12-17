@@ -1,7 +1,9 @@
 /* Tag delle foto WebP. Legge window.FOTO_WEB (js/foto-web.js, caricato prima).
    Le foto grandi non passano di qui: nel HTML hanno solo src, il file più grande.
-   fotoSizes è la larghezza della foto dopo object-fit: cover.
-   Le card della home, sul computer, sono scalate a 1,2 durante lo scorrimento.
+   fotoSizes usa solo soglie (max-width: …px) e valori in px o vw.
+   Niente max(), min(), calc() né vh: Chrome le ignora e scarica il file più grande.
+   Dove object-fit: cover ritaglia e allarga la foto, il valore è la larghezza
+   del riquadro più il 20%. Le card della home, sul computer, partono scalate a 1,2.
    lazy e fetchpriority sono indipendenti. fetchpriority si passa solo per la foto
    grande del mosaico e per le aperture. Nella home tutte le foto restano lazy,
    senza priorità: in apertura si vede il video. Le foto piccole del mosaico
@@ -17,20 +19,14 @@ window.fotoPercorso = function (nome, massima) {
 window.fotoSizes = function (nome, tipo) {
   const voce = window.FOTO_WEB && window.FOTO_WEB[nome];
   if (!voce) throw new Error('foto assente dal manifest: ' + nome);
-  const R = (voce.w / voce.h).toFixed(4);
-  const C = 'calc(min(var(--se-container), 100vw) - 2 * var(--se-gutter))';
-  const max = (a, b) => `max(${a}, ${b})`;
-  if (tipo === 'card') {
-    const w = 'min(78vw, 380px)';
-    return `(max-width: 899px) ${max(w, `calc(${w} * 1.25 * ${R})`)}, calc(1.2 * ${max('448px', `calc(560px * ${R})`)})`;
-  }
-  if (tipo === 'card-altre') {
-    const gap = 'clamp(16px, 2vw, 28px)';
-    const W = `calc((${C} - 2 * ${gap}) / 3)`;
-    const Wp = `calc(${C} * 0.78)`;
-    return `(max-width: 900px) ${max(Wp, `calc(${Wp} * 1.25 * ${R})`)}, ${max(W, `calc(${W} * 1.25 * ${R})`)}`;
-  }
-  throw new Error('riquadro sconosciuto: ' + tipo);
+  const sizes = {
+    card: '(max-width: 487px) 160vw, (max-width: 899px) 720px, 1100px',
+    'card-altre': '(max-width: 500px) 146vw, (max-width: 900px) 780px, 470px',
+    'card-filtro': '(max-width: 860px) 100vw, (max-width: 1200px) 50vw, 460px',
+    miniatura: '92px',
+  };
+  if (!sizes[tipo]) throw new Error('riquadro sconosciuto: ' + tipo);
+  return sizes[tipo];
 };
 window.fotoWeb = function (nome, alt, sizes, opzioni) {
   const o = opzioni || {};
