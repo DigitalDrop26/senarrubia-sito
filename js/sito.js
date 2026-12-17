@@ -12,17 +12,23 @@
   /* ------------------------------------------------ testata e piede comuni */
   // V2: Piazzole, Mappa e Info utili diventano voci di primo livello (richiesta del cliente).
   const VOCI = [
-    ['Alloggi', 'alloggi.html'], ['Piazzole', 'piazzole.html'], ['Mappa', 'mappa.html'],
-    ['Servizi', 'servizi.html'], ['Pet', 'pet.html'], ['Offerte', 'offerte.html'], ['Info utili', 'info-utili.html'], ['Dove siamo', 'index.html#dove'],
+    ['Alloggi', 'alloggi'], ['Piazzole', 'piazzole'], ['Mappa', 'mappa'],
+    ['Servizi', 'servizi'], ['Pet', 'pet'], ['Offerte', 'offerte'], ['Info utili', 'info-utili'], ['Dove siamo', './#dove'],
   ];
-  const qui = location.pathname.split('/').pop() || 'index.html';
-  const attiva = h => ((qui.startsWith('casa-mobile') || qui.startsWith('tenda-lodge')) && h === 'alloggi.html') || h === qui ? ' aria-current="page"' : '';
+  const file = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
+  const qui = file === 'index' ? '' : file;
+  const attiva = h => {
+    const base = h.replace(/\.html$/, '').replace(/^\.\//, '');
+    if (base.includes('#')) return '';
+    const alloggi = (qui.startsWith('casa-mobile') || qui.startsWith('tenda-lodge')) && base === 'alloggi';
+    return (alloggi || base === qui) ? ' aria-current="page"' : '';
+  };
 
   const testata = document.querySelector('[data-testata]');
   if (testata) {
     testata.outerHTML = `
     <header class="testata" id="testata">
-      <a class="testata__logo" href="index.html" aria-label="S'Ena Arrubia Camping Village, home">
+      <a class="testata__logo" href="./" aria-label="S'Ena Arrubia Camping Village, home">
         <img class="logo-bianco" src="assets/brand/logo-bianco.svg" alt="">
         <img class="logo-colore" src="assets/brand/logo-ufficiale.svg" alt="">
       </a>
@@ -62,7 +68,7 @@
             <p>Strada 29 Ovest, 09092 Arborea (OR)</p>
           </div>
           <div><h3>Il campeggio</h3><ul>${VOCI.slice(0, 5).map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>
-          <div><h3>Utile</h3><ul><li><a href="offerte.html">Offerte</a></li><li><a href="info-utili.html">Regolamenti e info</a></li><li><a href="faq.html">Domande frequenti</a></li><li><a href="traghetti.html">Traghetti</a></li><li><a href="https://www.senarrubia.com/wp-content/uploads/brochure-senarrubia.pdf">Brochure</a></li><li><a href="${MOTORE.preventivo}">Richiedi preventivo</a></li><li><a href="lavora-con-noi.html">Lavora con noi</a></li></ul></div>
+          <div><h3>Utile</h3><ul><li><a href="offerte">Offerte</a></li><li><a href="info-utili">Regolamenti e info</a></li><li><a href="faq">Domande frequenti</a></li><li><a href="traghetti">Traghetti</a></li><li><a href="https://www.senarrubia.com/wp-content/uploads/brochure-senarrubia.pdf">Brochure</a></li><li><a href="${MOTORE.preventivo}">Richiedi preventivo</a></li><li><a href="lavora-con-noi">Lavora con noi</a></li></ul></div>
           <div><h3>Contatti</h3><ul><li><a href="tel:+390783809011">+39 0783 809011</a></li><li><a href="https://wa.me/393456191288">WhatsApp +39 345 6191288</a></li><li><a href="mailto:booking@senarrubia.com">booking@senarrubia.com</a></li><li><a href="https://www.instagram.com/campingsenarrubia/">Instagram</a></li></ul></div>
         </div>
         <div class="piede__fondo">

@@ -17,7 +17,7 @@
 <main>
   <!-- FOTO ----------------------------------------------------------->
   <section class="scheda-apertura contenitore" aria-label="Foto">
-    <nav class="briciole" aria-label="Sei qui" style="color:var(--se-fg-muted)"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="alloggi.html">Alloggi</a><span aria-hidden="true">/</span><span>Mirto</span></nav>
+    <nav class="briciole" aria-label="Sei qui" style="color:var(--se-fg-muted)"><a href="./">Home</a><span aria-hidden="true">/</span><a href="alloggi">Alloggi</a><span aria-hidden="true">/</span><span>Mirto</span></nav>
     <div class="mosaico" id="mosaico">
       <button type="button" data-foto="0"><img src="assets/foto/web/camping-village-sena-arrubia-casa-mirto-esterno-01-1600.webp" srcset="assets/foto/web/camping-village-sena-arrubia-casa-mirto-esterno-01-800.webp 800w, assets/foto/web/camping-village-sena-arrubia-casa-mirto-esterno-01-1600.webp 1600w, assets/foto/web/camping-village-sena-arrubia-casa-mirto-esterno-01-2400.webp 2000w" sizes="(max-width: 760px) 386px, 1700px" width="2000" height="1333" alt="Casa Mirto: esterno in pineta" fetchpriority="high" decoding="async"></button>
       <button type="button" data-foto="1"><img src="assets/foto/web/camping-village-sena-arrubia-casa-mirto-cucina-01-1600.webp" srcset="assets/foto/web/camping-village-sena-arrubia-casa-mirto-cucina-01-800.webp 800w, assets/foto/web/camping-village-sena-arrubia-casa-mirto-cucina-01-1600.webp 1600w, assets/foto/web/camping-village-sena-arrubia-casa-mirto-cucina-01-2400.webp 2000w" sizes="(max-width: 760px) 100vw, 520px" width="2000" height="1333" alt="Casa Mirto: cucina e zona pranzo" decoding="async"></button>
@@ -176,7 +176,7 @@
         <h2 id="t-pos" data-righe>Dove si trova nel campeggio</h2>
         <p class="sotto">La zona e quanto cammini per arrivare a mare, piscina e servizi.</p>
         <div class="posizione">
-          <a class="posizione__mappa appare" href="mappa.html" aria-label="Apri la mappa del campeggio"><img src="img/web/mappa-1600.webp" srcset="img/web/mappa-800.webp 800w, img/web/mappa-1600.webp 1600w, img/web/mappa-2400.webp 2400w" sizes="(max-width: 860px) 100vw, (max-width: 1000px) 60vw, 430px" width="3307" height="1850" alt="Mappa del campeggio con la zona della casa mobile" loading="lazy" decoding="async"><svg aria-hidden="true"><mask id="posizione"><rect width="100%" height="100%" fill="#fff"/><ellipse cx="60.8%" cy="74.4%" rx="9.55%" ry="8.1%"/></mask><rect width="100%" height="100%" fill="#280e0a" opacity=".38" mask="url(#posizione)"/><ellipse cx="60.8%" cy="74.4%" rx="9.55%" ry="8.1%" fill="none" stroke="var(--se-cotto)" stroke-width="3"/></svg></a>
+          <a class="posizione__mappa appare" href="mappa" aria-label="Apri la mappa del campeggio"><img src="img/web/mappa-1600.webp" srcset="img/web/mappa-800.webp 800w, img/web/mappa-1600.webp 1600w, img/web/mappa-2400.webp 2400w" sizes="(max-width: 860px) 100vw, (max-width: 1000px) 60vw, 430px" width="3307" height="1850" alt="Mappa del campeggio con la zona della casa mobile" loading="lazy" decoding="async"><svg aria-hidden="true"><mask id="posizione"><rect width="100%" height="100%" fill="#fff"/><ellipse cx="60.8%" cy="74.4%" rx="9.55%" ry="8.1%"/></mask><rect width="100%" height="100%" fill="#280e0a" opacity=".38" mask="url(#posizione)"/><ellipse cx="60.8%" cy="74.4%" rx="9.55%" ry="8.1%" fill="none" stroke="var(--se-cotto)" stroke-width="3"/></svg></a>
           <div class="appare">
             <ul class="distanze">
               <li><img src="assets/icone/spiaggia-cani.svg" alt=""><span>Spiaggia</span><strong>400 m</strong></li>
@@ -237,7 +237,7 @@
     <div class="contenitore">
       <div class="intesta">
         <div><p class="occhiello">Anche per 5 persone</p><h2 class="titolo-l" id="t-altre" data-righe>Potrebbero piacerti anche</h2></div>
-        <a class="link-freccia" href="alloggi.html?ospiti=5">Confrontali tutti <svg class="ic" aria-hidden="true"><use href="assets/icone/sistemazione.svg#freccia"/></svg></a>
+        <a class="link-freccia" href="alloggi?ospiti=5">Confrontali tutti <svg class="ic" aria-hidden="true"><use href="assets/icone/sistemazione.svg#freccia"/></svg></a>
       </div>
       <div class="altre" id="altre"></div>
     </div>
@@ -288,7 +288,7 @@
   const ic2 = n => `<svg class="ic" aria-hidden="true"><use href="assets/icone/sistemazione.svg#${n}"/></svg>`;
   // Altri alloggi per almeno 5 persone
   document.getElementById('altre').innerHTML = ALLOGGI.filter(s => s.id !== 'mirto' && s.persone >= 5).slice(0, 3).map(s => `
-    <a class="card-s appare" href="${s.pagina || 'alloggi.html#' + s.id}">
+    <a class="card-s appare" href="${s.pagina || 'alloggi#' + s.id}">
       ${fotoWeb(s.foto, '', fotoSizes(s.foto, 'card-altre'))}
       <span class="card-s__vai" aria-hidden="true">${ic2('freccia')}</span>
       <span class="card-s__corpo">

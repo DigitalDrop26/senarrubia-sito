@@ -14,9 +14,11 @@ sono richiamate con `<use href>` e non funzionano aprendo i file con doppio clic
 
 ```
 cd senarrubia-sito
-python3 -m http.server 8000
-# poi http://localhost:8000
+npx serve
+# poi http://localhost:3000
 ```
+
+`npx serve` legge `serve.json` e risponde agli indirizzi senza `.html` (per esempio `/alloggi`). `python3 -m http.server` quei indirizzi non li risolve.
 
 Librerie da CDN (jsDelivr): GSAP 3.13 (con ScrollTrigger, SplitText, Flip) e Lenis 1.1.13.
 Tutte le animazioni rispettano `prefers-reduced-motion`.

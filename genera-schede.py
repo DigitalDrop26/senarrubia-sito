@@ -411,7 +411,7 @@ def scheda(a):
 <main>
   <!-- FOTO ----------------------------------------------------------->
   <section class="scheda-apertura contenitore" aria-label="Foto">
-    <nav class="briciole" aria-label="Sei qui" style="color:var(--se-fg-muted)"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="alloggi.html">Alloggi</a><span aria-hidden="true">/</span><span>{a['nome']}</span></nav>
+    <nav class="briciole" aria-label="Sei qui" style="color:var(--se-fg-muted)"><a href="./">Home</a><span aria-hidden="true">/</span><a href="alloggi">Alloggi</a><span aria-hidden="true">/</span><span>{a['nome']}</span></nav>
     <div class="mosaico" id="mosaico">{mos}
       <div class="mosaico__tutte"><button type="button" class="btn" data-foto="0">{ic('griglia')}Tutte le {len(gallery)} foto</button></div>
     </div>
@@ -476,7 +476,7 @@ def scheda(a):
         <h2 id="t-pos" data-righe>Dove si trova nel campeggio</h2>
         <p class="sotto">La zona e quanto cammini per arrivare a mare, piscina e servizi.</p>
         <div class="posizione">
-          <a class="posizione__mappa appare" href="mappa.html" aria-label="Apri la mappa del campeggio">{img_web('mappa', alt_mappa, sizes_cover('mappa', 'posizione'))}{pin}</a>
+          <a class="posizione__mappa appare" href="mappa" aria-label="Apri la mappa del campeggio">{img_web('mappa', alt_mappa, sizes_cover('mappa', 'posizione'))}{pin}</a>
           <div class="appare">
             <ul class="distanze">
               <li><img src="assets/icone/spiaggia-cani.svg" alt=""><span>Spiaggia</span><strong>{spiaggia}</strong></li>
@@ -538,7 +538,7 @@ def scheda(a):
     <div class="contenitore">
       <div class="intesta">
         <div><p class="occhiello">Anche per {a['persone']} persone</p><h2 class="titolo-l" id="t-altre" data-righe>Potrebbero piacerti anche</h2></div>
-        <a class="link-freccia" href="alloggi.html?ospiti={a['persone']}">Confrontali tutti {ic('freccia')}</a>
+        <a class="link-freccia" href="alloggi?ospiti={a['persone']}">Confrontali tutti {ic('freccia')}</a>
       </div>
       <div class="altre" id="altre" data-alloggio="{a['id']}" data-ospiti="{a['persone']}"></div>
     </div>
