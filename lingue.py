@@ -1,23 +1,36 @@
-"""Catalogo dei testi traducibili, letto dalle pagine italiane.
+"""Catalogo dei testi e costruzione delle pagine inglesi e tedesche.
 
-Uso:  python3 lingue.py estrai
+Uso:
+  python3 lingue.py estrai
+  python3 lingue.py costruisci
+  python3 lingue.py costruisci --prova
 
-Legge le pagine elencate in lingue/config.json e aggiorna lingue/en.json e
-lingue/de.json. La chiave è il testo italiano, il valore la traduzione.
+estrai legge le pagine elencate in lingue/config.json e aggiorna lingue/en.json
+e lingue/de.json. La chiave è il testo italiano, il valore la traduzione.
 I testi già tradotti restano. Quelli nuovi entrano vuoti. Quelli che non
 compaiono più nelle pagine restano nel file e vengono solo segnalati.
+Prima di leggere, rilancia i generatori: se l’unica differenza è il blocco
+LINGUE o data-radice, ripristina le pagine. L’ordine di lavoro è sempre
+generatori, poi costruisci.
+
+costruisci scrive en/ e de/ a partire dalle pagine italiane, aggiunge il blocco
+LINGUE e data-radice anche in italiano, e scrive sitemap.xml.
+Con --prova le traduzioni mancanti restano in italiano tra ⟦IT: …⟧.
 
 In una frase restano solo i tag di formattazione: em, strong, b, i, u, small,
 br, a. Span, svg, img e ogni altro elemento sono un confine: il testo prima e
 dopo si traduce a parte. Gli elementi con data-stagione diventano {{nome}}.
 """
+import difflib
 import html as html_lib
 import json
 import re
+import subprocess
 import sys
 import unicodedata
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 QUI = Path(__file__).parent
 CONFIG = QUI / 'lingue' / 'config.json'
@@ -35,16 +48,104 @@ class Nodo:
         self.tag = tag
         self.attrs = attrs
         self.figli = []
+        self.inizio = None
+        self.fine_tag = None
+        self.fine_el = None
+        self.attr_pos = {}
+
+
+class Testo(str):
+    """Testo decodificato, con l’intervallo nel sorgente."""
+
+    def __new__(cls, valore, inizio, fine):
+        obj = str.__new__(cls, valore)
+        obj.inizio = inizio
+        obj.fine = fine
+        return obj
 
 
 class Albero(HTMLParser):
-    def __init__(self):
+    def __init__(self, raw=None):
         super().__init__(convert_charrefs=True)
+        self.raw = raw
+        self.righe = [0]
+        if raw:
+            for i, c in enumerate(raw):
+                if c == '\n':
+                    self.righe.append(i + 1)
         self.radice = Nodo('documento', {})
         self.pila = [self.radice]
 
+    def assoluta(self):
+        linea, col = self.getpos()
+        return self.righe[linea - 1] + col
+
+    def fine_tag(self, inizio):
+        raw = self.raw
+        i = inizio
+        quote = None
+        while i < len(raw):
+            c = raw[i]
+            if quote:
+                if c == quote:
+                    quote = None
+            elif c in '"\'':
+                quote = c
+            elif c == '>':
+                return i + 1
+            i += 1
+        raise SystemExit('tag senza chiusura')
+
+    def posizioni_attributi(self, inizio, fine):
+        raw = self.raw
+        i = inizio + 1
+        while i < fine and raw[i] not in ' \t\n\r/>':
+            i += 1
+        trovati = {}
+        while i < fine:
+            while i < fine and raw[i] in ' \t\n\r/':
+                i += 1
+            if i >= fine or raw[i] == '>':
+                break
+            ns = i
+            while i < fine and raw[i] not in ' \t\n\r=/>':
+                i += 1
+            nome = raw[ns:i].lower()
+            while i < fine and raw[i] in ' \t\n\r':
+                i += 1
+            if i < fine and raw[i] == '=':
+                i += 1
+                while i < fine and raw[i] in ' \t\n\r':
+                    i += 1
+                if i < fine and raw[i] in '"\'':
+                    quote = raw[i]
+                    i += 1
+                    vs = i
+                    while i < fine and raw[i] != quote:
+                        i += 1
+                    trovati[nome] = (vs, i, quote)
+                    i += 1
+                else:
+                    vs = i
+                    while i < fine and raw[i] not in ' \t\n\r>':
+                        i += 1
+                    trovati[nome] = (vs, i, '')
+            else:
+                trovati[nome] = None
+        return trovati
+
     def handle_starttag(self, tag, attrs):
         nodo = Nodo(tag, {k: (v if v is not None else '') for k, v in attrs})
+        if self.raw is not None:
+            inizio = self.assoluta()
+            if self.raw[inizio] != '<':
+                raise SystemExit(f'posizione del tag {tag} inattesa')
+            fine = self.fine_tag(inizio)
+            nodo.inizio = inizio
+            nodo.fine_tag = fine
+            nodo.attr_pos = self.posizioni_attributi(inizio, fine)
+            if tag in VUOTI:
+                nodo.fine_el = fine
         self.pila[-1].figli.append(nodo)
         if tag not in VUOTI:
             self.pila.append(nodo)
@@ -53,13 +154,51 @@ class Albero(HTMLParser):
         self.handle_starttag(tag, attrs)
 
     def handle_endtag(self, tag):
+        fine = None
+        if self.raw is not None:
+            inizio = self.assoluta()
+            fine = self.fine_tag(inizio)
         for i in range(len(self.pila) - 1, 0, -1):
             if self.pila[i].tag == tag:
+                if fine is not None:
+                    self.pila[i].fine_el = fine
                 del self.pila[i:]
                 return
 
+    def fine_dato(self, inizio, data):
+        raw = self.raw
+        contenitore = self.pila[-1].tag
+        if contenitore in ('script', 'style'):
+            candidati = [raw.find(f'</{contenitore}', inizio), raw.find(f'</{contenitore.upper()}', inizio)]
+            candidati = [i for i in candidati if i >= 0]
+            fine = min(candidati) if candidati else len(raw)
+            if html_lib.unescape(raw[inizio:fine]) == data:
+                return fine
+        fine = raw.find('<', inizio)
+        if fine < 0:
+            fine = len(raw)
+        if html_lib.unescape(raw[inizio:fine]) == data:
+            return fine
+        i = inizio
+        n = len(raw)
+        while i <= n:
+            pezzo = raw[inizio:i]
+            if html_lib.unescape(pezzo) == data:
+                j = pezzo.rfind('&')
+                coda = pezzo[j + 1:] if j >= 0 else ''
+                aperta = j >= 0 and ';' not in pezzo[j:] and (coda == '' or coda.startswith('#') or coda.isalpha())
+                if not aperta:
+                    return i
+            i += 1
+        raise SystemExit('testo non allineato al sorgente: ' + data[:40])
+
     def handle_data(self, data):
-        self.pila[-1].figli.append(data)
+        if self.raw is None:
+            self.pila[-1].figli.append(data)
+            return
+        inizio = self.assoluta()
+        fine = self.fine_dato(inizio, data)
+        self.pila[-1].figli.append(Testo(data, inizio, fine))
 
 
 def spazio(testo):
@@ -250,7 +389,564 @@ def unisci(vecchio, ordine, presenti):
     return nuovo, assenti
 
 
+PAGINE_GENERATE = [
+    'casa-mobile-giglio.html',
+    'casa-mobile-sunset-comfort.html',
+    'casa-mobile-sunset-comfort-plus.html',
+    'casa-mobile-fenicottero.html',
+    'casa-mobile-fenicottero-plus.html',
+    'tenda-lodge-safari.html',
+    'tenda-lodge-oasi.html',
+    'faq.html',
+    'piazzole.html',
+]
+BLOCCO_RE = re.compile(r'<!-- LINGUE:INIZIO -->.*?<!-- LINGUE:FINE -->\n?', re.S)
+RADICE_RE = re.compile(r'\sdata-radice="[^"]*"')
+LIBERI = {
+    'href', 'src', 'srcset', 'poster', 'action', 'alt', 'title', 'aria-label',
+    'placeholder', 'data-suffisso', 'lang', 'data-radice',
+}
+
+
+def senza_meta_lingua(testo):
+    """Toglie ciò che i generatori non conoscono: blocco LINGUE e data-radice."""
+    return RADICE_RE.sub('', BLOCCO_RE.sub('', testo))
+
+
+def controllo_generatori():
+    """I generatori riscrivono le schede, le faq e il blocco faq delle piazzole.
+    Il blocco LINGUE e data-radice spariscono: non è un errore, si ripristinano.
+    Una differenza vera ferma estrai."""
+    prima = {nome: (QUI / nome).read_text(encoding='utf-8') for nome in PAGINE_GENERATE}
+    subprocess.run([sys.executable, 'genera-schede.py'], cwd=QUI, check=True)
+    subprocess.run([sys.executable, 'genera-faq.py'], cwd=QUI, check=True)
+    diversi = []
+    for nome, vecchio in prima.items():
+        nuovo = (QUI / nome).read_text(encoding='utf-8')
+        if senza_meta_lingua(vecchio) != senza_meta_lingua(nuovo):
+            diversi.append((nome, vecchio, nuovo))
+        elif vecchio != nuovo:
+            (QUI / nome).write_text(vecchio, encoding='utf-8')
+    if diversi:
+        print('I generatori hanno cambiato queste pagine, oltre al blocco LINGUE:', file=sys.stderr)
+        for nome, vecchio, nuovo in diversi:
+            print(f'  {nome}', file=sys.stderr)
+            diff = difflib.unified_diff(
+                senza_meta_lingua(vecchio).splitlines(),
+                senza_meta_lingua(nuovo).splitlines(),
+                fromfile=nome, tofile=nome, lineterm='', n=1,
+            )
+            for i, riga in enumerate(diff):
+                if i >= 60:
+                    print('  ...', file=sys.stderr)
+                    break
+                print(riga, file=sys.stderr)
+        sys.exit(1)
+
+
+def url_assoluto(sito, percorso):
+    sito = sito.rstrip('/')
+    if percorso == '/':
+        return sito + '/'
+    return sito + percorso
+
+
+def blocco_lingue(config, voce, lingua):
+    sito = config['sito']
+    righe = [
+        '<!-- LINGUE:INIZIO -->',
+        f'<link rel="canonical" href="{url_assoluto(sito, voce[lingua])}">',
+    ]
+    for codice in ('it', 'en', 'de'):
+        righe.append(f'<link rel="alternate" hreflang="{codice}" href="{url_assoluto(sito, voce[codice])}">')
+    righe.append(
+        f'<link rel="alternate" hreflang="x-default" href="{url_assoluto(sito, voce[config["x-default"]])}">'
+    )
+    righe.append('<!-- LINGUE:FINE -->')
+    return '\n'.join(righe) + '\n'
+
+
+def metti_blocco(testo, blocco):
+    testo = BLOCCO_RE.sub('', testo)
+    ancora = re.search(r'<meta\s+name="description"[^>]*>\n?', testo)
+    if not ancora:
+        ancora = re.search(r'<meta\s+charset[^>]*>\n?', testo)
+    if not ancora:
+        raise SystemExit('non trovo dove inserire il blocco LINGUE')
+    return testo[:ancora.end()] + blocco + testo[ancora.end():]
+
+
+def file_tradotto(percorso):
+    rel = percorso.strip('/')
+    if not rel:
+        return QUI / 'index.html'
+    if '/' not in rel:
+        return QUI / rel / 'index.html'
+    return QUI / f'{rel}.html'
+
+
+def normalizza_pagina(path):
+    path = path.strip()
+    if path in ('', '.', './'):
+        return ''
+    if path.startswith('./'):
+        path = path[2:]
+    if path.endswith('.html'):
+        path = path[:-5]
+    if path in ('', 'index'):
+        return ''
+    return path
+
+
+def indice_pagine(config):
+    indice = {}
+    for id_, voce in config['pagine'].items():
+        slug = '' if voce['it'] == '/' else voce['it'].lstrip('/')
+        indice[slug] = id_
+    return indice
+
+
+def link_pagina(id_, config, lingua, query, fragment):
+    percorso = config['pagine'][id_][lingua]
+    base = '../' if percorso == '/' else '../' + percorso.lstrip('/')
+    if query:
+        base += '?' + query
+    if fragment:
+        base += '#' + fragment
+    return base
+
+
+def converti_url(valore, lingua, indice, config):
+    if not valore or valore.startswith(('#', '?', 'mailto:', 'tel:', 'data:', 'javascript:')):
+        return None
+    parti = urlsplit(valore)
+    if parti.scheme in ('http', 'https'):
+        if 'traghettiper.it' in parti.netloc:
+            coppie = [
+                (k, lingua if k == 'locale' else v)
+                for k, v in parse_qsl(parti.query, keep_blank_values=True)
+            ]
+            return urlunsplit((parti.scheme, parti.netloc, parti.path, urlencode(coppie), parti.fragment))
+        return None
+    if parti.scheme or parti.netloc:
+        return None
+    slug = normalizza_pagina(parti.path)
+    if slug in indice:
+        return link_pagina(indice[slug], config, lingua, parti.query, parti.fragment)
+    if parti.path.startswith(('../', '/')):
+        return None
+    path = parti.path[2:] if parti.path.startswith('./') else parti.path
+    nuovo = '../' + path
+    if parti.query:
+        nuovo += '?' + parti.query
+    if parti.fragment:
+        nuovo += '#' + parti.fragment
+    return nuovo
+
+
+def converti_srcset(valore):
+    def uno(parte):
+        parte = parte.strip()
+        if not parte:
+            return parte
+        pezzi = parte.split()
+        url = pezzi[0]
+        if not url.startswith(('http://', 'https://', 'data:', '../', '/')):
+            if url.startswith('./'):
+                url = url[2:]
+            pezzi[0] = '../' + url
+        return ' '.join(pezzi)
+    return ', '.join(uno(p) for p in valore.split(','))
+
+
+def escape_attr(valore, quote):
+    valore = valore.replace('&', '&amp;').replace('<', '&lt;')
+    if quote == '"':
+        return valore.replace('"', '&quot;')
+    if quote == "'":
+        return valore.replace("'", '&#39;')
+    return valore
+
+
+def scrivi_attr(nodo, nome, valore, cambi):
+    pos = nodo.attr_pos.get(nome)
+    if not pos:
+        return
+    vs, ve, quote = pos
+    cambi.append((vs, ve, escape_attr(valore, quote or '"')))
+
+
+def applica_cambi(testo, cambi):
+    utili = []
+    for inizio, fine, nuovo in cambi:
+        if testo[inizio:fine] != nuovo:
+            utili.append((inizio, fine, nuovo))
+    for inizio, fine, _ in sorted(utili):
+        if inizio > fine:
+            raise SystemExit(f'intervallo rovesciato {inizio}:{fine}')
+    precedente = -1
+    for inizio, fine, _ in sorted(utili):
+        if inizio < precedente:
+            raise SystemExit(f'sovrapposizione a {inizio}')
+        precedente = fine
+    for inizio, fine, nuovo in sorted(utili, reverse=True):
+        testo = testo[:inizio] + nuovo + testo[fine:]
+    return testo
+
+
+def pezzi_inline(nodo):
+    nome = stagione(nodo)
+    if nome:
+        return [('m', '{{' + nome + '}}', nodo.inizio, nodo.fine_el)]
+    if nodo.tag == 'br':
+        return [('m', '<br>', nodo.inizio, nodo.fine_el or nodo.fine_tag)]
+    if nodo.tag == 'a':
+        aperto = f'<a href="{html_lib.escape(nodo.attrs.get("href", ""), quote=True)}">'
+    else:
+        aperto = f'<{nodo.tag}>'
+    pezzi = [('m', aperto, nodo.inizio, nodo.fine_tag)]
+    for figlio in nodo.figli:
+        if isinstance(figlio, str):
+            pezzi.append(('t', figlio))
+        else:
+            pezzi.extend(pezzi_inline(figlio))
+    pezzi.append(('m', f'</{nodo.tag}>', nodo.fine_el, nodo.fine_el))
+    return pezzi
+
+
+def chiave_da_pezzi(pezzi):
+    buf = []
+    for pezzo in pezzi:
+        if pezzo[0] == 't':
+            buf.append(spazio(pezzo[1]))
+        else:
+            buf.append(pezzo[1])
+    return tieni(''.join(buf))
+
+
+def tokenizza(testo, marks):
+    parti = []
+    i = 0
+    for mark in marks:
+        j = testo.find(mark, i)
+        if j < 0:
+            return None
+        parti.append(testo[i:j])
+        i = j + len(mark)
+    parti.append(testo[i:])
+    return parti
+
+
+def raccogli(nodo):
+    """Stessa sequenza di visita(), con le frasi ricostruite dai pezzi."""
+    if nodo.tag in SALTA:
+        return []
+    trovati = []
+    attributi(nodo, trovati)
+    buffer = []
+
+    def chiudi():
+        if not buffer:
+            return
+        pezzi = []
+        for figlio in buffer:
+            if isinstance(figlio, str):
+                pezzi.append(('t', figlio))
+            else:
+                pezzi.extend(pezzi_inline(figlio))
+        buffer.clear()
+        frase = chiave_da_pezzi(pezzi)
+        if frase:
+            trovati.append(frase)
+
+    for figlio in nodo.figli:
+        if isinstance(figlio, str):
+            buffer.append(figlio)
+        elif inline(figlio):
+            attributi_dentro(figlio, trovati)
+            buffer.append(figlio)
+        else:
+            chiudi()
+            trovati.extend(raccogli(figlio))
+    chiudi()
+    return trovati
+
+
+def risolvi(chiave, catalogo, prova):
+    valore = catalogo.get(chiave, '')
+    if valore:
+        return valore, False
+    if prova:
+        return '⟦IT: ' + chiave + '⟧', True
+    return chiave, True
+
+
+def assegna(pezzi, traduzione, cambi):
+    marks = [p for p in pezzi if p[0] == 'm']
+    testi = tokenizza(traduzione, [p[1] for p in marks])
+    if testi is None:
+        return False
+    gruppi = []
+    corrente = []
+    for pezzo in pezzi:
+        if pezzo[0] == 't':
+            corrente.append(pezzo[1])
+        else:
+            gruppi.append(corrente)
+            corrente = []
+    gruppi.append(corrente)
+    if len(gruppi) != len(testi):
+        return False
+    for i, (gruppo, nuovo) in enumerate(zip(gruppi, testi)):
+        if not nuovo and not gruppo:
+            continue
+        if gruppo:
+            primo = gruppo[0]
+            cambi.append((primo.inizio, primo.fine, html_lib.escape(nuovo, quote=False)))
+            for extra in gruppo[1:]:
+                cambi.append((extra.inizio, extra.fine, ''))
+        else:
+            pos = marks[0][2] if i == 0 else marks[i - 1][3]
+            if pos is None:
+                return False
+            cambi.append((pos, pos, html_lib.escape(nuovo, quote=False)))
+    return True
+
+
+def traduci_attributi(nodo, catalogo, prova, cambi, mancanti, pagina, lingua):
+    for nome in ('alt', 'title', 'aria-label', 'placeholder'):
+        chiave = tieni(nodo.attrs.get(nome, ''))
+        if chiave:
+            scrivi_traduzione(nodo, nome, chiave, catalogo, prova, cambi, mancanti, pagina, lingua)
+    if nodo.tag == 'meta' and nodo.attrs.get('name') == 'description':
+        chiave = tieni(nodo.attrs.get('content', ''))
+        if chiave:
+            scrivi_traduzione(nodo, 'content', chiave, catalogo, prova, cambi, mancanti, pagina, lingua)
+    suffisso = nodo.attrs.get('data-suffisso', '')
+    if suffisso and ha_parola(suffisso):
+        scrivi_traduzione(nodo, 'data-suffisso', suffisso, catalogo, prova, cambi, mancanti, pagina, lingua)
+
+
+def traduci_dentro(nodo, catalogo, prova, cambi, mancanti, pagina, lingua):
+    traduci_attributi(nodo, catalogo, prova, cambi, mancanti, pagina, lingua)
+    for figlio in nodo.figli:
+        if not isinstance(figlio, str):
+            traduci_dentro(figlio, catalogo, prova, cambi, mancanti, pagina, lingua)
+
+
+def scrivi_traduzione(nodo, nome, chiave, catalogo, prova, cambi, mancanti, pagina, lingua):
+    nuovo, manca = risolvi(chiave, catalogo, prova)
+    if manca:
+        mancanti.append((pagina, lingua, chiave))
+    if nuovo == nodo.attrs.get(nome, ''):
+        return
+    scrivi_attr(nodo, nome, nuovo, cambi)
+
+
+def elabora(nodo, catalogo, prova, cambi, mancanti, errori, pagina, lingua):
+    if nodo.tag in SALTA:
+        return
+    traduci_attributi(nodo, catalogo, prova, cambi, mancanti, pagina, lingua)
+    buffer = []
+
+    def chiudi():
+        if not buffer:
+            return
+        pezzi = []
+        for figlio in buffer:
+            if isinstance(figlio, str):
+                pezzi.append(('t', figlio))
+            else:
+                pezzi.extend(pezzi_inline(figlio))
+        buffer.clear()
+        chiave = chiave_da_pezzi(pezzi)
+        if not chiave:
+            return
+        nuovo, manca = risolvi(chiave, catalogo, prova)
+        if manca:
+            mancanti.append((pagina, lingua, chiave))
+        if nuovo == chiave or assegna(pezzi, nuovo, cambi):
+            return
+        breve = chiave.replace('\n', ' ')
+        errori.append(f'{pagina} ({lingua}): frase non applicata: {breve[:120]}')
+
+    for figlio in nodo.figli:
+        if isinstance(figlio, str):
+            buffer.append(figlio)
+        elif inline(figlio):
+            traduci_dentro(figlio, catalogo, prova, cambi, mancanti, pagina, lingua)
+            buffer.append(figlio)
+        else:
+            chiudi()
+            elabora(figlio, catalogo, prova, cambi, mancanti, errori, pagina, lingua)
+    chiudi()
+
+
+def sistema_html(nodo, lingua, sottocartella, cambi):
+    if nodo.tag != 'html':
+        for figlio in nodo.figli:
+            if not isinstance(figlio, str):
+                sistema_html(figlio, lingua, sottocartella, cambi)
+        return
+    radice = '../' if sottocartella else ''
+    if nodo.attrs.get('lang') != lingua:
+        scrivi_attr(nodo, 'lang', lingua, cambi)
+    if nodo.attr_pos.get('data-radice'):
+        if nodo.attrs.get('data-radice') != radice:
+            scrivi_attr(nodo, 'data-radice', radice, cambi)
+    else:
+        cambi.append((nodo.fine_tag - 1, nodo.fine_tag - 1, f' data-radice="{radice}"'))
+
+
+def riscrivi_url(nodo, lingua, indice, config, cambi):
+    for nome in ('href', 'src', 'poster', 'action'):
+        if nome in nodo.attrs and nodo.attr_pos.get(nome):
+            nuovo = converti_url(nodo.attrs[nome], lingua, indice, config)
+            if nuovo is not None and nuovo != nodo.attrs[nome]:
+                scrivi_attr(nodo, nome, nuovo, cambi)
+    if 'srcset' in nodo.attrs and nodo.attr_pos.get('srcset'):
+        nuovo = converti_srcset(nodo.attrs['srcset'])
+        if nuovo != nodo.attrs['srcset']:
+            scrivi_attr(nodo, 'srcset', nuovo, cambi)
+    if nodo.tag in SALTA:
+        return
+    for figlio in nodo.figli:
+        if not isinstance(figlio, str):
+            riscrivi_url(figlio, lingua, indice, config, cambi)
+
+
+def figli_elementi(nodo):
+    return [f for f in nodo.figli if not isinstance(f, str)]
+
+
+def confronta(a, b, dove, errori):
+    if a.tag != b.tag:
+        errori.append(f'{dove}: <{a.tag}> / <{b.tag}>')
+        return
+    if set(a.attrs) != set(b.attrs):
+        errori.append(f'{dove}: attributi {sorted(set(a.attrs) ^ set(b.attrs))}')
+    for nome in set(a.attrs) & set(b.attrs):
+        if nome in LIBERI:
+            continue
+        if nome == 'content' and a.tag == 'meta' and a.attrs.get('name') == 'description':
+            continue
+        if a.attrs[nome] != b.attrs[nome]:
+            errori.append(f'{dove}: {nome} diverso')
+    fa, fb = figli_elementi(a), figli_elementi(b)
+    if len(fa) != len(fb):
+        errori.append(
+            f'{dove}: {len(fa)} elementi / {len(fb)} '
+            f'({[x.tag for x in fa]} / {[x.tag for x in fb]})'
+        )
+    for i, (x, y) in enumerate(zip(fa, fb)):
+        confronta(x, y, f'{dove}/{x.tag}[{i}]', errori)
+
+
+def prima_differenza(attesi, ottenuti):
+    for i, (a, b) in enumerate(zip(attesi, ottenuti)):
+        if a != b:
+            return i, a, b
+    if len(attesi) != len(ottenuti):
+        return min(len(attesi), len(ottenuti)), '', ''
+    return None
+
+
+def costruisci(prova):
+    config = json.loads(CONFIG.read_text(encoding='utf-8'))
+    cataloghi = {lingua: carica(QUI / 'lingue' / f'{lingua}.json') for lingua in ('en', 'de')}
+    indice = indice_pagine(config)
+    mancanti = []
+    errori = []
+    struttura = []
+    scritte = []
+    for id_, voce in config['pagine'].items():
+        originale = (QUI / voce['file']).read_text(encoding='utf-8')
+        base = BLOCCO_RE.sub('', originale)
+        parser = Albero(base)
+        parser.feed(base)
+        parser.close()
+        attesi = visita(parser.radice)
+        ottenuti = raccogli(parser.radice)
+        diff = prima_differenza(attesi, ottenuti)
+        if diff:
+            i, a, b = diff
+            raise SystemExit(
+                f'{voce["file"]}: segmentazione diversa da estrai ({i})\n'
+                f'  estrai: {a[:160]!r}\n'
+                f'  costruisci: {b[:160]!r}'
+            )
+        for lingua in ('it', 'en', 'de'):
+            sottocartella = lingua != 'it'
+            cambi = []
+            sistema_html(parser.radice, lingua, sottocartella, cambi)
+            if sottocartella:
+                catalogo = cataloghi[lingua]
+                elabora(parser.radice, catalogo, prova, cambi, mancanti, errori, id_, lingua)
+                riscrivi_url(parser.radice, lingua, indice, config, cambi)
+            testo = applica_cambi(base, cambi)
+            testo = metti_blocco(testo, blocco_lingue(config, voce, lingua))
+            if lingua == 'it':
+                destinazione = QUI / voce['file']
+            else:
+                destinazione = file_tradotto(voce[lingua])
+                destinazione.parent.mkdir(parents=True, exist_ok=True)
+            destinazione.write_text(testo, encoding='utf-8')
+            scritte.append(destinazione.relative_to(QUI).as_posix())
+        italiano = Albero()
+        italiano.feed((QUI / voce['file']).read_text(encoding='utf-8'))
+        italiano.close()
+        for lingua in ('en', 'de'):
+            altro = Albero()
+            altro.feed(file_tradotto(voce[lingua]).read_text(encoding='utf-8'))
+            altro.close()
+            prima = len(struttura)
+            confronta(italiano.radice, altro.radice, f'{id_} {lingua}', struttura)
+            if len(struttura) > prima and len(struttura) > 40:
+                break
+    righe = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ]
+    for voce in config['pagine'].values():
+        for lingua in ('it', 'en', 'de'):
+            righe.append('  <url>')
+            righe.append(f'    <loc>{url_assoluto(config["sito"], voce[lingua])}</loc>')
+            for codice in ('it', 'en', 'de'):
+                href = url_assoluto(config['sito'], voce[codice])
+                righe.append(f'    <xhtml:link rel="alternate" hreflang="{codice}" href="{href}"/>')
+            xd = url_assoluto(config['sito'], voce[config['x-default']])
+            righe.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{xd}"/>')
+            righe.append('  </url>')
+    righe.append('</urlset>')
+    (QUI / 'sitemap.xml').write_text('\n'.join(righe) + '\n', encoding='utf-8')
+
+    unici = []
+    visti = set()
+    for _, _, chiave in mancanti:
+        if chiave not in visti:
+            visti.add(chiave)
+            unici.append(chiave)
+    print(f'Pagine scritte: {len(scritte)}')
+    print(f'Traduzioni mancanti: {len(unici)} testi, {len(mancanti)} occorrenze')
+    if prova:
+        print('Le mancanti sono segnate con ⟦IT: …⟧')
+    elif unici:
+        for chiave in unici:
+            breve = chiave.replace('\n', ' ')
+            print(f'  {breve[:120]}')
+    print(f'Struttura: {len(struttura)} differenze')
+    for riga in struttura[:40]:
+        print(f'  {riga}')
+    if errori:
+        print(f'Frasi non applicate: {len(errori)}')
+        for riga in errori[:20]:
+            print(f'  {riga}')
+    if struttura or errori:
+        sys.exit(1)
+
+
 def estrai():
+    controllo_generatori()
     per_pagina = {}
     ordine = []
     visti = set()
@@ -305,10 +1001,14 @@ def estrai():
 
 
 def main():
-    if len(sys.argv) != 2 or sys.argv[1] != 'estrai':
-        print('Uso: python3 lingue.py estrai', file=sys.stderr)
+    args = sys.argv[1:]
+    if args == ['estrai']:
+        estrai()
+    elif args == ['costruisci'] or args == ['costruisci', '--prova']:
+        costruisci('--prova' in args)
+    else:
+        print('Uso: python3 lingue.py estrai | python3 lingue.py costruisci [--prova]', file=sys.stderr)
         sys.exit(2)
-    estrai()
 
 
 if __name__ == '__main__':

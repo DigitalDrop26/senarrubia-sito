@@ -1,10 +1,17 @@
 <!doctype html>
-<html lang="it">
+<html lang="it" data-radice="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>S'Ena Arrubia Camping Village · Arborea, Sardegna</title>
 <meta name="description" content="Campeggio nella pineta di Arborea, a pochi passi dal mare e dall'oasi dei fenicotteri. Case mobili, tende lodge e piazzole.">
+<!-- LINGUE:INIZIO -->
+<link rel="canonical" href="https://www.senarrubia.com/">
+<link rel="alternate" hreflang="it" href="https://www.senarrubia.com/">
+<link rel="alternate" hreflang="en" href="https://www.senarrubia.com/en">
+<link rel="alternate" hreflang="de" href="https://www.senarrubia.com/de">
+<link rel="alternate" hreflang="x-default" href="https://www.senarrubia.com/en">
+<!-- LINGUE:FINE -->
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/brand/pittogramma-ufficiale.svg">
 <link rel="stylesheet" href="assets/css/tokens.css">
@@ -301,23 +308,24 @@
 <script src="js/foto-tag.js"></script>
 <script>
   // Card degli alloggi per il binario orizzontale
+  const radice = document.documentElement.getAttribute('data-radice') || '';
   document.getElementById('binario').innerHTML = ALLOGGI.map(s => `
     <a class="card-s" href="${s.pagina || 'alloggi#' + s.id}">
       ${fotoWeb(s.foto, s.alt, fotoSizes(s.foto, 'card'))}
-      <span class="card-s__vai" aria-hidden="true"><svg class="ic"><use href="assets/icone/sistemazione.svg#freccia"/></svg></span>
+      <span class="card-s__vai" aria-hidden="true"><svg class="ic"><use href="${radice}assets/icone/sistemazione.svg#freccia"/></svg></span>
       <span class="card-s__corpo">
         <span class="card-s__tipo">${s.tipo === 'casa' ? 'Casa mobile' : 'Tenda lodge'}</span>
         <h3 class="card-s__nome">${s.nome.replace(/^(Casa mobile|Tenda Lodge) /, '')}</h3>
         <span class="card-s__dati">
-          <span><svg class="ic"><use href="assets/icone/sistemazione.svg#persone"/></svg>${s.persone} persone</span>
-          <span><svg class="ic"><use href="assets/icone/sistemazione.svg#superficie"/></svg>${String(s.mq).replace('.', ',')} m²</span>
-          <span><svg class="ic"><use href="assets/icone/sistemazione.svg#camera"/></svg>${s.camere} camere</span>
+          <span><svg class="ic"><use href="${radice}assets/icone/sistemazione.svg#persone"/></svg>${s.persone} persone</span>
+          <span><svg class="ic"><use href="${radice}assets/icone/sistemazione.svg#superficie"/></svg>${String(s.mq).replace('.', ',')} m²</span>
+          <span><svg class="ic"><use href="${radice}assets/icone/sistemazione.svg#camera"/></svg>${s.camere} camere</span>
         </span>
       </span>
     </a>`).join('') + `
     <a class="card-s card-s--fine" href="alloggi">
       <span class="se-archi se-archi--ad" aria-hidden="true"></span>
-      <span><strong>Quale fa per te?</strong><span class="btn btn--bianco">Usa il filtro <svg class="ic"><use href="assets/icone/sistemazione.svg#freccia"/></svg></span></span>
+      <span><strong>Quale fa per te?</strong><span class="btn btn--bianco">Usa il filtro <svg class="ic"><use href="${radice}assets/icone/sistemazione.svg#freccia"/></svg></span></span>
     </a>`;
 
   // Piazzole S M L: stesse card della pagina piazzole, in versione breve
@@ -326,8 +334,8 @@
     <a class="taglia appare" href="piazzole">
       <span class="taglia__sigla" aria-hidden="true">${p.sigla}</span>
       <div><h3>Piazzola ${p.nome}</h3><p>${p.per}</p></div>
-      <div class="taglia__ingombro" aria-hidden="true"><img src="assets/icone/${p.id === 's' ? 'tenda' : 'camper-roulotte'}.svg" alt="" style="height:${scalaP[p.id]}%"></div>
-      <span class="link-freccia">Misure e zone <svg class="ic"><use href="assets/icone/sistemazione.svg#freccia"/></svg></span>
+      <div class="taglia__ingombro" aria-hidden="true"><img src="${radice}assets/icone/${p.id === 's' ? 'tenda' : 'camper-roulotte'}.svg" alt="" style="height:${scalaP[p.id]}%"></div>
+      <span class="link-freccia">Misure e zone <svg class="ic"><use href="${radice}assets/icone/sistemazione.svg#freccia"/></svg></span>
     </a>`).join('');
 </script>
 <script src="js/sito.js"></script>

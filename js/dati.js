@@ -194,11 +194,16 @@ window.OFFERTE = [
 ];
 
 // Documenti scaricabili. Quelli senza url vanno chiesti alla struttura.
-window.DOCUMENTI = [
-  { id: 'regolamento', nome: 'Regolamento di soggiorno', url: 'assets/documenti/regolamento-di-soggiorno-2027.pdf', peso: 'PDF · 6 pagine' },
-  { id: 'mappa', nome: 'Mappa del campeggio', url: 'assets/documenti/mappa-2027.pdf', peso: 'PDF · A3' },
-  { id: 'pet', nome: 'Regolamento Dog Beach', url: 'assets/documenti/regolamento-dog-beach.pdf', peso: 'PDF · 1 pagina' },
-  { id: 'piscina', nome: 'Regolamento piscina', url: 'assets/documenti/regolamento-piscina.pdf', peso: 'PDF · 1 pagina' },
-  { id: 'barbecue', nome: 'Regolamento barbecue', url: 'assets/documenti/regolamento-barbecue.pdf', peso: 'PDF · 1 pagina' },
-  { id: 'rifiuti', nome: 'Istruzioni raccolta differenziata', url: 'assets/documenti/istruzioni-raccolta-differenziata.pdf', peso: 'PDF' },
-];
+// data-radice è "" in italiano e "../" in en/ e de/: i PDF restano gli stessi file.
+// Il blocco tiene «radice» fuori dall’ambito globale: le pagine la dichiarano a loro volta.
+{
+  const radice = document.documentElement.getAttribute('data-radice') || '';
+  window.DOCUMENTI = [
+    { id: 'regolamento', nome: 'Regolamento di soggiorno', url: radice + 'assets/documenti/regolamento-di-soggiorno-2027.pdf', peso: 'PDF · 6 pagine' },
+    { id: 'mappa', nome: 'Mappa del campeggio', url: radice + 'assets/documenti/mappa-2027.pdf', peso: 'PDF · A3' },
+    { id: 'pet', nome: 'Regolamento Dog Beach', url: radice + 'assets/documenti/regolamento-dog-beach.pdf', peso: 'PDF · 1 pagina' },
+    { id: 'piscina', nome: 'Regolamento piscina', url: radice + 'assets/documenti/regolamento-piscina.pdf', peso: 'PDF · 1 pagina' },
+    { id: 'barbecue', nome: 'Regolamento barbecue', url: radice + 'assets/documenti/regolamento-barbecue.pdf', peso: 'PDF · 1 pagina' },
+    { id: 'rifiuti', nome: 'Istruzioni raccolta differenziata', url: radice + 'assets/documenti/istruzioni-raccolta-differenziata.pdf', peso: 'PDF' },
+  ];
+}

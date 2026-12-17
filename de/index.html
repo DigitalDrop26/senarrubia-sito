@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="de" data-radice="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⟦IT: S'Ena Arrubia Camping Village · Arborea, Sardegna⟧</title>
+<meta name="description" content="⟦IT: Campeggio nella pineta di Arborea, a pochi passi dal mare e dall'oasi dei fenicotteri. Case mobili, tende lodge e piazzole.⟧">
+<!-- LINGUE:INIZIO -->
+<link rel="canonical" href="https://www.senarrubia.com/de">
+<link rel="alternate" hreflang="it" href="https://www.senarrubia.com/">
+<link rel="alternate" hreflang="en" href="https://www.senarrubia.com/en">
+<link rel="alternate" hreflang="de" href="https://www.senarrubia.com/de">
+<link rel="alternate" hreflang="x-default" href="https://www.senarrubia.com/en">
+<!-- LINGUE:FINE -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/brand/pittogramma-ufficiale.svg">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/sito.css">
+<link rel="stylesheet" href="../css/v2.css">
+</head>
+<body>
+<div data-testata></div>
+
+<main>
+  <!-- HERO ------------------------------------------------------------->
+  <section class="hero" aria-label="⟦IT: S'Ena Arrubia⟧">
+    <div class="hero__media">
+      <video muted loop playsinline preload="auto" aria-hidden="true" poster="../assets/video/camping-village-sena-arrubia-hero-poster.jpg">
+        <source src="../assets/video/camping-village-sena-arrubia-hero.mp4" type="video/mp4">
+      </video>
+      <div class="hero__velo" aria-hidden="true"></div>
+    </div>
+    <div class="hero__corpo contenitore">
+      <h1 class="hero__titolo">⟦IT: Immersi<br><em>in un’oasi naturale</em>⟧</h1>
+      <p class="hero__sotto"><img src="../assets/brand/sole-bianco.svg" alt="">⟦IT: Camping Village ad Arborea, Sardegna⟧</p>
+    </div>
+    <button type="button" class="hero__video" aria-label="⟦IT: Metti in pausa il video⟧">
+      <svg class="ic hero__video-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="ic hero__video-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11l9-5.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    </button>
+
+    <!-- V2 · info che ruotano (rif. campingpiomboni.it): la data di apertura per prima -->
+    <aside class="hero__stagione ruota" data-stagione-box aria-label="⟦IT: Informazioni sulla stagione⟧" aria-live="off">
+      <div class="ruota__voci">
+        <div data-voce><span class="ruota__eti">⟦IT: Stagione <span data-stagione="anno"></span>⟧</span><span class="ruota__grande">⟦IT: Dal <span data-stagione="apertura"></span><br><em>al <span data-stagione="chiusura"></span></em>⟧</span><span class="ruota__sotto" data-stagione="conto"></span></div>
+        <div data-voce><span class="ruota__eti">⟦IT: Prenota prima⟧</span><span class="ruota__grande">⟦IT: -20%<br><em>entro il 28 febbraio</em>⟧</span><span class="ruota__sotto">⟦IT: Soggiorni di almeno 7 notti in estate⟧</span></div>
+        <div data-voce><span class="ruota__eti">⟦IT: Nella pineta secolare⟧</span><span class="ruota__grande">⟦IT: Accesso diretto<br><em>al mare</em>⟧</span><span class="ruota__sotto">⟦IT: La spiaggia di sabbia è a pochi passi⟧</span></div>
+        <div data-voce><span class="ruota__eti">⟦IT: In vacanza con il cane⟧</span><span class="ruota__grande">⟦IT: Dog Beach<br><em>e Dog Area</em>⟧</span><span class="ruota__sotto">⟦IT: Dog Area: oltre 500 metri nella pineta, tutti per loro⟧</span></div>
+      </div>
+      <div class="ruota__piede"><span class="ruota__punti" aria-hidden="true"><i class="is-attivo"></i><i></i><i></i><i></i></span><button type="button" class="ruota__avanti" aria-label="⟦IT: Informazione successiva⟧"><svg class="ic"><use href="../assets/icone/sistemazione.svg#freccia"/></svg></button></div>
+    </aside>
+    <span class="hero__scorri" aria-hidden="true"></span>
+  </section>
+
+  <!-- BARRA PRENOTA: collegata al motore MyGuestCare ---------------------->
+  <form class="prenota" data-prenota novalidate aria-label="⟦IT: Verifica disponibilità⟧">
+    <label class="prenota__campo">
+      <span class="prenota__etichetta"><svg class="ic" aria-hidden="true"><use href="../assets/icone/sistemazione.svg#arrivo"/></svg>⟦IT: Arrivo⟧</span>
+      <input type="date" data-arrivo required>
+    </label>
+    <label class="prenota__campo">
+      <span class="prenota__etichetta"><svg class="ic" aria-hidden="true"><use href="../assets/icone/sistemazione.svg#partenza"/></svg>⟦IT: Partenza⟧</span>
+      <input type="date" data-partenza required>
+    </label>
+    <div class="prenota__campo">
+      <span class="prenota__etichetta"><svg class="ic" aria-hidden="true"><use href="../assets/icone/sistemazione.svg#persone"/></svg>⟦IT: Ospiti⟧</span>
+      <button type="button" class="prenota__ospiti" data-apri-ospiti aria-expanded="false" data-riassunto>⟦IT: 2 adulti⟧</button>
+      <div class="prenota__pop" role="group" aria-label="⟦IT: Ospiti⟧">
+        <div class="contatore" data-conta="adulti">
+          <span class="contatore__nome">⟦IT: Adulti<small>Dai 18 anni</small>⟧</span>
+          <span class="contatore__ctrl"><button type="button" class="tondo" data-meno aria-label="⟦IT: Meno adulti⟧"><svg class="ic"><use href="../assets/icone/sistemazione.svg#meno"/></svg></button><output>2</output><button type="button" class="tondo" data-piu aria-label="⟦IT: Più adulti⟧"><svg class="ic"><use href="../assets/icone/sistemazione.svg#piu"/></svg></button></span>
+        </div>
+        <div class="contatore" data-conta="bambini">
+          <span class="contatore__nome">⟦IT: Bambini<small>Da 0 a 17 anni</small>⟧</span>
+          <span class="contatore__ctrl"><button type="button" class="tondo" data-meno aria-label="⟦IT: Meno bambini⟧"><svg class="ic"><use href="../assets/icone/sistemazione.svg#meno"/></svg></button><output>0</output><button type="button" class="tondo" data-piu aria-label="⟦IT: Più bambini⟧"><svg class="ic"><use href="../assets/icone/sistemazione.svg#piu"/></svg></button></span>
+        </div>
+        <div class="eta-bimbi" data-eta hidden></div>
+      </div>
+    </div>
+    <button class="btn btn--pieno" type="submit">⟦IT: Verifica disponibilità⟧</button>
+    <p class="prenota__errore" data-errore role="alert"></p>
+  </form>
+
+  <!-- MANIFESTO ---------------------------------------------------------->
+  <section class="manifesto contenitore">
+    <img class="manifesto__icona appare" src="../assets/brand/pittogramma-ufficiale.svg" alt="">
+    <p class="manifesto__testo">⟦IT: Un campeggio nella pineta di Arborea, a pochi passi dal mare, dove la mattina si fa colazione in compagnia dei fenicotteri.⟧</p>
+    <div class="manifesto__cifre">
+      <div class="appare">⟦IT: <strong data-conta-a="2" data-suffisso="⟦IT:  minuti⟧">2 minuti</strong>⟧<span>⟦IT: a piedi, e sei già in spiaggia⟧</span></div>
+      <div class="appare"><strong data-conta-a="120000" data-suffisso=" m²">120.000 m²</strong><span>⟦IT: di pineta, per stare sempre all’ombra⟧</span></div>
+      <div class="appare">⟦IT: <strong>100+ specie</strong>⟧<span>⟦IT: nell’oasi protetta dei fenicotteri, proprio accanto a te⟧</span></div>
+    </div>
+  </section>
+
+  <!-- V2 · LA STAGIONE IN GRANDE ------------------------------------------>
+  <section class="sezione sezione--acqua" aria-labelledby="t-stag">
+    <div class="contenitore stagione-g">
+      <div>
+        <p class="occhiello">⟦IT: Stagione <span data-stagione="anno"></span>⟧</p>
+        <div class="stagione-g__date" data-stagione-box>
+          <div class="stagione-g__data appare">⟦IT: <small>Apriamo il</small><strong data-stagione="apertura"></strong>⟧</div>
+          <span class="stagione-g__freccia appare" aria-hidden="true"><svg class="ic"><use href="../assets/icone/sistemazione.svg#freccia"/></svg></span>
+          <div class="stagione-g__data appare">⟦IT: <small>Chiudiamo il</small><strong data-stagione="chiusura"></strong>⟧</div>
+        </div>
+        <p class="stagione-g__conto appare">⟦IT: <strong data-stagione="giorni"></strong> giorni alla riapertura. Le date migliori si prenotano adesso.⟧</p>
+      </div>
+      <div class="appare">
+        <h2 class="titolo-l" id="t-stag" data-righe>⟦IT: Ogni mese ha <em>il suo campeggio</em>⟧</h2>
+        <p class="lead" style="margin-bottom:28px">⟦IT: Maggio e settembre per la natura e la calma, luglio e agosto per la piscina e l’animazione. In bassa stagione fino al 30% in meno.⟧</p>
+        <a class="btn btn--scuro" href="../de/angebote">⟦IT: Vedi le offerte⟧<svg class="ic" aria-hidden="true"><use href="../assets/icone/sistemazione.svg#freccia"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALLOGGI IN ORIZZONTALE ---------------------------------------->
+  <section class="orizzontale sezione--sabbia" aria-labelledby="t-sist">
+    <div class="orizzontale__schermo">
+      <div class="contenitore intesta">
+        <div>
+          <p class="occhiello">⟦IT: Dove dormire⟧</p>
+          <h2 class="titolo-xl" id="t-sist" data-righe>⟦IT: Case mobili e tende,<br><em>all'ombra dei pini</em>⟧</h2>
+        </div>
+        <div class="orizzontale__lato appare">
+          <p>⟦IT: Case mobili e tende lodge di diverse tipologie, per ritrovarti nei profumi della pineta, a due passi dal mare.⟧</p>
+          <a class="link-freccia" href="../de/unterkuenfte">⟦IT: Confrontali tutti⟧<svg class="ic" aria-hidden="true"><use href="../assets/icone/sistemazione.svg#freccia"/></svg></a>
+        </div>
+      </div>
+      <div class="orizzontale__vetrina"><div class="orizzontale__binario" id="binario"></div></div>
+    </div>
+  </section>
+
+  <!-- PIAZZOLE (subito dopo «Dove dormire») ------------------------------->
+  <section class="sezione" aria-labelledby="t-piaz">
+    <div class="contenitore">
+      <div class="intesta">
+        <div><p class="occhiello">⟦IT: Piazzole⟧</p><h2 class="titolo-xl" id="t-piaz" data-righe>⟦IT: Con la tenda, la roulotte <em>o il camper</em>⟧</h2></div>
+        <div class="appare">
+          <p class="sotto-titolo">⟦IT: Tre misure di piazzola, all’ombra della pineta e con la corrente. Dicci con cosa viaggi e ti mostriamo quella che fa per te.⟧</p>
+          <a class="link-freccia" href="../de/stellplaetze" style="margin-top:14px">⟦IT: Trova la tua piazzola⟧<svg class="ic" aria-hidden="true"><use href="../assets/icone/sistemazione.svg#freccia"/></svg></a>
+        </div>
+      </div>
+      <div class="taglie taglie--home" id="taglie-home"></div>
+    </div>
+  </section>
+
+  <!-- PANNELLI: MARE, PINETA, OASI --------------------------------------->
+  <section class="pannelli" aria-label="⟦IT: Il luogo⟧">
+    <article class="pannello">
+      <div class="pannello__img"><img src="../assets/foto/web/camping-village-sena-arrubia-oasi-fenicotteri-volo-01-2400.webp" width="2400" height="1600" alt="⟦IT: Fenicotteri in volo nel cielo del tramonto⟧" loading="lazy" decoding="async"></div>
+      <div class="pannello__corpo">
+        <span class="pannello__num">⟦IT: 01 — L’OASI⟧</span>
+        <h2>⟦IT: L’oasi dei fenicotteri⟧</h2>
+        <p>⟦IT: Lo stagno salato di un’oasi naturalistica, circondato da sentieri nel verde, con i fenicotteri da guardare.⟧</p>
+        <div class="pannello__icone"><img src="../assets/icone/bird-watching.svg" alt="⟦IT: Bird watching⟧"></div>
+      </div>
+    </article>
+    <article class="pannello">
+      <div class="pannello__img"><img src="../assets/foto/web/camping-village-sena-arrubia-campeggio-pineta-casette-01-2400.webp" width="2400" height="1264" alt="⟦IT: Casette in legno nella pineta⟧" loading="lazy" decoding="async"></div>
+      <div class="pannello__corpo">
+        <span class="pannello__num">⟦IT: 02 — LA PINETA⟧</span>
+        <h2>⟦IT: All’ombra della pineta⟧</h2>
+        <p>⟦IT: Case mobili, tende e piazzole stanno all’ombra della pineta. Dimentica l’auto: il mare è a pochi passi.⟧</p>
+        <div class="pannello__icone"><img src="../assets/icone/casa-mobile.svg" alt="⟦IT: Case mobili⟧"><img src="../assets/icone/tenda-lodge.svg" alt="⟦IT: Tende lodge⟧"><img src="../assets/icone/barbecue.svg" alt="⟦IT: Barbecue⟧"></div>
+      </div>
+    </article>
+    <article class="pannello">
+      <div class="pannello__img"><img src="../assets/foto/web/camping-village-sena-arrubia-spiaggia-passerella-01-2400.webp" width="2400" height="1798" alt="⟦IT: Passerella in legno tra le dune che porta alla spiaggia bianca e al mare turchese⟧" loading="lazy" decoding="async"></div>
+      <div class="pannello__corpo">
+        <span class="pannello__num">⟦IT: 03 — IL MARE⟧</span>
+        <h2>⟦IT: Una lunga spiaggia di sabbia⟧</h2>
+        <p>⟦IT: La Marina di Arborea, davanti al campeggio: sabbia soffice, tramonti sul mare e un tratto di spiaggia dedicato ai cani.⟧</p>
+        <div class="pannello__icone"><img src="../assets/icone/spiaggia-cani.svg" alt="⟦IT: Spiaggia per cani⟧"><img src="../assets/icone/beach-tennis-volley.svg" alt="⟦IT: Beach volley⟧"></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- SERVIZI ------------------------------------------------------------>
+  <section class="sezione" aria-labelledby="t-serv">
+    <div class="contenitore servizi-g">
+      <div style="position:relative">
+        <div class="servizi-g__foto tenda-img" data-parallasse><img src="../assets/foto/web/camping-village-sena-arrubia-piscina-drone-pineta-01-1600.webp" srcset="../assets/foto/web/camping-village-sena-arrubia-piscina-drone-pineta-01-800.webp 800w, ../assets/foto/web/camping-village-sena-arrubia-piscina-drone-pineta-01-1600.webp 1600w, ../assets/foto/web/camping-village-sena-arrubia-piscina-drone-pineta-01-2400.webp 2400w" sizes="(max-width: 900px) 322px, 1700px" width="2400" height="1714" alt="⟦IT: Piscina e pineta dall'alto⟧" loading="lazy" decoding="async"></div>
+        <div class="servizi-g__foto-2 appare"><img src="../assets/foto/web/camping-village-sena-arrubia-piscina-01-1600.webp" srcset="../assets/foto/web/camping-village-sena-arrubia-piscina-01-800.webp 800w, ../assets/foto/web/camping-village-sena-arrubia-piscina-01-1600.webp 1600w, ../assets/foto/web/camping-village-sena-arrubia-piscina-01-2400.webp 2400w" sizes="(max-width: 900px) 75vw, 500px" width="2400" height="1237" alt="⟦IT: Piscina e pineta in pieno sole⟧" loading="lazy" decoding="async"></div>
+      </div>
+      <div>
+        <p class="occhiello">⟦IT: Servizi⟧</p>
+        <h2 class="titolo-xl" id="t-serv" data-righe>⟦IT: Tutto intorno<br><em>a te</em>⟧</h2>
+        <p class="lead appare">⟦IT: Una piscina all’aperto, il ristorante-pizzeria, il bar, lo sport e l’animazione per grandi e bambini. Tutto vicino alla tua casa, senza uscire dal campeggio.⟧</p>
+        <ul class="servizi-l">
+          <li class="appare"><img src="../assets/icone/piscina.svg" alt=""><span>⟦IT: Piscina<small>Compresa nel soggiorno, con il solarium</small>⟧</span></li>
+          <li class="appare"><img src="../assets/icone/ristorante.svg" alt=""><span>⟦IT: Ristorante pizzeria<small>La cucina del territorio, di terra e di mare</small>⟧</span></li>
+          <li class="appare"><img src="../assets/icone/area-spettacoli.svg" alt=""><span>⟦IT: Animazione<small>Mini club dai 6 anni e serate in piscina</small>⟧</span></li>
+          <li class="appare"><img src="../assets/icone/campo-calcio.svg" alt=""><span>⟦IT: Sport<small>Calcetto, beach volley e area giochi bambini per i più piccoli</small>⟧</span></li>
+          <li class="appare"><img src="../assets/icone/corner-shop.svg" alt=""><span>⟦IT: Minimarket e bazar<small>La spesa di tutti i giorni a pochi passi</small>⟧</span></li>
+        </ul>
+        <a class="btn btn--scuro appare" href="../de/services">⟦IT: Tutti i servizi⟧<svg class="ic" aria-hidden="true"><use href="../assets/icone/sistemazione.svg#freccia"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- V2 · TRE PORTE: info utili, mappa, offerte ---------------------------->
+  <section class="sezione sezione--chiara" aria-labelledby="t-porte">
+    <div class="contenitore">
+      <div class="intesta">
+        <div><p class="occhiello">⟦IT: Prima di partire⟧</p><h2 class="titolo-xl" id="t-porte" data-righe>⟦IT: Tutto quello che serve <em>per organizzarti</em>⟧</h2></div>
+        <p class="sotto-titolo appare">⟦IT: Le regole del campeggio, la mappa con tutti i servizi e le offerte della stagione.⟧</p>
+      </div>
+      <div class="porte">
+        <a class="porta appare" href="../de/praktische-infos">
+          <div class="porta__img"><img src="../assets/foto/web/camping-village-sena-arrubia-campeggio-segnaletica-01-1600.webp" srcset="../assets/foto/web/camping-village-sena-arrubia-campeggio-segnaletica-01-800.webp 800w, ../assets/foto/web/camping-village-sena-arrubia-campeggio-segnaletica-01-1600.webp 1600w, ../assets/foto/web/camping-village-sena-arrubia-campeggio-segnaletica-01-2400.webp 2400w" sizes="(max-width: 900px) 100vw, 460px" width="2400" height="1350" alt="⟦IT: Cartelli in legno per spiaggia, sport e camper service⟧" loading="lazy" decoding="async"></div>
+          <div class="porta__corpo"><h3>⟦IT: Info utili⟧</h3><p>⟦IT: Arrivo e partenza, orari del silenzio, animali, piscina e raccolta differenziata: le regole in breve, con il regolamento in PDF.⟧</p><span class="link-freccia">⟦IT: Leggi le info utili⟧<svg class="ic"><use href="../assets/icone/sistemazione.svg#freccia"/></svg></span></div>
+        </a>
+        <a class="porta appare" href="../de/platzplan">
+          <div class="porta__img"><img src="../img/web/mappa-1600.webp" srcset="../img/web/mappa-800.webp 800w, ../img/web/mappa-1600.webp 1600w, ../img/web/mappa-2400.webp 2400w" sizes="(max-width: 900px) 100vw, 460px" width="3307" height="1850" alt="" loading="lazy" decoding="async" style="object-position:55% 50%"></div>
+          <div class="porta__corpo"><h3>⟦IT: La mappa del campeggio⟧</h3><p>⟦IT: Le quattro zone, la piscina, i servizi, la Dog Area: tocca un servizio e lo trovi sulla mappa.⟧</p><span class="link-freccia">⟦IT: Apri la mappa⟧<svg class="ic"><use href="../assets/icone/sistemazione.svg#freccia"/></svg></span></div>
+        </a>
+        <a class="porta appare" href="../de/angebote">
+          <div class="porta__img"><img src="../assets/foto/web/camping-village-sena-arrubia-spiaggia-relax-02-1600.webp" srcset="../assets/foto/web/camping-village-sena-arrubia-spiaggia-relax-02-800.webp 800w, ../assets/foto/web/camping-village-sena-arrubia-spiaggia-relax-02-1600.webp 1600w, ../assets/foto/web/camping-village-sena-arrubia-spiaggia-relax-02-2400.webp 2400w" sizes="(max-width: 900px) 100vw, 460px" width="2400" height="1600" alt="⟦IT: Ragazza seduta sulla sabbia al sole⟧" loading="lazy" decoding="async"></div>
+          <div class="porta__corpo"><h3>⟦IT: Offerte della stagione⟧</h3><p>⟦IT: Fino al 30% in bassa stagione, una notte gratis in estate, -20% se prenoti entro febbraio.⟧</p><span class="link-freccia">⟦IT: Vedi le offerte⟧<svg class="ic"><use href="../assets/icone/sistemazione.svg#freccia"/></svg></span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PET ---------------------------------------------------------------->
+  <section class="sezione sezione--cotto" aria-labelledby="t-pet">
+    <span class="se-archi se-archi--bs" style="--se-archi-d:560px;opacity:.1" aria-hidden="true"></span>
+    <div class="contenitore pet">
+      <div class="pet__testo">
+        <p class="occhiello">⟦IT: In vacanza con il cane⟧</p>
+        <h2 class="titolo-xl" id="t-pet" data-righe>⟦IT: In vacanza con il tuo <em>4 zampe</em>⟧</h2>
+        <p class="lead appare">⟦IT: Per noi ogni animale domestico fa parte della famiglia. Spazi ombreggiati e recintati, sentieri nel verde e una spiaggia dove correre e nuotare.⟧</p>
+        <a class="btn btn--bianco appare" href="../de/praktische-infos#animali">⟦IT: Regole per il pet⟧<svg class="ic" aria-hidden="true"><use href="../assets/icone/sistemazione.svg#freccia"/></svg></a>
+      </div>
+      <div class="pet__card">
+        <div class="pet__voce appare"><img src="../assets/icone/spiaggia-cani.svg" alt="">⟦IT: <strong>Dog Beach</strong>⟧<span>⟦IT: Un lungo tratto di spiaggia ad accesso libero per i cani.⟧</span></div>
+        <div class="pet__voce appare"><img src="../assets/icone/area-cani.svg" alt="">⟦IT: <strong>Dog Area</strong>⟧<span>⟦IT: Oltre 500 metri nella pineta, tutti per loro.⟧</span></div>
+        <div class="pet__voce appare"><img src="../assets/icone/doccia-cani.svg" alt="">⟦IT: <strong>Doccia per cani</strong>⟧<span>⟦IT: All’uscita della spiaggia e dentro il campeggio.⟧</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- V2 · PERCHÉ SCEGLIERCI (rif. campingpiomboni.it, fondo pagina) -------->
+  <section class="sezione" aria-labelledby="t-forza">
+    <div class="contenitore">
+      <div class="intesta">
+        <div><p class="occhiello">⟦IT: Perché S’Ena Arrubia⟧</p><h2 class="titolo-xl" id="t-forza" data-righe>⟦IT: Fatto per chi cerca <em>calma e natura</em>⟧</h2></div>
+        <p class="sotto-titolo appare">⟦IT: Un campeggio a tre stelle, semplice e curato, al centro della costa ovest della Sardegna.⟧</p>
+      </div>
+      <div class="forza">
+        <article class="forza__voce forza__voce--larga appare"><img src="../assets/foto/web/camping-village-sena-arrubia-campeggio-relax-amaca-01-1600.webp" srcset="../assets/foto/web/camping-village-sena-arrubia-campeggio-relax-amaca-01-800.webp 800w, ../assets/foto/web/camping-village-sena-arrubia-campeggio-relax-amaca-01-1600.webp 1600w, ../assets/foto/web/camping-village-sena-arrubia-campeggio-relax-amaca-01-2400.webp 2400w" sizes="(max-width: 900px) 160vw, 840px" width="2400" height="1350" alt="⟦IT: Ragazzo legge su un'amaca⟧" loading="lazy" decoding="async"><div class="forza__corpo"><span class="forza__num">01</span><h3>⟦IT: Relax nella natura⟧</h3><p>⟦IT: Una pineta secolare sempre all’ombra, lo stagno dei fenicotteri da un lato e il mare dall’altro.⟧</p></div></article>
+        <article class="forza__voce appare"><img src="../assets/foto/web/camping-village-sena-arrubia-esperienze-piscina-famiglia-01-1600.webp" srcset="../assets/foto/web/camping-village-sena-arrubia-esperienze-piscina-famiglia-01-800.webp 800w, ../assets/foto/web/camping-village-sena-arrubia-esperienze-piscina-famiglia-01-1600.webp 1600w, ../assets/foto/web/camping-village-sena-arrubia-esperienze-piscina-famiglia-01-2400.webp 2400w" sizes="(max-width: 600px) 160vw, (max-width: 900px) 620px, 760px" width="2400" height="1350" alt="⟦IT: Papà e bambina in piscina⟧" loading="lazy" decoding="async"><div class="forza__corpo"><span class="forza__num">02</span><h3>⟦IT: Perfetto per le famiglie⟧</h3><p>⟦IT: Piscina, area giochi bambini, mini club dai 6 anni e auto lasciate fuori: i bambini girano sicuri.⟧</p></div></article>
+        <article class="forza__voce appare"><img src="../assets/foto/web/camping-village-sena-arrubia-esperienze-coppia-spiaggia-01-1600.webp" srcset="../assets/foto/web/camping-village-sena-arrubia-esperienze-coppia-spiaggia-01-800.webp 800w, ../assets/foto/web/camping-village-sena-arrubia-esperienze-coppia-spiaggia-01-1600.webp 1600w, ../assets/foto/web/camping-village-sena-arrubia-esperienze-coppia-spiaggia-01-2400.webp 2400w" sizes="(max-width: 600px) 160vw, (max-width: 900px) 620px, 760px" width="2400" height="1350" alt="⟦IT: Coppia sulla passerella verso la spiaggia⟧" loading="lazy" decoding="async"><div class="forza__corpo"><span class="forza__num">03</span><h3>⟦IT: Il mare a pochi passi⟧</h3><p>⟦IT: Accesso diretto a una lunga spiaggia di sabbia, con un tratto per i cani.⟧</p></div></article>
+        <article class="forza__voce appare"><img src="../assets/foto/web/camping-village-sena-arrubia-esperienze-coppia-casa-01-1600.webp" srcset="../assets/foto/web/camping-village-sena-arrubia-esperienze-coppia-casa-01-800.webp 800w, ../assets/foto/web/camping-village-sena-arrubia-esperienze-coppia-casa-01-1600.webp 1600w, ../assets/foto/web/camping-village-sena-arrubia-esperienze-coppia-casa-01-2400.webp 2400w" sizes="(max-width: 600px) 160vw, (max-width: 900px) 620px, 760px" width="2400" height="1350" alt="⟦IT: Coppia sulla veranda della casa mobile⟧" loading="lazy" decoding="async"><div class="forza__corpo"><span class="forza__num">04</span><h3>⟦IT: Case nella pineta⟧</h3><p>⟦IT: Case mobili e tende lodge con bagno privato e veranda, tra gli alberi.⟧</p></div></article>
+        <article class="forza__voce appare"><img src="../assets/foto/web/camping-village-sena-arrubia-oasi-birdwatching-01-1600.webp" srcset="../assets/foto/web/camping-village-sena-arrubia-oasi-birdwatching-01-800.webp 800w, ../assets/foto/web/camping-village-sena-arrubia-oasi-birdwatching-01-1600.webp 1600w, ../assets/foto/web/camping-village-sena-arrubia-oasi-birdwatching-01-2400.webp 2400w" sizes="(max-width: 600px) 160vw, (max-width: 900px) 620px, 760px" width="2400" height="1350" alt="⟦IT: Uomo osserva l'oasi con il binocolo⟧" loading="lazy" decoding="async"><div class="forza__corpo"><span class="forza__num">05</span><h3>⟦IT: Al centro della Sardegna⟧</h3><p>⟦IT: Da qui si raggiungono il Sinis, la Costa Verde e Oristano in poco tempo.⟧</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOVE SIAMO --------------------------------------------------------->
+  <section class="sezione sezione--acqua" id="dove" aria-labelledby="t-dove">
+    <div class="contenitore dove">
+      <div class="dove__foto tenda-img" data-parallasse><img src="../assets/foto/web/camping-village-sena-arrubia-campeggio-drone-oasi-02-1600.webp" srcset="../assets/foto/web/camping-village-sena-arrubia-campeggio-drone-oasi-02-800.webp 800w, ../assets/foto/web/camping-village-sena-arrubia-campeggio-drone-oasi-02-1600.webp 1600w, ../assets/foto/web/camping-village-sena-arrubia-campeggio-drone-oasi-02-2400.webp 2400w" sizes="(max-width: 860px) 416px, 1700px" width="2400" height="1797" alt="⟦IT: Campeggio, stagno e campagna dall'alto⟧" loading="lazy" decoding="async"></div>
+      <div>
+        <p class="occhiello">⟦IT: Dove siamo⟧</p>
+        <h2 class="titolo-xl" id="t-dove" data-righe>⟦IT: Arborea, sulla costa <em>ovest della Sardegna</em>⟧</h2>
+        <p class="lead appare">⟦IT: Si arriva in auto, in moto, in camper o in bicicletta.<br>Vicino a Oristano o ad Arborea, affidati al navigatore, o contattaci per più informazioni.⟧</p>
+        <ul class="contatti">
+          <li class="appare"><svg class="ic" aria-hidden="true"><use href="../assets/icone/sistemazione.svg#luogo"/></svg>⟦IT: Strada 29 Ovest, 09092 Arborea (OR)⟧</li>
+          <li class="appare"><svg class="ic" aria-hidden="true"><use href="../assets/icone/sistemazione.svg#telefono"/></svg><a href="tel:+390783809011">+39 0783 809011</a></li>
+          <li class="appare"><svg class="ic" aria-hidden="true"><use href="../assets/icone/sistemazione.svg#mail"/></svg><a href="mailto:booking@senarrubia.com">booking@senarrubia.com</a></li>
+        </ul>
+        <a class="btn btn--scuro appare" href="https://maps.google.com/?q=S'Ena+Arrubia+Camping+Arborea" target="_blank" rel="noopener">⟦IT: Indicazioni stradali⟧<svg class="ic" aria-hidden="true"><use href="../assets/icone/sistemazione.svg#freccia"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione sezione--acqua" aria-labelledby="t-galleria-home">
+    <div class="contenitore">
+      <div class="intesta">
+        <div>
+          <p class="occhiello">⟦IT: Il campeggio⟧</p>
+          <h2 class="titolo-l" id="t-galleria-home" data-righe>⟦IT: Un giro nella pineta⟧</h2>
+        </div>
+      </div>
+      <div class="galleria-cani galleria-cani--3 appare">
+        <div class="galleria-cani__foto"><img src="../assets/foto/web/camping-village-sena-arrubia-campeggio-drone-piscina-01-1600.webp" srcset="../assets/foto/web/camping-village-sena-arrubia-campeggio-drone-piscina-01-800.webp 800w, ../assets/foto/web/camping-village-sena-arrubia-campeggio-drone-piscina-01-1600.webp 1600w, ../assets/foto/web/camping-village-sena-arrubia-campeggio-drone-piscina-01-2400.webp 2000w" sizes="(max-width: 900px) 50vw, 480px" width="2000" height="1125" alt="⟦IT: Vista dall'alto di piscina e campi sportivi⟧" loading="lazy" decoding="async"></div>
+        <div class="galleria-cani__foto"><img src="../assets/foto/web/camping-village-sena-arrubia-campeggio-relax-amaca-01-1600.webp" srcset="../assets/foto/web/camping-village-sena-arrubia-campeggio-relax-amaca-01-800.webp 800w, ../assets/foto/web/camping-village-sena-arrubia-campeggio-relax-amaca-01-1600.webp 1600w, ../assets/foto/web/camping-village-sena-arrubia-campeggio-relax-amaca-01-2400.webp 2400w" sizes="(max-width: 900px) 50vw, 480px" width="2400" height="1350" alt="⟦IT: Ragazzo legge su un'amaca⟧" loading="lazy" decoding="async"></div>
+        <div class="galleria-cani__foto"><img src="../assets/foto/web/camping-village-sena-arrubia-campeggio-viale-case-mobili-01-1600.webp" srcset="../assets/foto/web/camping-village-sena-arrubia-campeggio-viale-case-mobili-01-800.webp 800w, ../assets/foto/web/camping-village-sena-arrubia-campeggio-viale-case-mobili-01-1600.webp 1600w, ../assets/foto/web/camping-village-sena-arrubia-campeggio-viale-case-mobili-01-2400.webp 2400w" sizes="(max-width: 900px) 50vw, 480px" width="2400" height="1355" alt="⟦IT: Case mobili ai lati di un viale nella pineta⟧" loading="lazy" decoding="async"></div>
+        <div class="galleria-cani__foto"><img src="../assets/foto/web/camping-village-sena-arrubia-piazzole-camper-fila-01-1600.webp" srcset="../assets/foto/web/camping-village-sena-arrubia-piazzole-camper-fila-01-800.webp 800w, ../assets/foto/web/camping-village-sena-arrubia-piazzole-camper-fila-01-1600.webp 1600w, ../assets/foto/web/camping-village-sena-arrubia-piazzole-camper-fila-01-2400.webp 2400w" sizes="(max-width: 900px) 50vw, 480px" width="2400" height="1348" alt="⟦IT: Camper in fila sotto i pini⟧" loading="lazy" decoding="async"></div>
+        <div class="galleria-cani__foto"><img src="../assets/foto/web/camping-village-sena-arrubia-campeggio-case-mobili-01-1600.webp" srcset="../assets/foto/web/camping-village-sena-arrubia-campeggio-case-mobili-01-800.webp 800w, ../assets/foto/web/camping-village-sena-arrubia-campeggio-case-mobili-01-1600.webp 1600w, ../assets/foto/web/camping-village-sena-arrubia-campeggio-case-mobili-01-2400.webp 2400w" sizes="(max-width: 900px) 50vw, 480px" width="2400" height="1600" alt="⟦IT: Case mobili con veranda tra i pini⟧" loading="lazy" decoding="async"></div>
+        <div class="galleria-cani__foto"><img src="../assets/foto/web/camping-village-sena-arrubia-piazzole-tende-01-1600.webp" srcset="../assets/foto/web/camping-village-sena-arrubia-piazzole-tende-01-800.webp 800w, ../assets/foto/web/camping-village-sena-arrubia-piazzole-tende-01-1600.webp 1600w, ../assets/foto/web/camping-village-sena-arrubia-piazzole-tende-01-2400.webp 2000w" sizes="(max-width: 900px) 50vw, 480px" width="2000" height="1333" alt="⟦IT: Viale tra tende e casette nella pineta⟧" loading="lazy" decoding="async"></div>
+        <div class="galleria-cani__foto"><img src="../assets/foto/web/camping-village-sena-arrubia-piazzole-camper-04-1600.webp" srcset="../assets/foto/web/camping-village-sena-arrubia-piazzole-camper-04-800.webp 800w, ../assets/foto/web/camping-village-sena-arrubia-piazzole-camper-04-1600.webp 1600w, ../assets/foto/web/camping-village-sena-arrubia-piazzole-camper-04-2400.webp 2000w" sizes="(max-width: 900px) 50vw, 480px" width="2000" height="1333" alt="⟦IT: Piazzole camper sotto i grandi pini⟧" loading="lazy" decoding="async"></div>
+        <div class="galleria-cani__foto"><img src="../assets/foto/web/camping-village-sena-arrubia-campeggio-case-mobili-02-1600.webp" srcset="../assets/foto/web/camping-village-sena-arrubia-campeggio-case-mobili-02-800.webp 800w, ../assets/foto/web/camping-village-sena-arrubia-campeggio-case-mobili-02-1600.webp 1600w, ../assets/foto/web/camping-village-sena-arrubia-campeggio-case-mobili-02-2400.webp 2400w" sizes="(max-width: 900px) 50vw, 480px" width="2400" height="1600" alt="⟦IT: Case mobili con veranda in legno nella pineta⟧" loading="lazy" decoding="async"></div>
+        <div class="galleria-cani__foto"><img src="../assets/foto/web/camping-village-sena-arrubia-casa-fenicottero-plus-esterno-02-1600.webp" srcset="../assets/foto/web/camping-village-sena-arrubia-casa-fenicottero-plus-esterno-02-800.webp 800w, ../assets/foto/web/camping-village-sena-arrubia-casa-fenicottero-plus-esterno-02-1600.webp 1600w, ../assets/foto/web/camping-village-sena-arrubia-casa-fenicottero-plus-esterno-02-2400.webp 2400w" sizes="(max-width: 900px) 100vw, 480px" width="2400" height="1403" alt="⟦IT: Fenicottero Plus: esterno con veranda coperta⟧" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div data-piede></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../js/dati.js"></script>
+<script src="../js/foto-web.js"></script>
+<script src="../js/foto-tag.js"></script>
+<script>
+  // Card degli alloggi per il binario orizzontale
+  const radice = document.documentElement.getAttribute('data-radice') || '';
+  document.getElementById('binario').innerHTML = ALLOGGI.map(s => `
+    <a class="card-s" href="${s.pagina || 'alloggi#' + s.id}">
+      ${fotoWeb(s.foto, s.alt, fotoSizes(s.foto, 'card'))}
+      <span class="card-s__vai" aria-hidden="true"><svg class="ic"><use href="${radice}assets/icone/sistemazione.svg#freccia"/></svg></span>
+      <span class="card-s__corpo">
+        <span class="card-s__tipo">${s.tipo === 'casa' ? 'Casa mobile' : 'Tenda lodge'}</span>
+        <h3 class="card-s__nome">${s.nome.replace(/^(Casa mobile|Tenda Lodge) /, '')}</h3>
+        <span class="card-s__dati">
+          <span><svg class="ic"><use href="${radice}assets/icone/sistemazione.svg#persone"/></svg>${s.persone} persone</span>
+          <span><svg class="ic"><use href="${radice}assets/icone/sistemazione.svg#superficie"/></svg>${String(s.mq).replace('.', ',')} m²</span>
+          <span><svg class="ic"><use href="${radice}assets/icone/sistemazione.svg#camera"/></svg>${s.camere} camere</span>
+        </span>
+      </span>
+    </a>`).join('') + `
+    <a class="card-s card-s--fine" href="alloggi">
+      <span class="se-archi se-archi--ad" aria-hidden="true"></span>
+      <span><strong>Quale fa per te?</strong><span class="btn btn--bianco">Usa il filtro <svg class="ic"><use href="${radice}assets/icone/sistemazione.svg#freccia"/></svg></span></span>
+    </a>`;
+
+  // Piazzole S M L: stesse card della pagina piazzole, in versione breve
+  const scalaP = { s: 56, m: 76, l: 100 };
+  document.getElementById('taglie-home').innerHTML = PIAZZOLE.map(p => `
+    <a class="taglia appare" href="piazzole">
+      <span class="taglia__sigla" aria-hidden="true">${p.sigla}</span>
+      <div><h3>Piazzola ${p.nome}</h3><p>${p.per}</p></div>
+      <div class="taglia__ingombro" aria-hidden="true"><img src="${radice}assets/icone/${p.id === 's' ? 'tenda' : 'camper-roulotte'}.svg" alt="" style="height:${scalaP[p.id]}%"></div>
+      <span class="link-freccia">Misure e zone <svg class="ic"><use href="${radice}assets/icone/sistemazione.svg#freccia"/></svg></span>
+    </a>`).join('');
+</script>
+<script src="../js/sito.js"></script>
+</body>
+</html>

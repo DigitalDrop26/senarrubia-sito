@@ -5,6 +5,7 @@
 
 (function () {
   const S = window.ALLOGGI;
+  const radice = document.documentElement.getAttribute('data-radice') || '';
   const ic = window.ic;
   const FERMO = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (window.gsap && window.Flip) gsap.registerPlugin(Flip);
@@ -89,7 +90,7 @@
       </div>
     </article>`).join('') + `
     <div class="vuoto" id="vuoto" hidden>
-      <img src="assets/brand/sole-minio.svg" alt="">
+      <img src="${radice}assets/brand/sole-minio.svg" alt="">
       <h3>Nessun alloggio ha tutto questo</h3>
       <p id="vuoto-testo"></p>
       <button type="button" class="btn btn--scuro" data-azzera>Azzera i filtri</button>

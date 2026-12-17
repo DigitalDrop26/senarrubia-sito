@@ -68,7 +68,14 @@ button { font: inherit; color: inherit; }
   transform: scaleX(0); transform-origin: right; transition: transform .4s var(--ease); }
 .testata__nav a:hover::after, .testata__nav a[aria-current]::after { transform: scaleX(1); transform-origin: left; }
 .testata__azioni { display: flex; align-items: center; gap: var(--se-space-3); }
-.testata__lingua { font-weight: var(--se-fw-bold); font-size: var(--se-fs-label); letter-spacing: .1em; background: none; border: 0; cursor: pointer; padding: 8px; }
+.lingua { position: relative; }
+.testata__lingua { display: inline-flex; align-items: center; gap: 6px; color: inherit; font: inherit; font-weight: var(--se-fw-bold); font-size: var(--se-fs-label); letter-spacing: .1em; background: none; border: 0; cursor: pointer; padding: 8px; }
+.lingua__freccia { width: 10px; height: 8px; display: block; transition: transform .2s var(--ease); }
+.testata__lingua[aria-expanded="true"] .lingua__freccia { transform: rotate(180deg); }
+.lingua__menu:not([hidden]) { position: absolute; top: calc(100% + 8px); right: 0; z-index: 5; min-width: 9.5rem; max-width: calc(100vw - 32px); padding: 6px; background: var(--se-bianco); color: var(--se-fg); border-radius: 14px; box-shadow: 0 16px 40px rgba(40, 14, 10, .16); }
+.lingua__menu a { display: block; padding: 9px 12px; border-radius: 9px; color: inherit; text-decoration: none; font-weight: var(--se-fw-semi); letter-spacing: 0; font-size: .95rem; }
+.lingua__menu a[aria-current="true"], .lingua__menu a:hover { background: var(--se-sabbia); }
+.lingua__menu a:focus-visible { outline: 2px solid var(--se-cotto); outline-offset: 1px; }
 .testata .btn { height: var(--btn-testata-h); padding: 0 22px; }
 .testata__wa { width: var(--btn-testata-h); height: var(--btn-testata-h); display: grid; place-items: center; border-radius: 50%; background: transparent; color: var(--se-bianco); border: 2px solid var(--se-bianco); text-decoration: none; transition: background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease); }
 .testata__wa:hover { background: var(--se-minio); color: var(--se-bianco); border-color: var(--se-minio); }

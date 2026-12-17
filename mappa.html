@@ -1,10 +1,17 @@
 <!doctype html>
-<html lang="it">
+<html lang="it" data-radice="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mappa del campeggio · S'Ena Arrubia Camping Village</title>
 <meta name="description" content="La mappa del campeggio S'Ena Arrubia: le quattro zone, la piscina, i servizi, la Dog Area e la spiaggia.">
+<!-- LINGUE:INIZIO -->
+<link rel="canonical" href="https://www.senarrubia.com/mappa">
+<link rel="alternate" hreflang="it" href="https://www.senarrubia.com/mappa">
+<link rel="alternate" hreflang="en" href="https://www.senarrubia.com/en/map">
+<link rel="alternate" hreflang="de" href="https://www.senarrubia.com/de/platzplan">
+<link rel="alternate" hreflang="x-default" href="https://www.senarrubia.com/en/map">
+<!-- LINGUE:FINE -->
 <meta name="robots" content="noindex">
 <!-- BOZZA V2 · richiesta del cliente: «mappa del campeggio» -->
 <link rel="icon" href="assets/brand/pittogramma-ufficiale.svg">
@@ -57,7 +64,8 @@
 <script>
 (function () {
   const M = MAPPA;
-  const bott = ([id, nome, icona]) => `<button type="button" data-cerca="${id}" aria-pressed="false"><img src="assets/icone/${icona}.svg" alt="">${nome}</button>`;
+  const radice = document.documentElement.getAttribute('data-radice') || '';
+  const bott = ([id, nome, icona]) => `<button type="button" data-cerca="${id}" aria-pressed="false"><img src="${radice}assets/icone/${icona}.svg" alt="">${nome}</button>`;
   const $f = document.getElementById('filtri');
   $f.innerHTML = Object.entries(M.gruppi).map(([g, t]) =>
     `<div class="filtri-mappa__riga"><h3>${t}</h3><div class="legenda-f">${M.servizi.filter(s => s[3] === g).map(bott).join('')}</div></div>`).join('');

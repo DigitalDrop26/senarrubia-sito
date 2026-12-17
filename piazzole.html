@@ -1,10 +1,17 @@
 <!doctype html>
-<html lang="it">
+<html lang="it" data-radice="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Piazzole per tende, roulotte e camper · S'Ena Arrubia Camping Village</title>
 <meta name="description" content="Piazzole S, M e L nella pineta di Arborea per tende, roulotte e camper: misure, zone, distanze da spiaggia, piscina e servizi.">
+<!-- LINGUE:INIZIO -->
+<link rel="canonical" href="https://www.senarrubia.com/piazzole">
+<link rel="alternate" hreflang="it" href="https://www.senarrubia.com/piazzole">
+<link rel="alternate" hreflang="en" href="https://www.senarrubia.com/en/pitches">
+<link rel="alternate" hreflang="de" href="https://www.senarrubia.com/de/stellplaetze">
+<link rel="alternate" hreflang="x-default" href="https://www.senarrubia.com/en/pitches">
+<!-- LINGUE:FINE -->
 <meta name="robots" content="noindex">
 <!-- BOZZA V2 · rif. capasquali.it/it/camping: divisione per misura + mappa come base -->
 <link rel="icon" href="assets/brand/pittogramma-ufficiale.svg">
@@ -154,7 +161,8 @@
 <script src="js/mappa.js"></script>
 <script>
 (function () {
-  const ic = n => `<svg class="ic" aria-hidden="true"><use href="assets/icone/sistemazione.svg#${n}"/></svg>`;
+  const radice = document.documentElement.getAttribute('data-radice') || '';
+  const ic = n => `<svg class="ic" aria-hidden="true"><use href="${radice}assets/icone/sistemazione.svg#${n}"/></svg>`;
   const pill = n => `<span class="zona-pill"><i style="background:var(--zona-${n})"></i>${n}</span>`;
   const scala = { s: 56, m: 76, l: 100 };
 
@@ -164,7 +172,7 @@
     <article class="taglia appare" data-taglia="${p.id}">
       <span class="taglia__sigla" aria-hidden="true">${p.sigla}</span>
       <div><h3>Piazzola ${p.nome}</h3><p>${p.per}</p></div>
-      <div class="taglia__ingombro" aria-hidden="true"><img src="assets/icone/${p.id === 's' ? 'tenda' : 'camper-roulotte'}.svg" alt="" style="height:${scala[p.id]}%"></div>
+      <div class="taglia__ingombro" aria-hidden="true"><img src="${radice}assets/icone/${p.id === 's' ? 'tenda' : 'camper-roulotte'}.svg" alt="" style="height:${scala[p.id]}%"></div>
       <ul>
         <li><span>Misure</span><strong>${p.misure}</strong></li>
         <li><span>Corrente</span><strong>6 A</strong></li>
@@ -203,9 +211,9 @@
       <p>${z.dove}</p>
       <p><strong>${z.ospita}.</strong> Piazzole ${taglie}.</p>
       <div class="metri">
-        <div><img src="assets/icone/spiaggia-cani.svg" alt=""><small>Spiaggia</small><strong>${z.distanze.spiaggia} m</strong></div>
-        <div><img src="assets/icone/piscina.svg" alt=""><small>Piscina</small><strong>${z.distanze.piscina} m</strong></div>
-        <div><img src="assets/icone/docce-servizi.svg" alt=""><small>Servizi</small><strong>${z.distanze.servizi} m</strong></div>
+        <div><img src="${radice}assets/icone/spiaggia-cani.svg" alt=""><small>Spiaggia</small><strong>${z.distanze.spiaggia} m</strong></div>
+        <div><img src="${radice}assets/icone/piscina.svg" alt=""><small>Piscina</small><strong>${z.distanze.piscina} m</strong></div>
+        <div><img src="${radice}assets/icone/docce-servizi.svg" alt=""><small>Servizi</small><strong>${z.distanze.servizi} m</strong></div>
       </div>
       <ul class="vicino">${z.vicino.map(v => `<li>${v}</li>`).join('')}</ul>
       <a class="link-freccia" href="mappa">Tutti i servizi sulla mappa ${ic('freccia')}</a>`;

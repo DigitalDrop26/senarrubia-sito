@@ -2,8 +2,9 @@
    #compreso → compreso / non compreso · #condizioni → condizioni di prenotazione · #documenti → PDF da scaricare */
 
 (function () {
+  const radice = document.documentElement.getAttribute('data-radice') || '';
   const ic = window.ic;
-  const icona = k => k.startsWith('img:') ? `<img src="assets/icone/${k.slice(4)}.svg" alt="">` : ic(k);
+  const icona = k => k.startsWith('img:') ? `<img src="${radice}assets/icone/${k.slice(4)}.svg" alt="">` : ic(k);
   const voce = ([k, t, s]) => `<li>${icona(k)}<span>${t}${s ? `<small>${s}</small>` : ''}</span></li>`;
 
   const file = location.pathname.split('/').pop() || '';

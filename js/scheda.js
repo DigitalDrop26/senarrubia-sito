@@ -1,7 +1,8 @@
 /* S'Ena Arrubia — bozza V2: comportamento comune delle schede alloggio generate da genera-schede.py.
    Legge window.FOTO_SCHEDA ([src, didascalia]) e ALLOGGI (dati.js). */
 (function () {
-  const ic = n => `<svg class="ic" aria-hidden="true"><use href="assets/icone/sistemazione.svg#${n}"/></svg>`;
+  const radice = document.documentElement.getAttribute('data-radice') || '';
+  const ic = n => `<svg class="ic" aria-hidden="true"><use href="${radice}assets/icone/sistemazione.svg#${n}"/></svg>`;
 
   // Altri alloggi con almeno gli stessi posti
   const altre = document.getElementById('altre');
@@ -26,7 +27,7 @@
     let i = 0, prima = null;
     const vai = n => {
       i = (n + FOTO.length) % FOTO.length;
-      img.src = FOTO[i][0]; img.alt = FOTO[i][1];
+      img.src = radice + FOTO[i][0]; img.alt = FOTO[i][1];
       document.getElementById('lb-dida').textContent = FOTO[i][1];
       document.getElementById('lb-n').textContent = `${i + 1} / ${FOTO.length}`;
       if (window.gsap) gsap.fromTo(img, { opacity: 0, scale: .97 }, { opacity: 1, scale: 1, duration: .5, ease: 'power3.out' });

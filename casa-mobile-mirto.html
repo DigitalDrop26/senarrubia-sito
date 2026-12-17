@@ -1,10 +1,17 @@
 <!doctype html>
-<html lang="it">
+<html lang="it" data-radice="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Casa mobile Mirto · S'Ena Arrubia Camping Village</title>
 <meta name="description" content="Casa mobile Mirto: 5 persone, 26 m², due camere, divano letto, aria condizionata e veranda nella pineta di Arborea.">
+<!-- LINGUE:INIZIO -->
+<link rel="canonical" href="https://www.senarrubia.com/casa-mobile-mirto">
+<link rel="alternate" hreflang="it" href="https://www.senarrubia.com/casa-mobile-mirto">
+<link rel="alternate" hreflang="en" href="https://www.senarrubia.com/en/mobile-home-mirto">
+<link rel="alternate" hreflang="de" href="https://www.senarrubia.com/de/mobilheim-mirto">
+<link rel="alternate" hreflang="x-default" href="https://www.senarrubia.com/en/mobile-home-mirto">
+<!-- LINGUE:FINE -->
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/brand/pittogramma-ufficiale.svg">
 <link rel="stylesheet" href="assets/css/tokens.css">
@@ -285,7 +292,8 @@
 <script src="js/foto-web.js"></script>
 <script src="js/foto-tag.js"></script>
 <script>
-  const ic2 = n => `<svg class="ic" aria-hidden="true"><use href="assets/icone/sistemazione.svg#${n}"/></svg>`;
+  const radice = document.documentElement.getAttribute('data-radice') || '';
+  const ic2 = n => `<svg class="ic" aria-hidden="true"><use href="${radice}assets/icone/sistemazione.svg#${n}"/></svg>`;
   // Altri alloggi per almeno 5 persone
   document.getElementById('altre').innerHTML = ALLOGGI.filter(s => s.id !== 'mirto' && s.persone >= 5).slice(0, 3).map(s => `
     <a class="card-s appare" href="${s.pagina || 'alloggi#' + s.id}">

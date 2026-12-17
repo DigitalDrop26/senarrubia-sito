@@ -1,10 +1,17 @@
 <!doctype html>
-<html lang="it">
+<html lang="it" data-radice="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Offerte · S'Ena Arrubia Camping Village</title>
 <meta name="description" content="Le offerte del campeggio S'Ena Arrubia: fino al 30% in bassa stagione, una notte gratis, -20% prenotando entro febbraio.">
+<!-- LINGUE:INIZIO -->
+<link rel="canonical" href="https://www.senarrubia.com/offerte">
+<link rel="alternate" hreflang="it" href="https://www.senarrubia.com/offerte">
+<link rel="alternate" hreflang="en" href="https://www.senarrubia.com/en/offers">
+<link rel="alternate" hreflang="de" href="https://www.senarrubia.com/de/angebote">
+<link rel="alternate" hreflang="x-default" href="https://www.senarrubia.com/en/offers">
+<!-- LINGUE:FINE -->
 <meta name="robots" content="noindex">
 <!-- BOZZA V2 · richiesta del cliente: «sezione offerte». Testi e date dalla pagina offerte attuale (2026). -->
 <link rel="icon" href="assets/brand/pittogramma-ufficiale.svg">
@@ -50,11 +57,12 @@
 <script src="js/dati.js"></script>
 <script>
 (function () {
+  const radice = document.documentElement.getAttribute('data-radice') || '';
   // la barra va da inizio maggio a fine ottobre
   const giorno = md => { const [m, d] = md.split('-').map(Number); return (Date.UTC(2027, m - 1, d) - Date.UTC(2027, 4, 1)) / 864e5; };
   const tot = giorno('10-31');
   const it = md => { const [m, d] = md.split('-').map(Number); return new Date(2027, m - 1, d).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }); };
-  const ic = n => `<svg class="ic" aria-hidden="true"><use href="assets/icone/sistemazione.svg#${n}"/></svg>`;
+  const ic = n => `<svg class="ic" aria-hidden="true"><use href="${radice}assets/icone/sistemazione.svg#${n}"/></svg>`;
   document.getElementById('offerte').innerHTML = OFFERTE.map((o, k) => `
     <article class="offerta appare${k === 0 ? ' offerta--evid' : ''}">
       <div class="offerta__grande">${o.grande}</div>

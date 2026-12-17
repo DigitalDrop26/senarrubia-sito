@@ -9,12 +9,15 @@
    senza priorità: in apertura si vede il video. Le foto piccole del mosaico
    sono visibili e quindi senza lazy, ma senza priorità.
    fotoPercorso(nome, true) è il file più grande, per la lightbox. */
+function radiceFoto() {
+  return document.documentElement.getAttribute('data-radice') || '';
+}
 window.fotoPercorso = function (nome, massima) {
   const voce = window.FOTO_WEB && window.FOTO_WEB[nome];
   if (!voce) throw new Error('foto assente dal manifest: ' + nome);
   const versioni = voce.versioni;
   const scelta = massima ? versioni[versioni.length - 1] : (versioni.filter(v => v.w <= 1600).pop() || versioni[0]);
-  return voce.base + '/' + scelta.file;
+  return radiceFoto() + voce.base + '/' + scelta.file;
 };
 window.fotoSizes = function (nome, tipo) {
   const voce = window.FOTO_WEB && window.FOTO_WEB[nome];
@@ -37,7 +40,7 @@ window.fotoWeb = function (nome, alt, sizes, opzioni) {
   if (o.srcset === false) {
     att.push(`src="${esc(window.fotoPercorso(nome, true))}"`);
   } else {
-    const srcset = voce.versioni.map(v => `${voce.base}/${v.file} ${v.w}w`).join(', ');
+    const srcset = voce.versioni.map(v => `${radiceFoto()}${voce.base}/${v.file} ${v.w}w`).join(', ');
     att.push(
       `src="${esc(window.fotoPercorso(nome))}"`,
       `srcset="${esc(srcset)}"`,
