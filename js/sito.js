@@ -54,7 +54,7 @@
       <div class="contenitore">
         <div class="piede__grande">
           <p>Ti aspettiamo per creare ricordi indimenticabili.</p>
-          <a class="btn btn--bianco" href="${MOTORE.link()}" target="_blank" rel="noopener">Verifica disponibilità ${ic('freccia')}</a>
+          <a class="btn btn--bianco" href="https://wa.me/393456191288" target="_blank" rel="noopener">Contattaci su WhatsApp ${ic('freccia')}</a>
         </div>
         <div class="piede__colonne">
           <div>
