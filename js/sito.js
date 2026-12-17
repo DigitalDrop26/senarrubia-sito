@@ -13,30 +13,30 @@
   /* ------------------------------------------------ testata e piede comuni */
   // V2: Piazzole, Mappa e Info utili diventano voci di primo livello (richiesta del cliente).
   const VOCI = [
-    ['Alloggi', 'alloggi'], ['Piazzole', 'piazzole'], ['Mappa', 'mappa'],
-    ['Servizi', 'servizi'], ['Pet', 'pet'], ['Offerte', 'offerte'], ['Info utili', 'info-utili'], ['Dove siamo', './#dove'],
+    [t('Alloggi'), 'alloggi'], [t('Piazzole'), 'piazzole'], [t('Mappa'), 'mappa'],
+    [t('Servizi'), 'servizi'], [t('Pet'), 'pet'], [t('Offerte'), 'offerte'], [t('Info utili'), 'info-utili'],
+    [t('Dove siamo'), 'index', '#dove'],
   ];
-  const file = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
-  const qui = file === 'index' ? '' : file;
-  const attiva = h => {
-    const base = h.replace(/\.html$/, '').replace(/^\.\//, '');
-    if (base.includes('#')) return '';
-    const alloggi = (qui.startsWith('casa-mobile') || qui.startsWith('tenda-lodge')) && base === 'alloggi';
-    return (alloggi || base === qui) ? ' aria-current="page"' : '';
+  const hrefVoce = ([, id, hash]) => pagina(id) + (hash || '');
+  const attiva = ([, id, hash]) => {
+    if (hash) return '';
+    const qui = idPagina();
+    const scheda = (qui.startsWith('casa-mobile') || qui.startsWith('tenda-lodge')) && id === 'alloggi';
+    return (scheda || id === qui) ? ' aria-current="page"' : '';
   };
 
   const testata = document.querySelector('[data-testata]');
   if (testata) {
     testata.outerHTML = `
     <header class="testata" id="testata">
-      <a class="testata__logo" href="./" aria-label="S'Ena Arrubia Camping Village, home">
+      <a class="testata__logo" href="${pagina('index')}" aria-label="${t("S'Ena Arrubia Camping Village, home")}">
         <img class="logo-bianco" src="${radice}assets/brand/logo-bianco.svg" alt="">
         <img class="logo-colore" src="${radice}assets/brand/logo-ufficiale.svg" alt="">
       </a>
-      <nav class="testata__nav" aria-label="Principale">${VOCI.map(([t, h]) => `<a href="${h}"${attiva(h)}>${t}</a>`).join('')}</nav>
+      <nav class="testata__nav" aria-label="${t('Principale')}">${VOCI.map(v => `<a href="${hrefVoce(v)}"${attiva(v)}>${v[0]}</a>`).join('')}</nav>
       <div class="testata__azioni">
         <div class="lingua">
-          <button class="testata__lingua" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="menu-lingua" aria-label="Lingua: ${({ it: 'Italiano', en: 'English', de: 'Deutsch' })[(R.lang || 'it').slice(0, 2)] || 'Italiano'}">
+          <button class="testata__lingua" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="menu-lingua" aria-label="${t('Lingua')}: ${({ it: 'Italiano', en: 'English', de: 'Deutsch' })[(R.lang || 'it').slice(0, 2)] || 'Italiano'}">
             <span class="lingua__sigla">${({ it: 'IT', en: 'EN', de: 'DE' })[(R.lang || 'it').slice(0, 2)] || 'IT'}</span>
             <svg class="lingua__freccia" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
@@ -45,16 +45,16 @@
         <a class="testata__wa" href="https://wa.me/393456191288" target="_blank" rel="noopener" aria-label="WhatsApp">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
         </a>
-        <a class="btn btn--pieno btn--prenota-testata" href="${MOTORE.link()}" target="_blank" rel="noopener">Prenota</a>
-        <button class="testata__menu" type="button" aria-label="Apri il menu" aria-expanded="false"><span></span><span></span></button>
+        <a class="btn btn--pieno btn--prenota-testata" href="${MOTORE.link()}" target="_blank" rel="noopener">${t('Prenota')}</a>
+        <button class="testata__menu" type="button" aria-label="${t('Apri il menu')}" aria-expanded="false"><span></span><span></span></button>
       </div>
     </header>
     <div class="menu-mobile" id="menu-mobile" aria-hidden="true">
-      <nav aria-label="Menu">${VOCI.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}</nav>
+      <nav aria-label="${t('Menu')}">${VOCI.map(v => `<a href="${hrefVoce(v)}">${v[0]}</a>`).join('')}</nav>
       <div class="menu-mobile__contatti">
         <a href="tel:+390783809011">+39 0783 809011</a>
         <a href="mailto:booking@senarrubia.com">booking@senarrubia.com</a>
-        <a class="btn btn--bianco" href="${MOTORE.link()}" target="_blank" rel="noopener" style="justify-self:start;margin-top:12px">Prenota</a>
+        <a class="btn btn--bianco" href="${MOTORE.link()}" target="_blank" rel="noopener" style="justify-self:start;margin-top:12px">${t('Prenota')}</a>
       </div>
     </div>`;
   }
@@ -66,21 +66,21 @@
       <span class="se-archi se-archi--ad" aria-hidden="true"></span>
       <div class="contenitore">
         <div class="piede__grande">
-          <p>Ti aspettiamo per creare ricordi indimenticabili.</p>
-          <a class="btn btn--bianco" href="https://wa.me/393456191288" target="_blank" rel="noopener">Contattaci su WhatsApp ${ic('freccia')}</a>
+          <p>${t('Ti aspettiamo per creare ricordi indimenticabili.')}</p>
+          <a class="btn btn--bianco" href="https://wa.me/393456191288" target="_blank" rel="noopener">${t('Contattaci su WhatsApp')} ${ic('freccia')}</a>
         </div>
         <div class="piede__colonne">
           <div>
             <img class="piede__logo" src="${radice}assets/brand/logo-bianco.svg" alt="S'Ena Arrubia Camping Village">
-            <p>Strada 29 Ovest, 09092 Arborea (OR)</p>
+            <p>${t('Strada 29 Ovest, 09092 Arborea (OR)')}</p>
           </div>
-          <div><h3>Il campeggio</h3><ul>${VOCI.slice(0, 5).map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>
-          <div><h3>Utile</h3><ul><li><a href="offerte">Offerte</a></li><li><a href="info-utili">Regolamenti e info</a></li><li><a href="faq">Domande frequenti</a></li><li><a href="traghetti">Traghetti</a></li><li><a href="https://www.senarrubia.com/wp-content/uploads/brochure-senarrubia.pdf">Brochure</a></li><li><a href="${MOTORE.preventivo}">Richiedi preventivo</a></li><li><a href="lavora-con-noi">Lavora con noi</a></li></ul></div>
-          <div><h3>Contatti</h3><ul><li><a href="tel:+390783809011">+39 0783 809011</a></li><li><a href="https://wa.me/393456191288">WhatsApp +39 345 6191288</a></li><li><a href="mailto:booking@senarrubia.com">booking@senarrubia.com</a></li><li><a href="https://www.instagram.com/campingsenarrubia/">Instagram</a></li></ul></div>
+          <div><h3>${t('Il campeggio')}</h3><ul>${VOCI.slice(0, 5).map(v => `<li><a href="${hrefVoce(v)}">${v[0]}</a></li>`).join('')}</ul></div>
+          <div><h3>${t('Utile')}</h3><ul><li><a href="${pagina('offerte')}">${t('Offerte')}</a></li><li><a href="${pagina('info-utili')}">${t('Regolamenti e info')}</a></li><li><a href="${pagina('faq')}">${t('Domande frequenti')}</a></li><li><a href="${pagina('traghetti')}">${t('Traghetti')}</a></li><li><a href="https://www.senarrubia.com/wp-content/uploads/brochure-senarrubia.pdf">${t('Brochure')}</a></li><li><a href="${MOTORE.preventivo}">${t('Richiedi preventivo')}</a></li><li><a href="${pagina('lavora-con-noi')}">${t('Lavora con noi')}</a></li></ul></div>
+          <div><h3>${t('Contatti')}</h3><ul><li><a href="tel:+390783809011">+39 0783 809011</a></li><li><a href="https://wa.me/393456191288">WhatsApp +39 345 6191288</a></li><li><a href="mailto:booking@senarrubia.com">booking@senarrubia.com</a></li><li><a href="https://www.instagram.com/campingsenarrubia/">Instagram</a></li></ul></div>
         </div>
         <div class="piede__fondo">
           <span>© S'Ena Arrubia Camping · P.IVA 01173130954</span>
-          <span><a href="#">Privacy</a> · <a href="#">Cookie</a> · Booking engine: Mycompany Srl</span>
+          <span><a href="#">${t('Privacy')}</a> · <a href="#">${t('Cookie')}</a> · ${t('Booking engine: Mycompany Srl')}</span>
         </div>
       </div>
     </footer>`;
@@ -150,7 +150,7 @@
   const mm = document.getElementById('menu-mobile');
   bm.addEventListener('click', () => {
     const aperto = R.classList.toggle('menu-aperto');
-    bm.setAttribute('aria-expanded', aperto); bm.setAttribute('aria-label', aperto ? 'Chiudi il menu' : 'Apri il menu');
+    bm.setAttribute('aria-expanded', aperto); bm.setAttribute('aria-label', aperto ? t('Chiudi il menu') : t('Apri il menu'));
     mm.setAttribute('aria-hidden', !aperto);
     aperto ? lenis?.stop() : lenis?.start();
     if (aperto && window.gsap && !FERMO) gsap.from(mm.querySelectorAll('nav a'), { yPercent: 100, opacity: 0, stagger: .05, duration: .8, ease: 'power3.out', delay: .2 });
@@ -183,10 +183,14 @@
       if ($eta) {
         const prima = [...$eta.querySelectorAll('select')].map(s => s.value);
         $eta.innerHTML = Array.from({ length: st.bambini }, (_, i) =>
-          `<label>Età bambino ${i + 1}<select aria-label="Età bambino ${i + 1}"><option value="">—</option>${opzioni(0, 17, prima[i] === undefined || prima[i] === '' ? -1 : +prima[i])}</select></label>`).join('');
+          `<label>${t('Età bambino {{n}}').replace('{{n}}', i + 1)}<select aria-label="${t('Età bambino {{n}}').replace('{{n}}', i + 1)}"><option value="">—</option>${opzioni(0, 17, prima[i] === undefined || prima[i] === '' ? -1 : +prima[i])}</select></label>`).join('');
         $eta.hidden = !st.bambini;
       }
-      if ($rias) $rias.textContent = `${st.adulti} adult${st.adulti === 1 ? 'o' : 'i'}${st.bambini ? `, ${st.bambini} bambin${st.bambini === 1 ? 'o' : 'i'}` : ''}`;
+      if ($rias) {
+        const adulti = tN(st.adulti, '1 adulto', '{{n}} adulti');
+        const bambini = st.bambini ? tN(st.bambini, '1 bambino', '{{n}} bambini') : '';
+        $rias.textContent = bambini ? adulti + ', ' + bambini : adulti;
+      }
     };
     f.querySelectorAll('[data-conta]').forEach(c => {
       const k = c.dataset.conta;
@@ -202,10 +206,10 @@
     }
     f.addEventListener('submit', e => {
       e.preventDefault(); $err.textContent = '';
-      if (!$a.value || !$p.value) return $err.textContent = 'Scegli le date di arrivo e partenza.';
-      if ($p.value <= $a.value) return $err.textContent = 'La partenza deve essere dopo l’arrivo.';
+      if (!$a.value || !$p.value) return $err.textContent = t('Scegli le date di arrivo e partenza.');
+      if ($p.value <= $a.value) return $err.textContent = t('La partenza deve essere dopo l’arrivo.');
       const eta = $eta ? [...$eta.querySelectorAll('select')].map(s => s.value) : [];
-      if (eta.includes('')) { pop?.classList.add('is-aperto'); return $err.textContent = 'Indica l’età di ogni bambino.'; }
+      if (eta.includes('')) { pop?.classList.add('is-aperto'); return $err.textContent = t('Indica l’età di ogni bambino.'); }
       const prodotto = (window.ALLOGGI || []).find(x => x.id === f.dataset.prenota)?.motore;
       window.open(MOTORE.link({ arrivo: $a.value, partenza: $p.value, adulti: st.adulti, bambini: st.bambini, eta, prodotto }), '_blank', 'noopener');
     });
@@ -218,13 +222,13 @@
      [data-stagione="apertura|chiusura|periodo|conto"] si riempiono da STAGIONE (dati.js). */
   if (window.STAGIONE) {
     const S = STAGIONE, ap = new Date(S.apertura + 'T00:00'), ch = new Date(S.chiusura + 'T00:00'), oggi = new Date();
-    const lungo = d => d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long' });
+    const lungo = d => FORMATO.data(d);
     const giorni = Math.ceil((ap - oggi) / 864e5);
     const aperto = oggi >= ap && oggi <= ch;
     const testi = {
       apertura: lungo(ap), chiusura: lungo(ch), anno: S.anno,
-      periodo: `dal ${lungo(ap)} al ${lungo(ch)}`,
-      conto: aperto ? 'Siamo aperti' : giorni > 0 ? `Mancano ${giorni} giorni` : 'Stagione chiusa',
+      periodo: t('dal {{a}} al {{b}}').replace('{{a}}', lungo(ap)).replace('{{b}}', lungo(ch)),
+      conto: aperto ? t('Siamo aperti') : giorni > 0 ? tN(giorni, 'Manca 1 giorno', 'Mancano {{n}} giorni') : t('Stagione chiusa'),
       giorni: giorni > 0 ? giorni : 0,
     };
     document.querySelectorAll('[data-stagione]').forEach(el => {
@@ -283,7 +287,7 @@
     const aggiorna = () => {
       const fermo = videoHero.paused;
       tastoVideo.classList.toggle('is-pausa', fermo);
-      tastoVideo.setAttribute('aria-label', fermo ? 'Riproduci il video' : 'Metti in pausa il video');
+      tastoVideo.setAttribute('aria-label', fermo ? t('Riproduci il video') : t('Metti in pausa il video'));
     };
     const avvia = () => videoHero.play().catch(() => aggiorna());
     tastoVideo.addEventListener('click', () => {
@@ -344,7 +348,7 @@
   document.querySelectorAll('[data-conta-a]').forEach(el => {
     const fine = +el.dataset.contaA, o = { v: 0 };
     gsap.to(o, { v: fine, duration: 1.8, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 85%' },
-      onUpdate: () => { el.textContent = Math.round(o.v).toLocaleString('it-IT') + (el.dataset.suffisso || ''); } });
+      onUpdate: () => { el.textContent = FORMATO.numero(Math.round(o.v)) + (el.dataset.suffisso || ''); } });
   });
 
   // Titoli: righe che salgono

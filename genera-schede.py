@@ -378,7 +378,12 @@ def scheda(a):
     d = a['dotazioni']
     dot = ''.join(f'<h3>{t}</h3><ul class="dotazioni-l">{"".join(pill(*v) for v in d[k])}</ul>\n    '
                   for k, t in [('cucina', 'Cucina'), ('dormire', 'Dormire'), ('bagno', 'Bagno'), ('fuori', 'Casa e fuori')])
-    fl = ',\n    '.join(f"['{percorso(f, massima=True)}', '{c.replace(chr(39), chr(92)+chr(39))}']" for f, c in gallery)
+    fl = ',\n    '.join(
+        "['{p}', t('{c}')]".format(
+            p=percorso(f, massima=True),
+            c=c.replace('\\', '\\\\').replace("'", "\\'"),
+        )
+        for f, c in gallery)
     qi, qs, qt = a['quarto']
     dove = {
         100: 'Sul lato dello stagno, dove si fa colazione con i fenicotteri.',
@@ -578,6 +583,7 @@ def scheda(a):
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/catalogo.js"></script>
 <script src="js/dati.js"></script>
 <script src="js/foto-web.js"></script>
 <script src="js/foto-tag.js"></script>

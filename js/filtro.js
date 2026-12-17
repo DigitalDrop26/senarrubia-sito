@@ -12,12 +12,12 @@
 
   // Dotazioni filtrabili: tutte ricavate dalle descrizioni del sito attuale.
   const DOTAZIONI = [
-    { id: 'clima',    nome: 'Aria condizionata',    icona: 'clima',      test: s => s.tratti.clima },
-    { id: 'camere3',  nome: '3 camere',             icona: 'camera',     test: s => s.camere >= 3 },
-    { id: 'wc',       nome: 'WC separato',          icona: 'separato',   test: s => s.tratti.wcSeparato },
-    { id: 'veranda',  nome: 'Veranda coperta',      icona: 'veranda',    test: s => s.tratti.verandaCoperta },
-    { id: 'spazio',   nome: 'Oltre 30 m²',          icona: 'superficie', test: s => s.mq > 30 },
-    { id: 'castello', nome: 'Letto a castello',     icona: 'castello',   test: s => s.tratti.castello },
+    { id: 'clima',    nome: t('Aria condizionata'), icona: 'clima',      test: s => s.tratti.clima },
+    { id: 'camere3',  nome: t('3 camere'),          icona: 'camera',     test: s => s.camere >= 3 },
+    { id: 'wc',       nome: t('WC separato'),       icona: 'separato',   test: s => s.tratti.wcSeparato },
+    { id: 'veranda',  nome: t('Veranda coperta'),   icona: 'veranda',    test: s => s.tratti.verandaCoperta },
+    { id: 'spazio',   nome: t('Oltre 30 m²'),       icona: 'superficie', test: s => s.mq > 30 },
+    { id: 'castello', nome: t('Letto a castello'),  icona: 'castello',   test: s => s.tratti.castello },
   ];
 
   const q = new URLSearchParams(location.search);
@@ -36,64 +36,66 @@
   const $osp = document.getElementById('osp');
   const $vedi = document.getElementById('vedi');
   const $nf = document.getElementById('n-filtri');
-  const mq = n => String(n).replace('.', ',');
-  const pagina = s => s.pagina || `https://www.senarrubia.com/sistemazioni/${s.tipo === 'casa' ? 'casa-mobile-' + s.id : s.id === 'tenda-safari' ? 'tenda-lodge-safari' : s.id}/`;
+  const mq = n => FORMATO.misura(n);
+  const vai = s => (s.pagina && PAGINE[s.pagina])
+    ? pagina(s.pagina)
+    : `https://www.senarrubia.com/sistemazioni/${s.tipo === 'casa' ? 'casa-mobile-' + s.id : s.id === 'tenda-safari' ? 'tenda-lodge-safari' : s.id}/`;
 
   $chips.innerHTML = DOTAZIONI.map(d =>
     `<button type="button" class="chip-f" data-serve="${d.id}" aria-pressed="false">${ic(d.icona)}${d.nome}</button>`).join('');
 
   // Tratti mostrati sulla card, con evidenza di quelli cercati
   const tratti = s => [
-    s.tratti.clima && ['clima', 'Aria condizionata', 'clima'],
-    s.tratti.wcSeparato && ['separato', 'WC separato', 'wc'],
-    s.tratti.verandaCoperta ? ['veranda', 'Veranda coperta', 'veranda'] : ['tavolo', s.tipo === 'tenda' ? 'Spazio esterno' : 'Veranda in parte coperta', ''],
-    s.tratti.castello && ['castello', 'Letto a castello', 'castello'],
-    s.tratti.divanoLetto && ['divano-letto', 'Divano letto', ''],
-    s.tratti.freezer && ['frigorifero', 'Freezer', ''],
+    s.tratti.clima && ['clima', t('Aria condizionata'), 'clima'],
+    s.tratti.wcSeparato && ['separato', t('WC separato'), 'wc'],
+    s.tratti.verandaCoperta ? ['veranda', t('Veranda coperta'), 'veranda'] : ['tavolo', s.tipo === 'tenda' ? t('Spazio esterno') : t('Veranda in parte coperta'), ''],
+    s.tratti.castello && ['castello', t('Letto a castello'), 'castello'],
+    s.tratti.divanoLetto && ['divano-letto', t('Divano letto'), ''],
+    s.tratti.freezer && ['frigorifero', t('Freezer'), ''],
   ].filter(Boolean);
 
   // Le schede si costruiscono una volta sola: il filtro le nasconde e le riordina (con Flip).
   $ris.innerHTML = S.map(s => `
     <article class="alloggio" id="${s.id}" data-id="${s.id}">
-      <a class="alloggio__foto" href="${pagina(s)}" tabindex="-1" aria-hidden="true">
+      <a class="alloggio__foto" href="${vai(s)}" tabindex="-1" aria-hidden="true">
         ${fotoWeb(s.foto, s.alt, fotoSizes(s.foto, 'card-filtro'))}
         ${s.foto2 !== s.foto ? fotoWeb(s.foto2, s.alt2, fotoSizes(s.foto2, 'card-filtro')) : ''}
       </a>
-      <button type="button" class="info-i" aria-expanded="false" aria-controls="info-${s.id}" aria-label="In breve: ${s.nome}"><span class="info-i__i" aria-hidden="true">i</span>${ic('chiudi', 'ic info-i__x')}</button>
-      <div class="alloggio__info" id="info-${s.id}" role="region" aria-label="${s.nome} in breve">
-        <h3>${s.nome.replace(/^(Casa mobile|Tenda Lodge) /, "")} in breve</h3>
+      <button type="button" class="info-i" aria-expanded="false" aria-controls="info-${s.id}" aria-label="${t('In breve: {{nome}}').replace('{{nome}}', s.nome)}"><span class="info-i__i" aria-hidden="true">i</span>${ic('chiudi', 'ic info-i__x')}</button>
+      <div class="alloggio__info" id="info-${s.id}" role="region" aria-label="${t('{{nome}} in breve').replace('{{nome}}', s.nome)}">
+        <h3>${t('{{nome}} in breve').replace('{{nome}}', s.breve)}</h3>
         <dl>
-          <div><dt>${ic('persone')}<span class="sr">Ospiti</span></dt><dd>Fino a <b>${s.persone} persone</b>, ${mq(s.mq)} m²</dd></div>
-          <div><dt>${ic('matrimoniale')}<span class="sr">Letti</span></dt><dd>${s.letti}</dd></div>
-          <div><dt>${ic(s.tratti.wcSeparato ? 'separato' : 'doccia')}<span class="sr">Bagno</span></dt><dd>${s.tratti.wcSeparato ? '<b>WC separato</b>: ' : ''}${s.bagno}</dd></div>
-          <div><dt>${ic('clima')}<span class="sr">Clima</span></dt><dd>${s.tratti.clima ? 'Aria condizionata' : 'Senza aria condizionata'}</dd></div>
-          <div><dt>${ic('veranda')}<span class="sr">Esterno</span></dt><dd>${s.veranda}</dd></div>
-          <div><dt>${ic('frigorifero')}<span class="sr">Frigo</span></dt><dd>Frigo ${s.frigo === 'Sì' ? 'incluso' : s.frigo}</dd></div>
-          <div><dt>${ic('biancheria')}<span class="sr">Non incluso</span></dt><dd>Biancheria non inclusa, su richiesta</dd></div>
+          <div><dt>${ic('persone')}<span class="sr">${t('Ospiti')}</span></dt><dd>${t('Fino a <b>{{n}} persone</b>').replace('{{n}}', s.persone)}, ${mq(s.mq)} m²</dd></div>
+          <div><dt>${ic('matrimoniale')}<span class="sr">${t('Letti')}</span></dt><dd>${s.letti}</dd></div>
+          <div><dt>${ic(s.tratti.wcSeparato ? 'separato' : 'doccia')}<span class="sr">${t('Bagno')}</span></dt><dd>${s.tratti.wcSeparato ? '<b>' + t('WC separato') + '</b>: ' : ''}${s.bagno}</dd></div>
+          <div><dt>${ic('clima')}<span class="sr">${t('Clima')}</span></dt><dd>${s.tratti.clima ? t('Aria condizionata') : t('Senza aria condizionata')}</dd></div>
+          <div><dt>${ic('veranda')}<span class="sr">${t('Esterno')}</span></dt><dd>${s.veranda}</dd></div>
+          <div><dt>${ic('frigorifero')}<span class="sr">${t('Frigo')}</span></dt><dd>${s.frigo === t('Sì') ? t('Frigo incluso') : t('Frigo {{tipo}}').replace('{{tipo}}', s.frigo)}</dd></div>
+          <div><dt>${ic('biancheria')}<span class="sr">${t('Non incluso')}</span></dt><dd>${t('Biancheria non inclusa, su richiesta')}</dd></div>
         </dl>
-        <a class="link-freccia" href="${pagina(s)}">Pianta e dettagli ${ic('freccia')}</a>
+        <a class="link-freccia" href="${vai(s)}">${t('Pianta e dettagli')} ${ic('freccia')}</a>
       </div>
-      <span class="alloggio__tipo">${ic(s.tipo === 'casa' ? 'casa-mobile' : 'tenda')}${s.tipo === 'casa' ? 'Casa mobile' : 'Tenda lodge'}</span>
+      <span class="alloggio__tipo">${ic(s.tipo === 'casa' ? 'casa-mobile' : 'tenda')}${s.tipo === 'casa' ? t('Casa mobile') : t('Tenda lodge')}</span>
       <div class="alloggio__corpo">
-        <h2 class="alloggio__nome"><a href="${pagina(s)}">${s.nome}</a></h2>
+        <h2 class="alloggio__nome"><a href="${vai(s)}">${s.nome}</a></h2>
         <p class="alloggio__frase">${s.frase}</p>
         <div class="dati3">
-          <div>${ic('persone')}<strong>${s.persone}</strong><small>persone</small></div>
-          <div>${ic('superficie')}<strong>${mq(s.mq)} m²</strong><small>superficie</small></div>
-          <div>${ic('camera')}<strong>${s.camere}</strong><small>camere</small></div>
+          <div>${ic('persone')}<strong>${s.persone}</strong><small>${tN(s.persone, 'persona', 'persone')}</small></div>
+          <div>${ic('superficie')}<strong>${mq(s.mq)} m²</strong><small>${t('superficie')}</small></div>
+          <div>${ic('camera')}<strong>${s.camere}</strong><small>${tN(s.camere, 'camera', 'camere')}</small></div>
         </div>
-        <ul class="tratti">${tratti(s).map(([i, t, k]) => `<li data-k="${k}">${ic(i)}${t}</li>`).join('')}</ul>
+        <ul class="tratti">${tratti(s).map(([i, nome, k]) => `<li data-k="${k}">${ic(i)}${nome}</li>`).join('')}</ul>
         <div class="alloggio__piede">
-          <a class="link-freccia" href="${pagina(s)}">Scopri ${ic('freccia')}</a>
-          <button type="button" class="btn btn--pieno" data-apri="cassetto-date" data-alloggio="${s.id}">Verifica date</button>
+          <a class="link-freccia" href="${vai(s)}">${t('Scopri')} ${ic('freccia')}</a>
+          <button type="button" class="btn btn--pieno" data-apri="cassetto-date" data-alloggio="${s.id}">${t('Verifica date')}</button>
         </div>
       </div>
     </article>`).join('') + `
     <div class="vuoto" id="vuoto" hidden>
       <img src="${radice}assets/brand/sole-minio.svg" alt="">
-      <h3>Nessun alloggio ha tutto questo</h3>
+      <h3>${t('Nessun alloggio ha tutto questo')}</h3>
       <p id="vuoto-testo"></p>
-      <button type="button" class="btn btn--scuro" data-azzera>Azzera i filtri</button>
+      <button type="button" class="btn btn--scuro" data-azzera>${t('Azzera i filtri')}</button>
     </div>`;
   const schede = new Map([...$ris.querySelectorAll('.alloggio')].map(el => [el.dataset.id, el]));
 
@@ -117,10 +119,10 @@
     }).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
     if (prove.length) {
       const d = DOTAZIONI.find(x => x.id === prove[0][0]);
-      return `Togliendo «${d.nome}» ne trovi ${prove[0][1]}.`;
+      return t('Togliendo «{{nome}}» ne trovi {{n}}.').replace('{{nome}}', d.nome).replace('{{n}}', prove[0][1]);
     }
-    if (st.tipo !== 'tutte') return 'Prova a cercare tra tutte le tipologie.';
-    return 'Per gruppi più grandi puoi prenotare più alloggi insieme, o chiederci un preventivo.';
+    if (st.tipo !== 'tutte') return t('Prova a cercare tra tutte le tipologie.');
+    return t('Per gruppi più grandi puoi prenotare più alloggi insieme, o chiederci un preventivo.');
   };
 
   const segmento = (gruppo, attr, val) => {
@@ -144,8 +146,12 @@
     const attivi = st.serve.size + (st.ospiti !== 2) + (st.tipo !== 'tutte');
     document.querySelectorAll('.filtro__azzera[data-azzera]').forEach(b => b.hidden = !attivi);
     $nf.textContent = st.serve.size + (st.ospiti !== 2) ? `(${st.serve.size + (st.ospiti !== 2)})` : '';
-    $conta.innerHTML = n === S.length ? `Tutti gli <span>${n}</span> alloggi` : `<span>${n}</span> ${n === 1 ? 'alloggio adatto' : 'alloggi adatti'} su ${S.length}`;
-    $vedi.textContent = n ? `Vedi ${n} ${n === 1 ? 'alloggio' : 'alloggi'}` : 'Nessun risultato';
+    $conta.innerHTML = n === S.length
+      ? t('Tutti gli <span>{{n}}</span> alloggi').replace('{{n}}', n)
+      : (n === 1
+        ? t('<span>1</span> alloggio adatto su {{tot}}').replace('{{tot}}', S.length)
+        : t('<span>{{n}}</span> alloggi adatti su {{tot}}').replace('{{n}}', n).replace('{{tot}}', S.length));
+    $vedi.textContent = n ? tN(n, 'Vedi 1 alloggio', 'Vedi {{n}} alloggi') : t('Nessun risultato');
 
     // schede: Flip registra le posizioni, poi si riordina e si anima il passaggio
     const stato = anima && !FERMO && window.Flip ? Flip.getState([...schede.values()]) : null;
@@ -160,15 +166,15 @@
       onComplete: () => window.ScrollTrigger?.refresh() });
 
     // confronto in tabella
-    const si = v => v ? `<span class="si">${ic('spunta')}<span class="sr">Sì</span></span>` : '<span class="no-v">—</span>';
+    const si = v => v ? `<span class="si">${ic('spunta')}<span class="sr">${t('Sì')}</span></span>` : '<span class="no-v">—</span>';
     $conf.innerHTML = n ? `<table class="confronto">
-      <caption class="sr">Confronto tra gli alloggi</caption>
-      <thead><tr><th scope="col">Alloggio</th><th scope="col">Persone</th><th scope="col">m²</th><th scope="col">Camere</th><th scope="col">Letti</th><th scope="col">Aria cond.</th><th scope="col">WC separato</th><th scope="col">Esterno</th><th scope="col">Frigorifero</th><th scope="col"></th></tr></thead>
+      <caption class="sr">${t('Confronto tra gli alloggi')}</caption>
+      <thead><tr><th scope="col">${t('Alloggio')}</th><th scope="col">${t('Persone')}</th><th scope="col">m²</th><th scope="col">${t('Camere')}</th><th scope="col">${t('Letti')}</th><th scope="col">${t('Aria cond.')}</th><th scope="col">${t('WC separato')}</th><th scope="col">${t('Esterno')}</th><th scope="col">${t('Frigorifero')}</th><th scope="col"></th></tr></thead>
       <tbody>${lista.map(s => `<tr>
-        <th scope="row"><span class="confronto__alloggio">${fotoWeb(s.foto, s.alt, fotoSizes(s.foto, 'miniatura'))}<a href="${pagina(s)}">${s.nome}</a></span></th>
+        <th scope="row"><span class="confronto__alloggio">${fotoWeb(s.foto, s.alt, fotoSizes(s.foto, 'miniatura'))}<a href="${vai(s)}">${s.nome}</a></span></th>
         <td><strong>${s.persone}</strong></td><td>${mq(s.mq)}</td><td>${s.camere}</td><td>${s.letti}</td>
         <td>${si(s.tratti.clima)}</td><td>${si(s.tratti.wcSeparato)}</td><td>${s.veranda}</td><td>${s.frigo}</td>
-        <td><a class="link-freccia" href="${pagina(s)}">Scopri</a></td></tr>`).join('')}</tbody></table>` : '';
+        <td><a class="link-freccia" href="${vai(s)}">${t('Scopri')}</a></td></tr>`).join('')}</tbody></table>` : '';
     $ris.hidden = st.vista !== 'schede';
     $conf.hidden = st.vista !== 'confronto';
 
@@ -186,9 +192,9 @@
     const b = e.target.closest('[data-alloggio]'); if (!b) return;
     const s = S.find(x => x.id === b.dataset.alloggio), f = document.getElementById('form-date');
     f.dataset.prenota = s.id;
-    f.setAttribute('aria-label', `Verifica disponibilità: ${s.nome}`);
+    f.setAttribute('aria-label', t('Verifica disponibilità: {{nome}}').replace('{{nome}}', s.nome));
     document.getElementById('date-nome').textContent = s.nome;
-    document.getElementById('date-posti').textContent = `Fino a ${s.persone} persone`;
+    document.getElementById('date-posti').textContent = t('Fino a {{n}} persone').replace('{{n}}', s.persone);
     if (f.stato) { f.stato.adulti = Math.min(st.ospiti, s.persone); f.stato.bambini = 0; f.disegna(); }
     f.querySelector('[data-errore]').textContent = '';
   });

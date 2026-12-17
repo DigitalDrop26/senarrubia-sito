@@ -134,6 +134,7 @@ pagina = '''<!doctype html>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/catalogo.js"></script>
 <script src="js/dati.js"></script>
 <script src="js/sito.js"></script>
 <script>

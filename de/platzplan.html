@@ -57,6 +57,8 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../js/catalogo.js"></script>
+<script src="../js/catalogo-de.js"></script>
 <script src="../js/dati.js"></script>
 <script src="../js/foto-web.js"></script>
 <script src="../js/foto-tag.js"></script>
@@ -67,8 +69,8 @@
   const radice = document.documentElement.getAttribute('data-radice') || '';
   const bott = ([id, nome, icona]) => `<button type="button" data-cerca="${id}" aria-pressed="false"><img src="${radice}assets/icone/${icona}.svg" alt="">${nome}</button>`;
   const $f = document.getElementById('filtri');
-  $f.innerHTML = Object.entries(M.gruppi).map(([g, t]) =>
-    `<div class="filtri-mappa__riga"><h3>${t}</h3><div class="legenda-f">${M.servizi.filter(s => s[3] === g).map(bott).join('')}</div></div>`).join('');
+  $f.innerHTML = Object.entries(M.gruppi).map(([g, titolo]) =>
+    `<div class="filtri-mappa__riga"><h3>${titolo}</h3><div class="legenda-f">${M.servizi.filter(s => s[3] === g).map(bott).join('')}</div></div>`).join('');
 
   const $z = document.getElementById('zone');
   $z.innerHTML = ZONE.map(z => `

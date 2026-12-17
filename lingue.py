@@ -5,17 +5,22 @@ Uso:
   python3 lingue.py costruisci
   python3 lingue.py costruisci --prova
 
-estrai legge le pagine elencate in lingue/config.json e aggiorna lingue/en.json
-e lingue/de.json. La chiave è il testo italiano, il valore la traduzione.
-I testi già tradotti restano. Quelli nuovi entrano vuoti. Quelli che non
-compaiono più nelle pagine restano nel file e vengono solo segnalati.
+estrai legge le pagine elencate in lingue/config.json e le frasi t() degli
+script, e aggiorna lingue/en.json e lingue/de.json. La chiave è il testo
+italiano, il valore la traduzione. I testi già tradotti restano. Quelli nuovi
+entrano vuoti. Quelli che non compaiono più restano nel file e vengono solo
+segnalati. Dalle frasi degli script scrive anche js/catalogo-en.js e
+js/catalogo-de.js, senza i testi che stanno già nell’HTML.
 Prima di leggere, rilancia i generatori: se l’unica differenza è il blocco
 LINGUE o data-radice, ripristina le pagine. L’ordine di lavoro è sempre
 generatori, poi costruisci.
 
 costruisci scrive en/ e de/ a partire dalle pagine italiane, aggiunge il blocco
 LINGUE e data-radice anche in italiano, e scrive sitemap.xml.
-Con --prova le traduzioni mancanti restano in italiano tra ⟦IT: …⟧.
+Sulle pagine inglesi e tedesche aggiunge lo script della lingua, subito dopo
+js/catalogo.js. Con --prova le traduzioni mancanti nell’HTML restano in
+italiano tra ⟦IT: …⟧. Negli script, se la traduzione manca, t() restituisce
+la frase italiana.
 
 In una frase restano solo i tag di formattazione: em, strong, b, i, u, small,
 br, a. Span, svg, img e ogni altro elemento sono un confine: il testo prima e
@@ -815,8 +820,16 @@ def riscrivi_url(nodo, lingua, indice, config, cambi):
             riscrivi_url(figlio, lingua, indice, config, cambi)
 
 
+def catalogo_lingua(nodo):
+    """Lo script della lingua lo aggiunge costruisci solo su en/ e de/."""
+    if isinstance(nodo, str) or nodo.tag != 'script':
+        return False
+    src = nodo.attrs.get('src', '')
+    return src.endswith('catalogo-en.js') or src.endswith('catalogo-de.js')
+
+
 def figli_elementi(nodo):
-    return [f for f in nodo.figli if not isinstance(f, str)]
+    return [f for f in nodo.figli if not isinstance(f, str) and not catalogo_lingua(f)]
 
 
 def confronta(a, b, dove, errori):
@@ -853,6 +866,8 @@ def prima_differenza(attesi, ottenuti):
 
 def costruisci(prova):
     config = json.loads(CONFIG.read_text(encoding='utf-8'))
+    controlla_tabella(config)
+    scrivi_cataloghi(frasi_script())
     cataloghi = {lingua: carica(QUI / 'lingue' / f'{lingua}.json') for lingua in ('en', 'de')}
     indice = indice_pagine(config)
     mancanti = []
@@ -885,6 +900,8 @@ def costruisci(prova):
                 riscrivi_url(parser.radice, lingua, indice, config, cambi)
             testo = applica_cambi(base, cambi)
             testo = metti_blocco(testo, blocco_lingue(config, voce, lingua))
+            if sottocartella:
+                testo = aggiungi_catalogo(testo, lingua, voce['file'])
             if lingua == 'it':
                 destinazione = QUI / voce['file']
             else:
@@ -945,8 +962,173 @@ def costruisci(prova):
         sys.exit(1)
 
 
+def leggi_stringa(testo, i, fine):
+    """i è sulla virgoletta di apertura. Ritorna (valore, indice dopo la chiusura)."""
+    q = testo[i]
+    i += 1
+    pezzi = []
+    speciali = {'n': '\n', 'r': '\r', 't': '\t', '\\': '\\', "'": "'", '"': '"'}
+    while i < fine:
+        c = testo[i]
+        if c == '\\' and i + 1 < fine:
+            pezzi.append(speciali.get(testo[i + 1], testo[i + 1]))
+            i += 2
+            continue
+        if c == q:
+            return ''.join(pezzi), i + 1
+        pezzi.append(c)
+        i += 1
+    return ''.join(pezzi), i
+
+
+def argomenti_chiamata(testo, i, fine, frasi):
+    """i è subito dopo la parentesi aperta. Raccoglie gli argomenti, le stringhe come str."""
+    args = []
+    while i < fine:
+        while i < fine and testo[i] in ' \t\r\n':
+            i += 1
+        if i >= fine or testo[i] == ')':
+            return args, min(i + 1, fine)
+        if testo[i] in ('"', "'"):
+            frase, i = leggi_stringa(testo, i, fine)
+            args.append(frase)
+        else:
+            depth = 0
+            while i < fine:
+                c = testo[i]
+                if c in ('"', "'"):
+                    _, i = leggi_stringa(testo, i, fine)
+                    continue
+                if c == '`':
+                    i = salta_template(testo, i + 1, fine, frasi)
+                    continue
+                if c == '(':
+                    depth += 1
+                elif c == ')':
+                    if depth == 0:
+                        return args, i + 1
+                    depth -= 1
+                elif c == ',' and depth == 0:
+                    i += 1
+                    break
+                else:
+                    i += 1
+            args.append(None)
+            continue
+        while i < fine and testo[i] in ' \t\r\n':
+            i += 1
+        if i < fine and testo[i] == ',':
+            i += 1
+            continue
+        if i < fine and testo[i] == ')':
+            return args, i + 1
+        return args, i
+    return args, i
+
+
+def salta_template(testo, i, fine, frasi):
+    while i < fine:
+        c = testo[i]
+        if c == '\\':
+            i += 2
+            continue
+        if c == '`':
+            return i + 1
+        if c == '$' and i + 1 < fine and testo[i + 1] == '{':
+            i = scansiona(testo, i + 2, fine, '}', frasi)
+            continue
+        i += 1
+    return i
+
+
+def scansiona(testo, i, fine, chiudi, frasi):
+    while i < fine:
+        if chiudi and testo[i] == chiudi:
+            return i + 1
+        c = testo[i]
+        if c == '/' and i + 1 < fine and testo[i + 1] == '/':
+            nl = testo.find('\n', i)
+            i = fine if nl < 0 or nl >= fine else nl + 1
+            continue
+        if c == '/' and i + 1 < fine and testo[i + 1] == '*':
+            j = testo.find('*/', i + 2)
+            i = fine if j < 0 or j >= fine else j + 2
+            continue
+        if c in ('"', "'"):
+            _, i = leggi_stringa(testo, i, fine)
+            continue
+        if c == '`':
+            i = salta_template(testo, i + 1, fine, frasi)
+            continue
+        nome = 'tN' if testo.startswith('tN(', i) else 't' if testo.startswith('t(', i) else ''
+        if nome and not (i and (testo[i - 1].isalnum() or testo[i - 1] in '_$.')):
+            args, i = argomenti_chiamata(testo, i + len(nome) + 1, fine, frasi)
+            if frasi is not None:
+                if nome == 't' and args and isinstance(args[0], str):
+                    frasi.append(args[0])
+                elif nome == 'tN':
+                    frasi.extend(a for a in args if isinstance(a, str))
+            continue
+        i += 1
+    return i
+
+
+def frasi_script():
+    """Le frasi passate a t() e tN() negli script e nelle pagine italiane."""
+    salta = {'catalogo-en.js', 'catalogo-de.js', 'foto-web.js'}
+    percorsi = [p for p in sorted((QUI / 'js').glob('*.js')) if p.name not in salta]
+    percorsi += sorted(QUI.glob('*.html'))
+    ordine, visti = [], set()
+    for percorso in percorsi:
+        frasi = []
+        testo = percorso.read_text(encoding='utf-8')
+        scansiona(testo, 0, len(testo), None, frasi)
+        for frase in frasi:
+            if not ha_parola(frase) or frase in visti:
+                continue
+            visti.add(frase)
+            ordine.append(frase)
+    return ordine
+
+
+def controlla_tabella(config):
+    testo = (QUI / 'js' / 'catalogo.js').read_text(encoding='utf-8')
+    for id_, voce in config['pagine'].items():
+        if f"'{id_}':" not in testo:
+            raise SystemExit(f'js/catalogo.js non elenca la pagina {id_}')
+        for lingua in ('it', 'en', 'de'):
+            if f"'{voce[lingua]}'" not in testo:
+                raise SystemExit(f'js/catalogo.js non ha l’indirizzo {voce[lingua]} ({id_})')
+
+
+def scrivi_cataloghi(chiavi):
+    for lingua in ('en', 'de'):
+        catalogo = carica(QUI / 'lingue' / f'{lingua}.json')
+        corpo = {k: catalogo.get(k, '') for k in sorted(chiavi)}
+        testo = (
+            '/* Generato da lingue.py. Non modificare a mano:\n'
+            f'   le traduzioni si scrivono in lingue/{lingua}.json. */\n'
+            'window.CATALOGO = window.CATALOGO || {};\n'
+            f'window.CATALOGO.{lingua} = '
+            + json.dumps(corpo, ensure_ascii=False, indent=2)
+            + ';\n'
+        )
+        (QUI / 'js' / f'catalogo-{lingua}.js').write_text(testo, encoding='utf-8')
+
+
+def aggiungi_catalogo(testo, lingua, nome):
+    tag = '<script src="../js/catalogo.js"></script>'
+    extra = f'<script src="../js/catalogo-{lingua}.js"></script>'
+    if tag not in testo:
+        raise SystemExit(f'{nome}: manca il tag di js/catalogo.js')
+    if extra in testo:
+        return testo
+    return testo.replace(tag, tag + '\n' + extra, 1)
+
+
 def estrai():
     controllo_generatori()
+    controlla_tabella(json.loads(CONFIG.read_text(encoding='utf-8')))
     per_pagina = {}
     ordine = []
     visti = set()
@@ -971,6 +1153,11 @@ def estrai():
                 ordine.append(testo)
         per_pagina[file] = unici
 
+    script = frasi_script()
+    for testo in script:
+        if testo not in visti:
+            visti.add(testo)
+            ordine.append(testo)
     presenti = set(ordine)
     assenti = []
     for lingua in ('en', 'de'):
@@ -978,11 +1165,12 @@ def estrai():
         nuovo, mancanti = unisci(carica(percorso), ordine, presenti)
         scrivi(percorso, nuovo)
         assenti = mancanti
+    scrivi_cataloghi(script)
 
     print('Testi per pagina')
     for file, testi in per_pagina.items():
         print(f'  {file:<36} {len(testi):4}')
-    ripetuti = [(t, sorted(dove[t])) for t in ordine if len(dove[t]) > 1]
+    ripetuti = [(t, sorted(dove[t])) for t in ordine if t in dove and len(dove[t]) > 1]
     print(f'\nRipetuti: {len(ripetuti)} (si traducono una volta sola)')
     for testo, ids in ripetuti:
         breve = testo.replace('\n', ' ')
@@ -992,12 +1180,13 @@ def estrai():
     parole = sum(conta_parole(t) for t in ordine)
     print(f'\nParole da tradurre: {parole}')
     print(f'Testi nel catalogo: {len(ordine)}')
+    print(f'Testi negli script: {len(script)}')
     if assenti:
-        print(f'\nNon più nelle pagine: {len(assenti)}')
+        print(f'\nNon più usati: {len(assenti)}')
         for testo in assenti:
             print(f'  {testo}')
     else:
-        print('Non più nelle pagine: 0')
+        print('Non più usati: 0')
 
 
 def main():

@@ -155,6 +155,8 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../js/catalogo.js"></script>
+<script src="../js/catalogo-en.js"></script>
 <script src="../js/dati.js"></script>
 <script src="../js/foto-web.js"></script>
 <script src="../js/foto-tag.js"></script>
@@ -171,14 +173,14 @@
   $t.innerHTML = PIAZZOLE.map(p => `
     <article class="taglia appare" data-taglia="${p.id}">
       <span class="taglia__sigla" aria-hidden="true">${p.sigla}</span>
-      <div><h3>Piazzola ${p.nome}</h3><p>${p.per}</p></div>
+      <div><h3>${t('Piazzola {{nome}}').replace('{{nome}}', p.nome)}</h3><p>${p.per}</p></div>
       <div class="taglia__ingombro" aria-hidden="true"><img src="${radice}assets/icone/${p.id === 's' ? 'tenda' : 'camper-roulotte'}.svg" alt="" style="height:${scala[p.id]}%"></div>
       <ul>
-        <li><span>Misure</span><strong>${p.misure}</strong></li>
-        <li><span>Corrente</span><strong>6 A</strong></li>
-        <li><span>Fondo</span><strong>Sabbia, ombreggiata</strong></li>
+        <li><span>${t('Misure')}</span><strong>${p.misure}</strong></li>
+        <li><span>${t('Corrente')}</span><strong>6 A</strong></li>
+        <li><span>${t('Fondo')}</span><strong>${t('Sabbia, ombreggiata')}</strong></li>
       </ul>
-      <div class="zone-pill" aria-label="Zone">${p.zone.map(pill).join('')}</div>
+      <div class="zone-pill" aria-label="${t('Zone')}">${p.zone.map(pill).join('')}</div>
     </article>`).join('');
 
   const mezzi = document.getElementById('mezzi');
@@ -209,14 +211,14 @@
     $info.innerHTML = `
       <h3><i style="background:var(--zona-${n})"></i>${z.nome}</h3>
       <p>${z.dove}</p>
-      <p><strong>${z.ospita}.</strong> Piazzole ${taglie}.</p>
+      <p><strong>${z.ospita}.</strong> ${t('Piazzole {{sigle}}.').replace('{{sigle}}', taglie)}</p>
       <div class="metri">
-        <div><img src="${radice}assets/icone/spiaggia-cani.svg" alt=""><small>Spiaggia</small><strong>${z.distanze.spiaggia} m</strong></div>
-        <div><img src="${radice}assets/icone/piscina.svg" alt=""><small>Piscina</small><strong>${z.distanze.piscina} m</strong></div>
-        <div><img src="${radice}assets/icone/docce-servizi.svg" alt=""><small>Servizi</small><strong>${z.distanze.servizi} m</strong></div>
+        <div><img src="${radice}assets/icone/spiaggia-cani.svg" alt=""><small>${t('Spiaggia')}</small><strong>${z.distanze.spiaggia} m</strong></div>
+        <div><img src="${radice}assets/icone/piscina.svg" alt=""><small>${t('Piscina')}</small><strong>${z.distanze.piscina} m</strong></div>
+        <div><img src="${radice}assets/icone/docce-servizi.svg" alt=""><small>${t('Servizi')}</small><strong>${z.distanze.servizi} m</strong></div>
       </div>
       <ul class="vicino">${z.vicino.map(v => `<li>${v}</li>`).join('')}</ul>
-      <a class="link-freccia" href="mappa">Tutti i servizi sulla mappa ${ic('freccia')}</a>`;
+      <a class="link-freccia" href="${pagina('mappa')}">${t('Tutti i servizi sulla mappa')} ${ic('freccia')}</a>`;
     if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) gsap.fromTo($info.children, { opacity: 0, y: 12 }, { opacity: 1, y: 0, stagger: .04, duration: .45, ease: 'power3.out', overwrite: true, clearProps: 'opacity,transform' });
   };
   const mappa = montaMappa(document.getElementById('mappa'), { quandoZona: mostra, zona: 300, aree: MAPPA.piazzole, sizes: '(max-width: 760px) 230vw, (max-width: 960px) 100vw, 760px' });

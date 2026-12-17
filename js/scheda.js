@@ -9,13 +9,13 @@
   if (altre && window.ALLOGGI) {
     const id = altre.dataset.alloggio, ospiti = +altre.dataset.ospiti || 0;
     altre.innerHTML = ALLOGGI.filter(s => s.id !== id && s.persone >= ospiti).slice(0, 3).map(s => `
-      <a class="card-s appare" href="${s.pagina || 'alloggi#' + s.id}">
+      <a class="card-s appare" href="${s.pagina ? pagina(s.pagina) : pagina('alloggi') + '#' + s.id}">
         ${fotoWeb(s.foto, s.alt, fotoSizes(s.foto, 'card-altre'))}
         <span class="card-s__vai" aria-hidden="true">${ic('freccia')}</span>
         <span class="card-s__corpo">
-          <span class="card-s__tipo">${s.tipo === 'casa' ? 'Casa mobile' : 'Tenda lodge'}</span>
-          <h3 class="card-s__nome">${s.nome.replace(/^(Casa mobile|Tenda Lodge) /, '')}</h3>
-          <span class="card-s__dati"><span>${ic('persone')}${s.persone}</span><span>${ic('superficie')}${String(s.mq).replace('.', ',')} m²</span><span>${ic('camera')}${s.camere}</span></span>
+          <span class="card-s__tipo">${s.tipo === 'casa' ? t('Casa mobile') : t('Tenda lodge')}</span>
+          <h3 class="card-s__nome">${s.breve}</h3>
+          <span class="card-s__dati"><span>${ic('persone')}${s.persone}</span><span>${ic('superficie')}${FORMATO.misura(s.mq)} m²</span><span>${ic('camera')}${s.camere}</span></span>
         </span>
       </a>`).join('');
   }

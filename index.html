@@ -303,6 +303,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/catalogo.js"></script>
 <script src="js/dati.js"></script>
 <script src="js/foto-web.js"></script>
 <script src="js/foto-tag.js"></script>
@@ -310,32 +311,32 @@
   // Card degli alloggi per il binario orizzontale
   const radice = document.documentElement.getAttribute('data-radice') || '';
   document.getElementById('binario').innerHTML = ALLOGGI.map(s => `
-    <a class="card-s" href="${s.pagina || 'alloggi#' + s.id}">
+    <a class="card-s" href="${s.pagina ? pagina(s.pagina) : pagina('alloggi') + '#' + s.id}">
       ${fotoWeb(s.foto, s.alt, fotoSizes(s.foto, 'card'))}
       <span class="card-s__vai" aria-hidden="true"><svg class="ic"><use href="${radice}assets/icone/sistemazione.svg#freccia"/></svg></span>
       <span class="card-s__corpo">
-        <span class="card-s__tipo">${s.tipo === 'casa' ? 'Casa mobile' : 'Tenda lodge'}</span>
-        <h3 class="card-s__nome">${s.nome.replace(/^(Casa mobile|Tenda Lodge) /, '')}</h3>
+        <span class="card-s__tipo">${s.tipo === 'casa' ? t('Casa mobile') : t('Tenda lodge')}</span>
+        <h3 class="card-s__nome">${s.breve}</h3>
         <span class="card-s__dati">
-          <span><svg class="ic"><use href="${radice}assets/icone/sistemazione.svg#persone"/></svg>${s.persone} persone</span>
-          <span><svg class="ic"><use href="${radice}assets/icone/sistemazione.svg#superficie"/></svg>${String(s.mq).replace('.', ',')} m²</span>
-          <span><svg class="ic"><use href="${radice}assets/icone/sistemazione.svg#camera"/></svg>${s.camere} camere</span>
+          <span><svg class="ic"><use href="${radice}assets/icone/sistemazione.svg#persone"/></svg>${tN(s.persone, '1 persona', '{{n}} persone')}</span>
+          <span><svg class="ic"><use href="${radice}assets/icone/sistemazione.svg#superficie"/></svg>${FORMATO.misura(s.mq)} m²</span>
+          <span><svg class="ic"><use href="${radice}assets/icone/sistemazione.svg#camera"/></svg>${tN(s.camere, '1 camera', '{{n}} camere')}</span>
         </span>
       </span>
     </a>`).join('') + `
-    <a class="card-s card-s--fine" href="alloggi">
+    <a class="card-s card-s--fine" href="${pagina('alloggi')}">
       <span class="se-archi se-archi--ad" aria-hidden="true"></span>
-      <span><strong>Quale fa per te?</strong><span class="btn btn--bianco">Usa il filtro <svg class="ic"><use href="${radice}assets/icone/sistemazione.svg#freccia"/></svg></span></span>
+      <span><strong>${t('Quale fa per te?')}</strong><span class="btn btn--bianco">${t('Usa il filtro')} <svg class="ic"><use href="${radice}assets/icone/sistemazione.svg#freccia"/></svg></span></span>
     </a>`;
 
   // Piazzole S M L: stesse card della pagina piazzole, in versione breve
   const scalaP = { s: 56, m: 76, l: 100 };
   document.getElementById('taglie-home').innerHTML = PIAZZOLE.map(p => `
-    <a class="taglia appare" href="piazzole">
+    <a class="taglia appare" href="${pagina('piazzole')}">
       <span class="taglia__sigla" aria-hidden="true">${p.sigla}</span>
-      <div><h3>Piazzola ${p.nome}</h3><p>${p.per}</p></div>
+      <div><h3>${t('Piazzola {{nome}}').replace('{{nome}}', p.nome)}</h3><p>${p.per}</p></div>
       <div class="taglia__ingombro" aria-hidden="true"><img src="${radice}assets/icone/${p.id === 's' ? 'tenda' : 'camper-roulotte'}.svg" alt="" style="height:${scalaP[p.id]}%"></div>
-      <span class="link-freccia">Misure e zone <svg class="ic"><use href="${radice}assets/icone/sistemazione.svg#freccia"/></svg></span>
+      <span class="link-freccia">${t('Misure e zone')} <svg class="ic"><use href="${radice}assets/icone/sistemazione.svg#freccia"/></svg></span>
     </a>`).join('');
 </script>
 <script src="js/sito.js"></script>

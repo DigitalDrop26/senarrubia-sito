@@ -54,6 +54,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/catalogo.js"></script>
 <script src="js/dati.js"></script>
 <script>
 (function () {
@@ -61,19 +62,20 @@
   // la barra va da inizio maggio a fine ottobre
   const giorno = md => { const [m, d] = md.split('-').map(Number); return (Date.UTC(2027, m - 1, d) - Date.UTC(2027, 4, 1)) / 864e5; };
   const tot = giorno('10-31');
-  const it = md => { const [m, d] = md.split('-').map(Number); return new Date(2027, m - 1, d).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }); };
+  const it = md => { const [m, d] = md.split('-').map(Number); return FORMATO.dataCorta(new Date(2027, m - 1, d)); };
+  const periodo = ([a, b]) => t('dal {{a}} al {{b}}').replace('{{a}}', it(a)).replace('{{b}}', it(b));
   const ic = n => `<svg class="ic" aria-hidden="true"><use href="${radice}assets/icone/sistemazione.svg#${n}"/></svg>`;
   document.getElementById('offerte').innerHTML = OFFERTE.map((o, k) => `
     <article class="offerta appare${k === 0 ? ' offerta--evid' : ''}">
       <div class="offerta__grande">${o.grande}</div>
       <div><h3>${o.titolo}</h3><p style="margin-top:6px">${o.testo}</p></div>
-      <div class="barra-st" aria-label="Periodo: ${o.periodi.map(([a, b]) => `dal ${it(a)} al ${it(b)}`).join(' e ')}">
+      <div class="barra-st" aria-label="${t('Periodo: {{quando}}').replace('{{quando}}', o.periodi.length === 2 ? t('dal {{a}} al {{b}} e dal {{c}} al {{d}}').replace('{{a}}', it(o.periodi[0][0])).replace('{{b}}', it(o.periodi[0][1])).replace('{{c}}', it(o.periodi[1][0])).replace('{{d}}', it(o.periodi[1][1])) : periodo(o.periodi[0]))}">
         <div class="barra-st__linea">${o.periodi.map(([a, b]) => `<span class="barra-st__tratto" style="left:${giorno(a) / tot * 100}%;width:${(giorno(b) - giorno(a)) / tot * 100}%"></span>`).join('')}</div>
-        <div class="barra-st__mesi" aria-hidden="true"><span>Mag</span><span>Giu</span><span>Lug</span><span>Ago</span><span>Set</span><span>Ott</span></div>
+        <div class="barra-st__mesi" aria-hidden="true">${[4, 5, 6, 7, 8, 9].map(m => `<span>${FORMATO.meseCorto(m)}</span>`).join('')}</div>
         <div class="barra-st__date">${o.periodi.map(([a, b]) => `${it(a)} – ${it(b)}`).join(' · ')}</div>
       </div>
-      <div class="offerta__etichette"><span${o.rimborsabile ? '' : ' class="is-no"'}>${o.rimborsabile ? 'Standard' : 'Non rimborsabile'}</span><span>${o.sotto}</span>${o.entro ? `<span>Prenota entro il ${o.entro}</span>` : ''}</div>
-      <div class="offerta__piede"><a class="btn ${k === 0 ? 'btn--bianco' : 'btn--pieno'}" href="${MOTORE.link()}" target="_blank" rel="noopener">Prenota con l’offerta ${ic('freccia')}</a></div>
+      <div class="offerta__etichette"><span${o.rimborsabile ? '' : ' class="is-no"'}>${o.rimborsabile ? t('Standard') : t('Non rimborsabile')}</span><span>${o.sotto}</span>${o.entro ? `<span>${t('Prenota entro il {{data}}').replace('{{data}}', o.entro)}</span>` : ''}</div>
+      <div class="offerta__piede"><a class="btn ${k === 0 ? 'btn--bianco' : 'btn--pieno'}" href="${MOTORE.link()}" target="_blank" rel="noopener">${t('Prenota con l’offerta')} ${ic('freccia')}</a></div>
     </article>`).join('');
   if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches)
     addEventListener('load', () => gsap.utils.toArray('.barra-st__tratto').forEach(t => gsap.from(t, { scaleX: 0, transformOrigin: 'left', duration: 1.1, ease: 'power3.inOut', scrollTrigger: { trigger: t, start: 'top 85%' } })));

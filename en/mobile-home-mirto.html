@@ -286,6 +286,8 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../js/catalogo.js"></script>
+<script src="../js/catalogo-en.js"></script>
 <script src="../js/dati.js"></script>
 <script src="../js/foto-web.js"></script>
 <script src="../js/foto-tag.js"></script>
@@ -294,13 +296,13 @@
   const ic2 = n => `<svg class="ic" aria-hidden="true"><use href="${radice}assets/icone/sistemazione.svg#${n}"/></svg>`;
   // Altri alloggi per almeno 5 persone
   document.getElementById('altre').innerHTML = ALLOGGI.filter(s => s.id !== 'mirto' && s.persone >= 5).slice(0, 3).map(s => `
-    <a class="card-s appare" href="${s.pagina || 'alloggi#' + s.id}">
+    <a class="card-s appare" href="${s.pagina ? pagina(s.pagina) : pagina('alloggi') + '#' + s.id}">
       ${fotoWeb(s.foto, '', fotoSizes(s.foto, 'card-altre'))}
       <span class="card-s__vai" aria-hidden="true">${ic2('freccia')}</span>
       <span class="card-s__corpo">
-        <span class="card-s__tipo">${s.tipo === 'casa' ? 'Casa mobile' : 'Tenda lodge'}</span>
-        <h3 class="card-s__nome">${s.nome.replace(/^(Casa mobile|Tenda Lodge) /, '')}</h3>
-        <span class="card-s__dati"><span>${ic2('persone')}${s.persone}</span><span>${ic2('superficie')}${String(s.mq).replace('.', ',')} m²</span><span>${ic2('camera')}${s.camere}</span></span>
+        <span class="card-s__tipo">${s.tipo === 'casa' ? t('Casa mobile') : t('Tenda lodge')}</span>
+        <h3 class="card-s__nome">${s.breve}</h3>
+        <span class="card-s__dati"><span>${ic2('persone')}${s.persone}</span><span>${ic2('superficie')}${FORMATO.misura(s.mq)} m²</span><span>${ic2('camera')}${s.camere}</span></span>
       </span>
     </a>`).join('');
 
