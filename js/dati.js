@@ -13,7 +13,7 @@ window.ALLOGGI = [
     frase: 'Soggiorno con divano letto, due camere e WC in un ambiente separato dal bagno.',
     tratti: { clima: true, wcSeparato: true, verandaCoperta: false, castello: false, divanoLetto: true, freezer: false },
     veranda: 'In legno, parzialmente coperta',
-    frigo: '204 l con ghiacciaia',
+    frigo: 'grande con freezer altezza 140 cm',
   },
   {
     // Giglio (4/12/2026, testo del cliente): due case non identiche vendute come una tipologia. Manca l'ID sul motore.
@@ -25,7 +25,7 @@ window.ALLOGGI = [
     frase: 'Camera matrimoniale, cameretta con due letti singoli e veranda in parte coperta.',
     tratti: { clima: true, wcSeparato: false, verandaCoperta: false, castello: false, divanoLetto: false, freezer: false },
     veranda: 'Semicoperta',
-    frigo: 'Grande',
+    frigo: 'grande con freezer altezza 140 cm',
   },
   {
     id: 'sunset-comfort', motore: 50, bagno: 'Bagno privato con WC, doccia e lavabo', nome: 'Casa mobile Sunset Comfort', tipo: 'casa', pagina: 'casa-mobile-sunset-comfort.html',
@@ -36,7 +36,7 @@ window.ALLOGGI = [
     frase: 'Camera matrimoniale e cameretta con due letti singoli e un letto a soppalco.',
     tratti: { clima: true, wcSeparato: false, verandaCoperta: true, castello: false, divanoLetto: false, freezer: false },
     veranda: 'Coperta',
-    frigo: '93 l',
+    frigo: 'medio con ghiacciaia altezza 80 cm',
   },
   {
     id: 'sunset-comfort-plus', motore: 56, bagno: 'Bagno privato con WC, doccia e lavabo', nome: 'Casa mobile Sunset Comfort Plus', tipo: 'casa', pagina: 'casa-mobile-sunset-comfort-plus.html',
@@ -47,7 +47,7 @@ window.ALLOGGI = [
     frase: 'Tre camere e una veranda coperta di 18 m².',
     tratti: { clima: true, wcSeparato: false, verandaCoperta: true, castello: true, divanoLetto: false, freezer: false },
     veranda: 'Coperta, 18 m²',
-    frigo: 'Sì',
+    frigo: 'grande con freezer altezza 140 cm',
   },
   {
     id: 'fenicottero', motore: 91, bagno: 'Bagno diviso in due: doccia e lavabo da una parte, WC dall’altra', nome: 'Casa mobile Fenicottero', tipo: 'casa', pagina: 'casa-mobile-fenicottero.html',
@@ -58,18 +58,20 @@ window.ALLOGGI = [
     frase: 'Zona giorno di 15 m², tre camere e bagno diviso in due ambienti.',
     tratti: { clima: true, wcSeparato: true, verandaCoperta: true, castello: false, divanoLetto: false, freezer: true },
     veranda: 'In legno, coperta',
-    frigo: '160 l + freezer 30 l',
+    frigo: 'grande con freezer altezza 140 cm',
+    inTariffa: [['tv', 'TV', ''], ['wifi', 'Wi-Fi', '']],
   },
   {
     id: 'fenicottero-plus', motore: 94, bagno: 'Bagno diviso in due: doccia e lavabo da una parte, WC dall’altra', nome: 'Casa mobile Fenicottero Plus', tipo: 'casa', pagina: 'casa-mobile-fenicottero-plus.html',
-    foto: 'camping-village-sena-arrubia-casa-fenicottero-plus-esterno-01', alt: 'Fenicottero Plus: casa mobile con veranda coperta nella pineta',
+    foto: 'camping-village-sena-arrubia-casa-fenicottero-plus-esterno-02', alt: 'Fenicottero Plus: esterno con veranda coperta',
     foto2: 'camping-village-sena-arrubia-casa-fenicottero-plus-zona-giorno-02', alt2: 'Fenicottero Plus: zona giorno luminosa',
     persone: 6, mq: 36.4, camere: 3,
     letti: 'Matrimoniale e 4 singoli',
     frase: 'La più grande: zona giorno di 17,5 m², tre camere e bagno diviso in due ambienti.',
     tratti: { clima: true, wcSeparato: true, verandaCoperta: true, castello: false, divanoLetto: false, freezer: true },
     veranda: 'In legno, coperta',
-    frigo: '160 l + freezer 30 l',
+    frigo: 'grande con freezer altezza 140 cm',
+    inTariffa: [['tv', 'TV', ''], ['wifi', 'Wi-Fi', '']],
   },
   {
     id: 'tenda-safari', motore: 105, bagno: 'Bagno privato con doccia, WC e lavabo', nome: 'Tenda Lodge Safari', tipo: 'tenda', pagina: 'tenda-lodge-safari.html',
@@ -80,7 +82,7 @@ window.ALLOGGI = [
     frase: 'I comfort di una casa per chi ama la vita all’aria aperta. Ingresso con chiusura a zip.',
     tratti: { clima: false, wcSeparato: false, verandaCoperta: false, castello: true, divanoLetto: false, freezer: false },
     veranda: 'Spazio esterno con tavolo e sedie',
-    frigo: 'Sì',
+    frigo: 'grande con freezer altezza 140 cm',
   },
   {
     id: 'tenda-oasi', motore: 5, bagno: 'Bagno privato con doccia, WC e lavabo', nome: 'Tenda Lodge Oasi', tipo: 'tenda', pagina: 'tenda-lodge-oasi.html',
@@ -91,7 +93,7 @@ window.ALLOGGI = [
     frase: 'L’atmosfera del campeggio, chiusa a chiave, con ombrellone, tavolo e sedie fuori.',
     tratti: { clima: false, wcSeparato: false, verandaCoperta: false, castello: true, divanoLetto: false, freezer: false },
     veranda: 'Spazio esterno con ombrellone, tavolo e sedie',
-    frigo: 'Sì',
+    frigo: 'grande con freezer altezza 140 cm',
   },
 ];
 
@@ -136,13 +138,13 @@ window.COMPRESO = [
   ['scopa', 'Kit pulizie', 'Scopa, paletta, secchio e mocio'],
   ['img:piscina', 'Piscina e lettini', 'Fino a esaurimento'],
   ['img:parcheggio', 'Un posto auto o moto', 'Nel parcheggio interno'],
-  ['img:area-spettacoli', 'Animazione diurna e serale', 'In alta stagione'],
+  ['img:area-spettacoli', 'Animazione diurna e serale', 'Luglio e agosto'],
   ['img:area-cani', 'Dog Area e doccia per cani', ''],
 ];
 window.ESCLUSO = [
   ['biancheria', 'Biancheria da letto e da bagno', 'Su richiesta: set matrimoniale € 20, singolo € 10'],
-  ['no', 'Teli mare e cuffia piscina', 'Da portare da casa'],
-  ['no', 'Carta igienica', 'Da portare da casa'],
+  ['no', 'Teli mare e cuffia piscina', ''],
+  ['no', 'Carta igienica', ''],
   ['stoviglie', 'Pulizia dell’angolo cottura', 'Se lasciato sporco, € 30'],
   ['orologio', 'Late check-out fino alle 18', '€ 30, se disponibile'],
   ['euro', 'Cauzione di € 100', 'Resa alla partenza, dopo il controllo'],
@@ -162,17 +164,17 @@ window.CONDIZIONI = [
 
 // Piazzole S / M / L. Misure e prezzi da avere dalla struttura.
 window.PIAZZOLE = [
-  { id: 's', sigla: 'S', nome: 'Small', per: 'Tende canadesi e igloo, moto, piccoli van', mezzi: ['tenda'], misure: '— × — m', zone: [200, 400] },
-  { id: 'm', sigla: 'M', nome: 'Medium', per: 'Tende familiari, roulotte e camper fino a 7 m', mezzi: ['tenda-grande', 'roulotte', 'camper'], misure: '— × — m', zone: [100, 200, 400] },
-  { id: 'l', sigla: 'L', nome: 'Large', per: 'Camper oltre 7 m, roulotte con veranda o con auto', mezzi: ['camper-grande', 'roulotte-veranda'], misure: '— × — m', zone: [100, 300] },
+  { id: 's', sigla: 'S', nome: 'Small', per: 'Tende canadesi e igloo, piccoli van', mezzi: ['tenda'], misure: 'tenda da 2 posti, fino a 4 metri', zone: [100, 300, 400] },
+  { id: 'm', sigla: 'M', nome: 'Medium', per: 'Tende familiari, roulotte e camper fino a 8 m', mezzi: ['tenda-grande', 'roulotte', 'camper'], misure: 'da 4 a 8 metri', zone: [100, 300, 400] },
+  { id: 'l', sigla: 'L', nome: 'Large', per: 'Camper o roulotte oltre gli 8 metri', mezzi: ['camper-grande', 'roulotte'], misure: 'dagli 8 metri', zone: [300, 400] },
 ];
 
 // Zone della mappa A3 (colori della legenda). Distanze da misurare: per ora vuote.
 window.ZONE = [
-  { n: 100, nome: 'Zona 100', dove: 'Sul lato dello stagno, dove si fa colazione con i fenicotteri.', vicino: ['Oasi e bird watching', 'Reception', 'Ristorante e bar', 'Servizi igienici', 'Barbecue'], ospita: 'Piazzole, case mobili e tende lodge', distanze: { spiaggia: null, piscina: null, servizi: null } },
+  { n: 100, nome: 'Zona 100', dove: 'Con i fenicotteri, al centro del campeggio', vicino: ['Oasi e bird watching', 'Reception', 'Ristorante e bar', 'Servizi igienici', 'Barbecue'], ospita: 'Piazzole, case mobili e tende lodge', distanze: { spiaggia: 350, piscina: 250, servizi: 50 } },
   { n: 200, nome: 'Zona 200', dove: 'Al centro del campeggio, all’ombra della pineta.', vicino: ['Lavanderia', 'Servizi igienici', 'Dog Area', 'Barbecue'], ospita: 'Case mobili e tende lodge', distanze: { spiaggia: null, piscina: null, servizi: null } },
-  { n: 300, nome: 'Zona 300', dove: 'Verso il mare, la più vicina a piscina e spiaggia.', vicino: ['Piscina', 'Spiaggia', 'Area giochi bambini', 'Barbecue'], ospita: 'Piazzole, case mobili e tende lodge', distanze: { spiaggia: null, piscina: null, servizi: null } },
-  { n: 400, nome: 'Zona 400', dove: 'Vicino al parcheggio interno e all’ingresso laterale.', vicino: ['Parcheggio', 'Isola ecologica', 'Camper service', 'Servizi igienici'], ospita: 'Piazzole per camper e tende', distanze: { spiaggia: null, piscina: null, servizi: null } },
+  { n: 300, nome: 'Zona 300', dove: 'Verso il mare, la più vicina a piscina e spiaggia.', vicino: ['Piscina', 'Spiaggia', 'Area giochi bambini', 'Barbecue'], ospita: 'Piazzole, case mobili e tende lodge', distanze: { spiaggia: 180, piscina: 100, servizi: 50 } },
+  { n: 400, nome: 'Zona 400', dove: 'Vicino al parcheggio interno e all’ingresso laterale.', vicino: ['Parcheggio', 'Isola ecologica', 'Camper service', 'Servizi igienici'], ospita: 'Piazzole per camper e tende', distanze: { spiaggia: 300, piscina: 150, servizi: 50 } },
 ];
 
 // Offerte: testi e date del sito attuale (stagione 2026). Si aggiornano qui.

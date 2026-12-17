@@ -6,9 +6,11 @@
   const icona = k => k.startsWith('img:') ? `<img src="assets/icone/${k.slice(4)}.svg" alt="">` : ic(k);
   const voce = ([k, t, s]) => `<li>${icona(k)}<span>${t}${s ? `<small>${s}</small>` : ''}</span></li>`;
 
+  const file = location.pathname.split('/').pop() || '';
+  const inTariffa = (window.ALLOGGI || []).find(s => s.pagina === file)?.inTariffa || [];
   const $c = document.getElementById('compreso');
   if ($c) $c.innerHTML = `
-    <div class="compreso__col compreso__col--si appare"><h3><span class="compreso__segno">${ic('spunta')}</span>Compreso nella tariffa</h3><ul>${COMPRESO.map(voce).join('')}</ul></div>
+    <div class="compreso__col compreso__col--si appare"><h3><span class="compreso__segno">${ic('spunta')}</span>Compreso nella tariffa</h3><ul>${COMPRESO.concat(inTariffa).map(voce).join('')}</ul></div>
     <div class="compreso__col compreso__col--no appare"><h3><span class="compreso__segno">${ic('no')}</span>Non compreso</h3><ul>${ESCLUSO.map(voce).join('')}</ul></div>`;
 
   const $k = document.getElementById('condizioni');

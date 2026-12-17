@@ -19,8 +19,9 @@ def ic(n):
     return f'<svg class="ic" aria-hidden="true"><use href="{IC}#{n}"/></svg>'
 
 
-def pill(n, t):
-    return f'<li><svg class="ic"><use href="{IC}#{n}"/></svg>{t}</li>'
+def pill(n, t, sotto=''):
+    testo = f'<span>{t}<small>{sotto}</small></span>' if sotto else t
+    return f'<li><svg class="ic"><use href="{IC}#{n}"/></svg>{testo}</li>'
 
 
 # mosaico e gallery: (file senza .jpg, testo alt). gallery è la lightbox, in ordine.
@@ -30,6 +31,7 @@ ALLOGGI = [
     # identiche vendute come una sola tipologia: foto di entrambe. Ancora senza ID sul motore.
     dict(
         id='giglio', file='casa-mobile-giglio.html', tipo='Casa mobile', nome='Giglio', zona=300,
+        metri=('250 m', '200 m', '100 m', '200 m'),
         persone=4, mq='26 m²', camere=2, camere_sotto='camere',
         quarto=('clima', 'Sì', 'aria condizionata'),
         lead='Soggiorno con angolo cottura attrezzato, una camera matrimoniale e una cameretta con due letti singoli. Fuori, una veranda in parte coperta.',
@@ -45,23 +47,27 @@ ALLOGGI = [
             ('camping-village-sena-arrubia-casa-giglio-zona-giorno-01', 'Casa Giglio: zona giorno con cucina'),
             ('camping-village-sena-arrubia-casa-giglio-cucina-01', 'Casa Giglio: cucina e tavolo'),
             ('camping-village-sena-arrubia-casa-giglio-esterno-02', 'Casa Giglio: veranda frontale'),
+            ('camping-village-sena-arrubia-casa-giglio-camera-01', 'Casa Giglio: camera matrimoniale'),
+            ('camping-village-sena-arrubia-casa-giglio-cameretta-01', 'Casa Giglio: cameretta con due letti singoli'),
+            ('camping-village-sena-arrubia-casa-giglio-bagno-01', 'Casa Giglio: bagno con doccia, WC e lavabo'),
         ],
         ambienti=[
-            ('Soggiorno e cucina', ('camping-village-sena-arrubia-casa-giglio-zona-giorno-01', 'Casa Giglio: zona giorno con cucina'), [('cucina', 'Angolo cottura attrezzato'), ('frigorifero', 'Frigorifero grande'), ('clima', 'Aria condizionata')]),
-            ('Camera matrimoniale', None, [('matrimoniale', 'Letto matrimoniale')]),
-            ('Cameretta', None, [('singolo', '2 letti singoli')]),
-            ('Bagno', None, [('doccia', 'Doccia e lavabo'), ('wc', 'WC')]),
+            ('Soggiorno e cucina', ('camping-village-sena-arrubia-casa-giglio-zona-giorno-01', 'Casa Giglio: zona giorno con cucina'), [('cucina', 'Angolo cottura attrezzato'), ('frigorifero', 'Frigo grande con freezer altezza 140 cm'), ('clima', 'Aria condizionata')]),
+            ('Camera matrimoniale', ('camping-village-sena-arrubia-casa-giglio-camera-01', 'Casa Giglio: camera matrimoniale'), [('matrimoniale', 'Letto matrimoniale')]),
+            ('Cameretta', ('camping-village-sena-arrubia-casa-giglio-cameretta-01', 'Casa Giglio: cameretta con due letti singoli'), [('singolo', '2 letti singoli')]),
+            ('Bagno', ('camping-village-sena-arrubia-casa-giglio-bagno-01', 'Casa Giglio: bagno con doccia, WC e lavabo'), [('doccia', 'Doccia e lavabo'), ('wc', 'WC')]),
             ('Veranda', ('camping-village-sena-arrubia-casa-giglio-esterno-01', 'Casa Giglio: esterno con veranda in pineta'), [('veranda', 'Semicoperta'), ('tavolo', 'Tavolo e sedie')]),
         ],
         dotazioni=dict(
-            cucina=[('cucina', 'Angolo cottura attrezzato'), ('frigorifero', 'Frigorifero grande'), ('stoviglie', 'Stoviglie per 4 persone')],
+            cucina=[('cucina', 'Angolo cottura attrezzato'), ('frigorifero', 'Frigo grande con freezer altezza 140 cm'), ('stoviglie', 'Stoviglie per 4 persone')],
             dormire=[('matrimoniale', 'Letto matrimoniale'), ('singolo', '2 letti singoli'), ('coperta', 'Cuscini e coperte')],
             bagno=[('doccia', 'Doccia e lavabo'), ('wc', 'WC')],
-            fuori=[('clima', 'Aria condizionata'), ('veranda', 'Veranda semicoperta'), ('tavolo', 'Tavolo e sedie'), ('scopa', 'Kit pulizie')],
+            fuori=[('clima', 'Aria condizionata', 'Mai condizionatori accesi senza nessuno dentro.'), ('veranda', 'Veranda semicoperta'), ('tavolo', 'Tavolo e sedie'), ('scopa', 'Kit pulizie'), ('stendino', 'Stendino')],
         ),
     ),
     dict(
         id='sunset-comfort', file='casa-mobile-sunset-comfort.html', tipo='Casa mobile', nome='Sunset Comfort',
+        metri=('250 m', '200 m', '130 m', '200 m'),
         persone=5, mq='24 m²', camere=2, camere_sotto='camere, più letto a soppalco',
         quarto=('clima', 'Sì', 'aria condizionata'),
         lead='Soggiorno con divano e angolo cottura, una camera matrimoniale e una cameretta con due letti singoli e un letto a soppalco. Fuori, una veranda coperta.',
@@ -89,21 +95,22 @@ ALLOGGI = [
             ('camping-village-sena-arrubia-sunset-comfort-zona-giorno-02', 'Sunset Comfort: zona giorno, variante'),
         ],
         ambienti=[
-            ('Soggiorno e cucina', ('camping-village-sena-arrubia-sunset-comfort-zona-giorno-01', 'Sunset Comfort: zona giorno'), [('cucina', 'Angolo cottura attrezzato'), ('frigorifero', 'Frigo 93 l'), ('microonde', 'Forno a microonde'), ('clima', 'Aria condizionata')]),
+            ('Soggiorno e cucina', ('camping-village-sena-arrubia-sunset-comfort-zona-giorno-01', 'Sunset Comfort: zona giorno'), [('cucina', 'Angolo cottura attrezzato'), ('frigorifero', 'Frigo medio con ghiacciaia altezza 80 cm'), ('microonde', 'Forno a microonde'), ('clima', 'Aria condizionata')]),
             ('Camera matrimoniale', ('camping-village-sena-arrubia-sunset-comfort-camera-02', 'Sunset Comfort: camera, variante'), [('matrimoniale', 'Letto matrimoniale'), ('zanzariera', 'Zanzariere')]),
             ('Cameretta', ('camping-village-sena-arrubia-sunset-comfort-cameretta-02', 'Sunset Comfort: cameretta, variante'), [('singolo', '2 letti singoli'), ('castello', 'Letto a soppalco 175 × 65 cm'), ('zanzariera', 'Zanzariere')]),
             ('Bagno', ('camping-village-sena-arrubia-sunset-comfort-bagno-01', 'Sunset Comfort: bagno'), [('doccia', 'Box doccia e lavabo'), ('wc', 'WC')]),
             ('Veranda', ('camping-village-sena-arrubia-sunset-comfort-veranda-02', 'Sunset Comfort: veranda con pianta'), [('veranda', 'Coperta'), ('tavolo', 'Tavolo e sedie'), ('chiave', 'Cancelletto di sicurezza')]),
         ],
         dotazioni=dict(
-            cucina=[('cucina', 'Angolo cottura attrezzato'), ('frigorifero', 'Frigo 93 l'), ('microonde', 'Forno a microonde'), ('stoviglie', 'Stoviglie per 5 persone')],
+            cucina=[('cucina', 'Angolo cottura attrezzato'), ('frigorifero', 'Frigo medio con ghiacciaia altezza 80 cm'), ('microonde', 'Forno a microonde'), ('stoviglie', 'Stoviglie per 5 persone')],
             dormire=[('matrimoniale', 'Letto matrimoniale'), ('singolo', '2 letti singoli'), ('castello', 'Letto a soppalco 175 × 65 cm'), ('coperta', 'Cuscini e coperte'), ('zanzariera', 'Zanzariere')],
             bagno=[('doccia', 'Box doccia e lavabo'), ('wc', 'WC')],
-            fuori=[('clima', 'Aria condizionata'), ('veranda', 'Veranda coperta'), ('tavolo', 'Tavolo e sedie'), ('chiave', 'Cancelletto di sicurezza'), ('scopa', 'Kit pulizie')],
+            fuori=[('clima', 'Aria condizionata', 'Mai condizionatori accesi senza nessuno dentro.'), ('veranda', 'Veranda coperta'), ('tavolo', 'Tavolo e sedie'), ('chiave', 'Cancelletto di sicurezza'), ('scopa', 'Kit pulizie'), ('stendino', 'Stendino')],
         ),
     ),
     dict(
         id='sunset-comfort-plus', file='casa-mobile-sunset-comfort-plus.html', tipo='Casa mobile', nome='Sunset Comfort Plus',
+        metri=('250 m', '200 m', '120 m', '200 m'),
         persone=6, mq='30 m²', camere=3, camere_sotto='camere',
         quarto=('veranda', '18 m²', 'veranda coperta'),
         lead='Soggiorno con divano e angolo cottura, una camera matrimoniale, una cameretta con due letti singoli e una con letto a castello. Fuori, una veranda coperta di 18 m².',
@@ -129,7 +136,7 @@ ALLOGGI = [
             ('camping-village-sena-arrubia-sunset-comfort-plus-bagno-01', 'Sunset Comfort Plus: bagno'),
         ],
         ambienti=[
-            ('Soggiorno e cucina', ('camping-village-sena-arrubia-sunset-comfort-plus-zona-giorno-01', 'Sunset Comfort Plus: zona giorno'), [('cucina', 'Angolo cottura con lavello'), ('frigorifero', 'Frigorifero'), ('microonde', 'Forno a microonde'), ('clima', 'Aria condizionata')]),
+            ('Soggiorno e cucina', ('camping-village-sena-arrubia-sunset-comfort-plus-zona-giorno-01', 'Sunset Comfort Plus: zona giorno'), [('cucina', 'Angolo cottura con lavello'), ('frigorifero', 'Frigo grande con freezer altezza 140 cm'), ('microonde', 'Forno a microonde'), ('clima', 'Aria condizionata')]),
             ('Camera matrimoniale', ('camping-village-sena-arrubia-sunset-comfort-plus-camera-01', 'Sunset Comfort Plus: camera matrimoniale'), [('matrimoniale', 'Letto matrimoniale'), ('zanzariera', 'Zanzariere')]),
             ('Cameretta con due letti', ('camping-village-sena-arrubia-sunset-comfort-plus-cameretta-02', 'Sunset Comfort Plus: cameretta, variante'), [('singolo', '2 letti singoli'), ('zanzariera', 'Zanzariere')]),
             ('Cameretta con letto a castello', ('camping-village-sena-arrubia-sunset-comfort-plus-zona-giorno-03', 'Sunset Comfort Plus: disimpegno verso le camere'), [('castello', 'Letto a castello'), ('zanzariera', 'Zanzariere')]),
@@ -137,14 +144,15 @@ ALLOGGI = [
             ('Veranda', ('camping-village-sena-arrubia-sunset-comfort-plus-veranda-01', 'Sunset Comfort Plus: veranda con tavolo'), [('veranda', 'Coperta, 18 m²'), ('tavolo', 'Tavolo e sedie'), ('chiave', 'Cancelletto di sicurezza')]),
         ],
         dotazioni=dict(
-            cucina=[('cucina', 'Angolo cottura con lavello'), ('frigorifero', 'Frigorifero'), ('microonde', 'Forno a microonde'), ('stoviglie', 'Stoviglie per 6 persone')],
+            cucina=[('cucina', 'Angolo cottura con lavello'), ('frigorifero', 'Frigo grande con freezer altezza 140 cm'), ('microonde', 'Forno a microonde'), ('stoviglie', 'Stoviglie per 6 persone')],
             dormire=[('matrimoniale', 'Letto matrimoniale'), ('singolo', '2 letti singoli'), ('castello', 'Letto a castello'), ('coperta', 'Cuscini e coperte'), ('zanzariera', 'Zanzariere')],
             bagno=[('doccia', 'Box doccia e lavabo'), ('wc', 'WC')],
-            fuori=[('clima', 'Aria condizionata'), ('veranda', 'Veranda coperta di 18 m²'), ('tavolo', 'Tavolo e sedie'), ('chiave', 'Cancelletto di sicurezza'), ('scopa', 'Kit pulizie')],
+            fuori=[('clima', 'Aria condizionata', 'Mai condizionatori accesi senza nessuno dentro.'), ('veranda', 'Veranda coperta di 18 m²'), ('tavolo', 'Tavolo e sedie'), ('chiave', 'Cancelletto di sicurezza'), ('scopa', 'Kit pulizie'), ('stendino', 'Stendino')],
         ),
     ),
     dict(
         id='fenicottero', file='casa-mobile-fenicottero.html', tipo='Casa mobile', nome='Fenicottero',
+        metri=('250 m', '200 m', '100 m', '200 m'),
         persone=6, mq='34 m²', camere=3, camere_sotto='camere',
         quarto=('separato', 'Sì', 'WC separato dal bagno'),
         lead='Zona giorno di 15 m² con divano e angolo cottura, due camere con letti singoli e una matrimoniale con accesso diretto al bagno. Il bagno è diviso in due ambienti: doccia e lavabo da una parte, WC dall’altra.',
@@ -174,7 +182,7 @@ ALLOGGI = [
             ('camping-village-sena-arrubia-casa-fenicottero-esterno-04', 'Fenicottero (2023): case mobili in pineta'),
         ],
         ambienti=[
-            ('Zona giorno', ('camping-village-sena-arrubia-casa-fenicottero-cucina-01', 'Casa Fenicottero: cucina e divano'), [('divano-letto', 'Divano'), ('cucina', 'Angolo cottura attrezzato'), ('frigorifero', 'Frigo 160 l + freezer 30 l'), ('microonde', 'Forno a microonde'), ('clima', 'Aria condizionata')]),
+            ('Zona giorno', ('camping-village-sena-arrubia-casa-fenicottero-cucina-01', 'Casa Fenicottero: cucina e divano'), [('divano-letto', 'Divano'), ('cucina', 'Angolo cottura attrezzato'), ('frigorifero', 'Frigo grande con freezer altezza 140 cm'), ('microonde', 'Forno a microonde'), ('clima', 'Aria condizionata'), ('tv', 'TV'), ('wifi', 'Wi-Fi')]),
             ('Camera matrimoniale', ('camping-village-sena-arrubia-casa-fenicottero-plus-camera-01', 'Fenicottero Plus: camera matrimoniale'), [('matrimoniale', 'Letto matrimoniale'), ('doccia', 'Accesso diretto al bagno'), ('zanzariera', 'Zanzariere')]),
             ('Due camere con letti singoli', ('camping-village-sena-arrubia-casa-fenicottero-plus-cameretta-03', 'Fenicottero Plus: cameretta, variante'), [('singolo', '2 letti singoli 80 × 190 cm per camera'), ('zanzariera', 'Zanzariere')]),
             ('Bagno e WC separati', ('camping-village-sena-arrubia-casa-fenicottero-plus-bagno-01', 'Fenicottero Plus: bagno con doccia'), [('doccia', 'Box doccia e lavabo'), ('wc', 'WC in un ambiente a parte')]),
@@ -182,27 +190,28 @@ ALLOGGI = [
         ],
         evidenza='<strong>WC separato dal bagno.</strong> Doccia e lavabo da una parte, WC dall’altra: due persone possono usarli insieme.',
         dotazioni=dict(
-            cucina=[('cucina', 'Angolo cottura attrezzato'), ('frigorifero', 'Frigo 160 l + freezer 30 l'), ('microonde', 'Forno a microonde'), ('stoviglie', 'Stoviglie per 6 persone')],
+            cucina=[('cucina', 'Angolo cottura attrezzato'), ('frigorifero', 'Frigo grande con freezer altezza 140 cm'), ('microonde', 'Forno a microonde'), ('stoviglie', 'Stoviglie per 6 persone')],
             dormire=[('matrimoniale', 'Letto matrimoniale'), ('singolo', '4 letti singoli 80 × 190 cm'), ('coperta', 'Cuscini e coperte'), ('zanzariera', 'Zanzariere')],
             bagno=[('doccia', 'Box doccia e lavabo'), ('wc', 'WC in un ambiente a parte')],
-            fuori=[('clima', 'Aria condizionata'), ('veranda', 'Veranda in legno coperta'), ('tavolo', 'Tavolo e sedie'), ('chiave', 'Cancelletto di sicurezza'), ('scopa', 'Kit pulizie')],
+            fuori=[('clima', 'Aria condizionata', 'Mai condizionatori accesi senza nessuno dentro.'), ('veranda', 'Veranda in legno coperta'), ('tavolo', 'Tavolo e sedie'), ('chiave', 'Cancelletto di sicurezza'), ('scopa', 'Kit pulizie'), ('stendino', 'Stendino'), ('tv', 'TV'), ('wifi', 'Wi-Fi')],
         ),
     ),
     dict(
         id='fenicottero-plus', file='casa-mobile-fenicottero-plus.html', tipo='Casa mobile', nome='Fenicottero Plus',
+        metri=('250 m', '200 m', '100 m', '200 m'),
         persone=6, mq='36,4 m²', camere=3, camere_sotto='camere',
         quarto=('separato', 'Sì', 'WC separato dal bagno'),
         lead='La più grande: zona giorno di 17,5 m² con divano e angolo cottura, due camere con letti singoli e una matrimoniale con accesso diretto al bagno. Il bagno è diviso in due ambienti.',
         desc='Casa mobile Fenicottero Plus: 6 persone, 36,4 m², tre camere, WC separato, aria condizionata e veranda coperta nella pineta di Arborea.',
         mosaico=[
-            ('camping-village-sena-arrubia-casa-fenicottero-plus-esterno-01', 'Fenicottero Plus: casa mobile con veranda coperta nella pineta'),
+            ('camping-village-sena-arrubia-casa-fenicottero-plus-esterno-02', 'Fenicottero Plus: esterno con veranda coperta'),
             ('camping-village-sena-arrubia-casa-fenicottero-plus-zona-giorno-02', 'Fenicottero Plus: zona giorno luminosa'),
             ('camping-village-sena-arrubia-casa-fenicottero-plus-camera-01', 'Fenicottero Plus: camera matrimoniale'),
             ('camping-village-sena-arrubia-casa-fenicottero-plus-cameretta-01', 'Fenicottero Plus: cameretta con due letti'),
             ('camping-village-sena-arrubia-casa-fenicottero-plus-cucina-01', 'Fenicottero Plus: cucina e soggiorno'),
         ],
         gallery=[
-            ('camping-village-sena-arrubia-casa-fenicottero-plus-esterno-01', 'Fenicottero Plus: casa mobile con veranda coperta nella pineta'),
+            ('camping-village-sena-arrubia-casa-fenicottero-plus-esterno-02', 'Fenicottero Plus: esterno con veranda coperta'),
             ('camping-village-sena-arrubia-casa-fenicottero-plus-veranda-01', 'Fenicottero Plus: veranda coperta'),
             ('camping-village-sena-arrubia-casa-fenicottero-plus-zona-giorno-01', 'Fenicottero Plus: zona giorno con divano blu'),
             ('camping-village-sena-arrubia-casa-fenicottero-plus-camera-01', 'Fenicottero Plus: camera matrimoniale'),
@@ -220,7 +229,7 @@ ALLOGGI = [
             ('camping-village-sena-arrubia-casa-fenicottero-plus-zona-giorno-02', 'Fenicottero Plus: zona giorno luminosa'),
         ],
         ambienti=[
-            ('Zona giorno', ('camping-village-sena-arrubia-casa-fenicottero-plus-zona-giorno-07', 'Fenicottero Plus: soggiorno con orchidea'), [('divano-letto', 'Divano'), ('cucina', 'Angolo cottura attrezzato'), ('frigorifero', 'Frigo 160 l + freezer 30 l'), ('microonde', 'Forno a microonde'), ('clima', 'Aria condizionata')]),
+            ('Zona giorno', ('camping-village-sena-arrubia-casa-fenicottero-plus-zona-giorno-07', 'Fenicottero Plus: soggiorno con orchidea'), [('divano-letto', 'Divano'), ('cucina', 'Angolo cottura attrezzato'), ('frigorifero', 'Frigo grande con freezer altezza 140 cm'), ('microonde', 'Forno a microonde'), ('clima', 'Aria condizionata'), ('tv', 'TV'), ('wifi', 'Wi-Fi')]),
             ('Camera matrimoniale', ('camping-village-sena-arrubia-casa-fenicottero-plus-camera-01', 'Fenicottero Plus: camera matrimoniale'), [('matrimoniale', 'Letto matrimoniale'), ('doccia', 'Accesso diretto al bagno'), ('zanzariera', 'Zanzariere')]),
             ('Due camere con letti singoli', ('camping-village-sena-arrubia-casa-fenicottero-plus-cameretta-03', 'Fenicottero Plus: cameretta, variante'), [('singolo', '2 letti singoli 80 × 190 cm per camera'), ('zanzariera', 'Zanzariere')]),
             ('Bagno e WC separati', ('camping-village-sena-arrubia-casa-fenicottero-plus-bagno-01', 'Fenicottero Plus: bagno con doccia'), [('doccia', 'Box doccia e lavabo'), ('wc', 'WC in un ambiente a parte')]),
@@ -228,14 +237,15 @@ ALLOGGI = [
         ],
         evidenza='<strong>WC separato dal bagno.</strong> Doccia e lavabo da una parte, WC dall’altra: due persone possono usarli insieme.',
         dotazioni=dict(
-            cucina=[('cucina', 'Angolo cottura attrezzato'), ('frigorifero', 'Frigo 160 l + freezer 30 l'), ('microonde', 'Forno a microonde'), ('stoviglie', 'Stoviglie per 6 persone')],
+            cucina=[('cucina', 'Angolo cottura attrezzato'), ('frigorifero', 'Frigo grande con freezer altezza 140 cm'), ('microonde', 'Forno a microonde'), ('stoviglie', 'Stoviglie per 6 persone')],
             dormire=[('matrimoniale', 'Letto matrimoniale'), ('singolo', '4 letti singoli 80 × 190 cm'), ('coperta', 'Cuscini e coperte'), ('zanzariera', 'Zanzariere')],
             bagno=[('doccia', 'Box doccia e lavabo'), ('wc', 'WC in un ambiente a parte')],
-            fuori=[('clima', 'Aria condizionata'), ('veranda', 'Veranda in legno coperta'), ('tavolo', 'Tavolo e sedie'), ('chiave', 'Cancelletto di sicurezza'), ('scopa', 'Kit pulizie')],
+            fuori=[('clima', 'Aria condizionata', 'Mai condizionatori accesi senza nessuno dentro.'), ('veranda', 'Veranda in legno coperta'), ('tavolo', 'Tavolo e sedie'), ('chiave', 'Cancelletto di sicurezza'), ('scopa', 'Kit pulizie'), ('stendino', 'Stendino'), ('tv', 'TV'), ('wifi', 'Wi-Fi')],
         ),
     ),
     dict(
         id='tenda-safari', file='tenda-lodge-safari.html', tipo='Tenda lodge', nome='Safari',
+        metri=('350 m', '280 m', '200 m', '100 m'),
         persone=5, mq='27 m²', camere=2, camere_sotto='camere',
         quarto=('tavolo', 'Sì', 'tavolo e sedie fuori'),
         lead='I comfort di una casa per chi ama la vita all’aria aperta. Una camera matrimoniale, una cameretta con letto singolo e letto a castello, cucina attrezzata e bagno con doccia. L’ingresso si chiude con la zip.',
@@ -253,27 +263,27 @@ ALLOGGI = [
             ('camping-village-sena-arrubia-tenda-safari-cucina-01', 'Tenda Safari: angolo cottura'),
             ('camping-village-sena-arrubia-tenda-safari-camera-01', 'Tenda Safari: camera matrimoniale'),
             ('camping-village-sena-arrubia-tenda-safari-cameretta-01', 'Tenda Safari: cameretta con letto a castello'),
-            ('camping-village-sena-arrubia-tenda-safari-veranda-01', 'Tenda Safari: veranda con ombrellone'),
             ('camping-village-sena-arrubia-tenda-safari-veranda-02', 'Tenda Safari: ingresso e veranda in legno'),
             ('camping-village-sena-arrubia-tenda-safari-esterno-02', 'Tenda Safari: esterno in pineta, controluce'),
             ('camping-village-sena-arrubia-tenda-safari-bagno-01', 'Tenda Safari: bagno'),
         ],
         ambienti=[
-            ('Cucina', ('camping-village-sena-arrubia-tenda-safari-cucina-01', 'Tenda Safari: angolo cottura'), [('cucina', 'Piano cottura e lavello'), ('frigorifero', 'Frigorifero'), ('stoviglie', 'Stoviglie')]),
+            ('Cucina', ('camping-village-sena-arrubia-tenda-safari-cucina-01', 'Tenda Safari: angolo cottura'), [('cucina', 'Piano cottura e lavello'), ('frigorifero', 'Frigo grande con freezer altezza 140 cm'), ('stoviglie', 'Stoviglie')]),
             ('Camera matrimoniale', ('camping-village-sena-arrubia-tenda-safari-camera-01', 'Tenda Safari: camera matrimoniale'), [('matrimoniale', 'Letto matrimoniale')]),
             ('Cameretta', ('camping-village-sena-arrubia-tenda-safari-cameretta-01', 'Tenda Safari: cameretta con letto a castello'), [('singolo', 'Letto singolo'), ('castello', 'Letto a castello')]),
             ('Bagno', ('camping-village-sena-arrubia-tenda-safari-bagno-01', 'Tenda Safari: bagno'), [('doccia', 'Doccia e lavabo'), ('wc', 'WC')]),
-            ('Fuori', ('camping-village-sena-arrubia-tenda-safari-veranda-01', 'Tenda Safari: veranda con ombrellone'), [('tavolo', 'Tavolo e sedie'), ('chiave', 'Ingresso con chiusura a zip')]),
+            ('Fuori', ('camping-village-sena-arrubia-tenda-safari-esterno-01', 'Tenda Safari: esterno tra i pini'), [('tavolo', 'Tavolo e sedie'), ('chiave', 'Ingresso con chiusura a zip')]),
         ],
         dotazioni=dict(
-            cucina=[('cucina', 'Piano cottura e lavello'), ('frigorifero', 'Frigorifero'), ('stoviglie', 'Stoviglie per 5 persone')],
+            cucina=[('cucina', 'Piano cottura e lavello'), ('frigorifero', 'Frigo grande con freezer altezza 140 cm'), ('stoviglie', 'Stoviglie per 5 persone')],
             dormire=[('matrimoniale', 'Letto matrimoniale'), ('singolo', 'Letto singolo'), ('castello', 'Letto a castello'), ('coperta', 'Cuscini e coperte')],
             bagno=[('doccia', 'Doccia e lavabo'), ('wc', 'WC')],
-            fuori=[('tavolo', 'Tavolo e sedie all’esterno'), ('chiave', 'Ingresso con chiusura a zip'), ('scopa', 'Kit pulizie')],
+            fuori=[('tavolo', 'Tavolo e sedie all’esterno'), ('chiave', 'Ingresso con chiusura a zip'), ('scopa', 'Kit pulizie'), ('stendino', 'Stendino')],
         ),
     ),
     dict(
         id='tenda-oasi', file='tenda-lodge-oasi.html', tipo='Tenda lodge', nome='Oasi',
+        metri=('300 m', '200 m', '150 m', '100 m'),
         persone=5, mq='27 m²', camere=2, camere_sotto='camere',
         quarto=('chiave', 'Sì', 'si chiude a chiave'),
         lead='L’atmosfera del campeggio senza rinunciare ai comfort di casa. Una camera matrimoniale, una cameretta con letto singolo e letto a castello, cucina attrezzata e bagno privato. Si chiude a chiave.',
@@ -294,17 +304,17 @@ ALLOGGI = [
             ('camping-village-sena-arrubia-tenda-oasi-esterno-02', 'Tenda Oasi: esterno in pineta'),
         ],
         ambienti=[
-            ('Cucina', ('camping-village-sena-arrubia-tenda-oasi-cucina-01', 'Tenda Oasi: cucina e zona pranzo'), [('cucina', 'Cucina attrezzata'), ('frigorifero', 'Frigorifero'), ('stoviglie', 'Stoviglie')]),
+            ('Cucina', ('camping-village-sena-arrubia-tenda-oasi-cucina-01', 'Tenda Oasi: cucina e zona pranzo'), [('cucina', 'Cucina attrezzata'), ('frigorifero', 'Frigo grande con freezer altezza 140 cm'), ('stoviglie', 'Stoviglie')]),
             ('Camera matrimoniale', ('camping-village-sena-arrubia-tenda-oasi-camera-01', 'Tenda Oasi: camera'), [('matrimoniale', 'Letto matrimoniale')]),
             ('Cameretta', ('camping-village-sena-arrubia-tenda-oasi-cameretta-01', 'Tenda Oasi: cameretta con letto a castello'), [('singolo', 'Letto singolo'), ('castello', 'Letto a castello')]),
             ('Bagno', ('camping-village-sena-arrubia-tenda-oasi-bagno-01', 'Tenda Oasi: bagno'), [('doccia', 'Doccia e lavabo'), ('wc', 'WC')]),
             ('Fuori', ('camping-village-sena-arrubia-tenda-oasi-esterno-01', 'Tenda Oasi: veranda con bicicletta sotto il pino'), [('ombrellone', 'Ombrellone'), ('tavolo', 'Tavolo e sedie'), ('chiave', 'Cancelletto di sicurezza')]),
         ],
         dotazioni=dict(
-            cucina=[('cucina', 'Cucina attrezzata'), ('frigorifero', 'Frigorifero'), ('stoviglie', 'Stoviglie per 5 persone')],
+            cucina=[('cucina', 'Cucina attrezzata'), ('frigorifero', 'Frigo grande con freezer altezza 140 cm'), ('stoviglie', 'Stoviglie per 5 persone')],
             dormire=[('matrimoniale', 'Letto matrimoniale'), ('singolo', 'Letto singolo'), ('castello', 'Letto a castello'), ('coperta', 'Cuscini e coperte')],
             bagno=[('doccia', 'Doccia e lavabo'), ('wc', 'WC')],
-            fuori=[('chiave', 'Si chiude a chiave'), ('ombrellone', 'Ombrellone, tavolo e sedie'), ('veranda', 'Veranda con cancelletto di sicurezza'), ('scopa', 'Kit pulizie')],
+            fuori=[('chiave', 'Si chiude a chiave'), ('ombrellone', 'Ombrellone, tavolo e sedie'), ('veranda', 'Veranda con cancelletto di sicurezza'), ('scopa', 'Kit pulizie'), ('stendino', 'Stendino')],
         ),
     ),
 ]
@@ -312,6 +322,18 @@ ALLOGGI = [
 
 def foto_src(nome):
     return f'assets/foto/{nome}.jpg'
+
+
+# Ellissi sulla mappa nuova (Mappa/posizione-alloggi-codice.txt). Una per scheda; la Oasi ne ha due.
+POSIZIONI = {
+    'giglio': '<svg aria-hidden="true"><mask id="posizione"><rect width="100%" height="100%" fill="#fff"/><ellipse cx="38.4%" cy="62.7%" rx="12.7%" ry="14.2%"/></mask><rect width="100%" height="100%" fill="#280e0a" opacity=".38" mask="url(#posizione)"/><ellipse cx="38.4%" cy="62.7%" rx="12.7%" ry="14.2%" fill="none" stroke="var(--se-cotto)" stroke-width="3"/></svg>',
+    'fenicottero': '<svg aria-hidden="true"><mask id="posizione"><rect width="100%" height="100%" fill="#fff"/><ellipse cx="40.7%" cy="66.3%" rx="9.8%" ry="11.45%"/></mask><rect width="100%" height="100%" fill="#280e0a" opacity=".38" mask="url(#posizione)"/><ellipse cx="40.7%" cy="66.3%" rx="9.8%" ry="11.45%" fill="none" stroke="var(--se-cotto)" stroke-width="3"/></svg>',
+    'fenicottero-plus': '<svg aria-hidden="true"><mask id="posizione"><rect width="100%" height="100%" fill="#fff"/><ellipse cx="40.7%" cy="66.3%" rx="9.8%" ry="11.45%"/></mask><rect width="100%" height="100%" fill="#280e0a" opacity=".38" mask="url(#posizione)"/><ellipse cx="40.7%" cy="66.3%" rx="9.8%" ry="11.45%" fill="none" stroke="var(--se-cotto)" stroke-width="3"/></svg>',
+    'sunset-comfort': '<svg aria-hidden="true"><mask id="posizione"><rect width="100%" height="100%" fill="#fff"/><ellipse cx="39.8%" cy="73%" rx="7.7%" ry="8.55%"/></mask><rect width="100%" height="100%" fill="#280e0a" opacity=".38" mask="url(#posizione)"/><ellipse cx="39.8%" cy="73%" rx="7.7%" ry="8.55%" fill="none" stroke="var(--se-cotto)" stroke-width="3"/></svg>',
+    'sunset-comfort-plus': '<svg aria-hidden="true"><mask id="posizione"><rect width="100%" height="100%" fill="#fff"/><ellipse cx="40.1%" cy="69.4%" rx="9.7%" ry="10%"/></mask><rect width="100%" height="100%" fill="#280e0a" opacity=".38" mask="url(#posizione)"/><ellipse cx="40.1%" cy="69.4%" rx="9.7%" ry="10%" fill="none" stroke="var(--se-cotto)" stroke-width="3"/></svg>',
+    'tenda-safari': '<svg aria-hidden="true"><mask id="posizione"><rect width="100%" height="100%" fill="#fff"/><ellipse cx="69.5%" cy="59.4%" rx="10.15%" ry="13.35%"/></mask><rect width="100%" height="100%" fill="#280e0a" opacity=".38" mask="url(#posizione)"/><ellipse cx="69.5%" cy="59.4%" rx="10.15%" ry="13.35%" fill="none" stroke="var(--se-cotto)" stroke-width="3"/></svg>',
+    'tenda-oasi': '<svg aria-hidden="true"><mask id="posizione"><rect width="100%" height="100%" fill="#fff"/><ellipse cx="63.9%" cy="61.5%" rx="7.1%" ry="9.15%"/><ellipse cx="49.9%" cy="74.2%" rx="8.05%" ry="7.3%"/></mask><rect width="100%" height="100%" fill="#280e0a" opacity=".38" mask="url(#posizione)"/><ellipse cx="63.9%" cy="61.5%" rx="7.1%" ry="9.15%" fill="none" stroke="var(--se-cotto)" stroke-width="3"/><ellipse cx="49.9%" cy="74.2%" rx="8.05%" ry="7.3%" fill="none" stroke="var(--se-cotto)" stroke-width="3"/></svg>',
+}
 
 
 def scheda(a):
@@ -335,7 +357,7 @@ def scheda(a):
           <div class="ambiente appare">
             {fo}
             <div><h3 data-n="{n}"><span class="num">{n}</span>{t}</h3>
-              <ul>{''.join(pill(i, x) for i, x in voci)}</ul></div>
+              <ul>{''.join(pill(*v) for v in voci)}</ul></div>
           </div>'''
     ev = (f'\n            <div class="pianta__evidenza">{ic("separato")}<span>{a["evidenza"]}</span></div>'
           if a.get('evidenza') else '')
@@ -354,27 +376,21 @@ def scheda(a):
           </figcaption>
         </figure>'''
     d = a['dotazioni']
-    dot = ''.join(f'<h3>{t}</h3><ul class="dotazioni-l">{"".join(pill(i, x) for i, x in d[k])}</ul>\n    '
+    dot = ''.join(f'<h3>{t}</h3><ul class="dotazioni-l">{"".join(pill(*v) for v in d[k])}</ul>\n    '
                   for k, t in [('cucina', 'Cucina'), ('dormire', 'Dormire'), ('bagno', 'Bagno'), ('fuori', 'Casa e fuori')])
     fl = ',\n    '.join(f"['{foto_src(f)}', '{c.replace(chr(39), chr(92)+chr(39))}']" for f, c in gallery)
     qi, qs, qt = a['quarto']
-    # Stesse ancore di js/mappa.js (MAPPA.zone): l'ovale della scheda è centrato su x, y.
-    ancore = {100: (72.6, 55.5), 200: (58.8, 61.8), 300: (37.8, 58), 400: (61.2, 32.5)}
     dove = {
         100: 'Sul lato dello stagno, dove si fa colazione con i fenicotteri.',
         200: 'Al centro del campeggio, all’ombra della pineta.',
         300: 'Verso il mare, la più vicina a piscina e spiaggia.',
         400: 'Vicino al parcheggio interno e all’ingresso del campeggio.',
     }
+    spiaggia, piscina, sport, ristorante = a['metri']
+    pin = POSIZIONI[a['id']]
+    alt_mappa = 'Mappa del campeggio con la zona della casa mobile' if a['tipo'] == 'Casa mobile' else 'Mappa del campeggio con la zona della tenda'
     zona = a.get('zona')
-    if zona:
-        x, y = ancore[zona]
-        pin = f'<span class="zona-pin" style="left:{x}%;top:{y}%"></span>'
-        alt_mappa = 'Mappa del campeggio con la zona della casa mobile'
-        nota_zona = f'<p style="margin:14px 0 0">Zona {zona}. {dove[zona]}</p>'
-    else:
-        pin, alt_mappa = '', 'Mappa del campeggio'
-        nota_zona = ''
+    nota_zona = f'<p style="margin:14px 0 0">Zona {zona}. {dove[zona]}</p>' if zona else ''
     return f'''<!doctype html>
 <html lang="it">
 <head>
@@ -463,10 +479,10 @@ def scheda(a):
           <a class="posizione__mappa appare" href="mappa.html" aria-label="Apri la mappa del campeggio"><img src="img/mappa.jpg" alt="{alt_mappa}" loading="lazy">{pin}</a>
           <div class="appare">
             <ul class="distanze">
-              <li><img src="assets/icone/spiaggia-cani.svg" alt=""><span>Spiaggia</span><strong><span class="vuoto-dato">—</span> m</strong></li>
-              <li><img src="assets/icone/piscina.svg" alt=""><span>Piscina</span><strong><span class="vuoto-dato">—</span> m</strong></li>
-              <li><img src="assets/icone/docce-servizi.svg" alt=""><span>Servizi igienici</span><strong><span class="vuoto-dato">—</span> m</strong></li>
-              <li><img src="assets/icone/ristorante.svg" alt=""><span>Ristorante e bar</span><strong><span class="vuoto-dato">—</span> m</strong></li>
+              <li><img src="assets/icone/spiaggia-cani.svg" alt=""><span>Spiaggia</span><strong>{spiaggia}</strong></li>
+              <li><img src="assets/icone/piscina.svg" alt=""><span>Piscina</span><strong>{piscina}</strong></li>
+              <li><img src="assets/icone/campo-calcio.svg" alt=""><span>Area sportiva</span><strong>{sport}</strong></li>
+              <li><img src="assets/icone/ristorante.svg" alt=""><span>Ristorante e bar</span><strong>{ristorante}</strong></li>
             </ul>
             {nota_zona}
           </div>

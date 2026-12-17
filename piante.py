@@ -276,35 +276,54 @@ def tenda_oasi():
     return _lodge('Oasi', 'curva')
 
 
-# ------------------------------------------------------------------ GIGLIO (Giglio.jpeg)
+# ------------------------------------------------------------------ GIGLIO (planimetria del cliente, dicembre 2026)
 def giglio():
-    # casa 8,60 × 3,00 m come la Mirto: 20–840 × 30–316; veranda 316–412 (coperta a sinistra)
-    # Le Giglio sono due case non identiche vendute come una tipologia: pianta indicativa dal disegno del cliente.
-    p = Pianta(860, 470, 'Pianta della casa mobile Giglio: camera matrimoniale, soggiorno con angolo cottura, bagno, cameretta con due letti singoli, veranda in parte coperta')
-    p.veranda(5, 'M20 316 H293 V412 H20 Z')
-    p.veranda(5, 'M293 316 H840 V412 H293 Z', coperta=False)
-    p.vano(2, 20, 30, 279, 286)
-    p.vano_d(1, 'M299 30 H630 V135 H668 V316 H299 Z')
-    p.vano(4, 630, 30, 114, 105)
-    p.vano_d(3, 'M744 30 H840 V316 H668 V135 H744 Z')
-    p.porta(299, 185, 299, 251)          # matrimoniale → soggiorno
-    p.porta(632, 135, 688, 135)          # bagno
-    p.porta(668, 140, 668, 200)          # cameretta
-    p.porta(296, 316, 362, 316)          # ingresso
-    p.letto(96, 41, 152, 181, 'su', 2); p.r(26, 273, 163, 40)
-    p.r(302, 35, 222, 49, 6); p.r(302, 84, 60, 90, 6); p.r(524, 35, 43, 67)
-    p.r(580, 35, 47, 46); p.r(400, 108, 92, 56, 6)
-    p.r(586, 203, 79, 54); p.piano_cottura(605, 218)
-    p.r(456, 257, 209, 56); p.r(490, 278, 47, 24, 3)
-    p.r(636, 36, 44, 44); p.wc(718, 62, giu=False)
-    p.letto(758, 41, 75, 186, 'su'); p.letto(674, 241, 159, 72, 'sx')
-    p.voce(1, 330, 232, 'Soggiorno e cucina')
-    p.voce(2, 42, 250, 'Matrimoniale')
-    p.num(3, 700, 172, 13); p.et('Cameretta', 680, 222, True)
-    p.num(4, 652, 108, 13); p.et('Bagno', 670, 113, True)
-    p.voce(5, 42, 366, 'Veranda'); p.et('coperta', 64, 392, True); p.et('scoperta', 600, 372, True)
-    p.misura(20, 840, 440, '8,60 × 3,00 M')
-    return p.svg()
+    return """<svg viewBox="0 0 860 470" role="img" aria-labelledby="pianta-t">
+<title id="pianta-t">Pianta della casa mobile Giglio: camera matrimoniale, soggiorno con angolo cottura, cameretta con due letti singoli, bagno, veranda in parte coperta</title>
+<defs><pattern id="tratteggio" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" style="fill:var(--se-bianco)"/><line x1="0" y1="0" x2="0" y2="10" style="stroke:var(--se-sabbia)" stroke-width="4"/></pattern></defs>
+<path class="veranda" data-vano="5" d="M569.2 316 H840 V412 H569.2 Z"/>
+<path class="veranda veranda--scoperta" data-vano="5" d="M20 316 H569.2 V412 H20 Z"/>
+<rect class="vano" data-vano="2" x="20" y="30" width="226.5" height="286"/>
+<path class="vano" data-vano="1" d="M246.5 30 H577.5 V212.8 H595.2 V316 H246.5 Z"/>
+<path class="vano" data-vano="3" d="M577.5 30 H840 V212.8 H577.5 Z"/>
+<path class="vano" data-vano="4" d="M595.2 212.8 H840 V316 H595.2 Z"/>
+<line class="porta-p" x1="246.5" y1="200.7" x2="246.5" y2="241.9"/>
+<line class="porta-p" x1="577.5" y1="141.4" x2="577.5" y2="184.3"/>
+<line class="porta-p" x1="595.2" y1="243.0" x2="595.2" y2="288.0"/>
+<line class="porta-p" x1="505.5" y1="316" x2="550.9" y2="316"/>
+<line class="arredo" x1="543.9" y1="153.0" x2="577.5" y2="184.3"/>
+<rect class="arredo" x="22.4" y="34.9" width="31.8" height="26.9" rx="2"/>
+<rect class="arredo" x="216.4" y="34.9" width="27.8" height="26.9" rx="2"/>
+<rect class="arredo" x="61.9" y="34.9" width="144.5" height="181.7" rx="6"/>
+<rect class="arredo" x="67.8" y="40.4" width="63.1" height="23.6" rx="5"/>
+<rect class="arredo" x="136.8" y="40.4" width="63.7" height="23.6" rx="5"/>
+<rect class="arredo" x="26.5" y="267.1" width="217.7" height="42.3" rx="3"/>
+<rect class="arredo" x="250.7" y="32.7" width="181.1" height="47.8" rx="6"/>
+<rect class="arredo" x="250.7" y="81.6" width="50.1" height="76.3" rx="6"/>
+<rect class="arredo" x="312.0" y="91.5" width="105.0" height="75.7" rx="6"/>
+<rect class="arredo" x="250.7" y="263.3" width="230.0" height="46.1" rx="4"/>
+<rect class="arredo" x="319.7" y="272.6" width="44.2" height="28.6" rx="3"/>
+<rect class="arredo" x="581.6" y="34.9" width="45.4" height="42.3" rx="2"/>
+<rect class="arredo" x="640.6" y="33.8" width="194.1" height="67.0" rx="6"/>
+<rect class="arredo" x="807.0" y="39.9" width="23.0" height="54.9" rx="5"/>
+<rect class="arredo" x="640.6" y="143.1" width="194.1" height="65.3" rx="6"/>
+<rect class="arredo" x="807.0" y="148.6" width="23.0" height="53.8" rx="5"/>
+<rect class="arredo" x="614.6" y="216.6" width="61.4" height="34.1" rx="6"/>
+<rect class="arredo" x="703.7" y="245.7" width="31.9" height="12.1" rx="3"/>
+<rect class="arredo" x="759.2" y="217.7" width="77.3" height="91.7" rx="4"/>
+<path class="arredo" d="M489.6 32.7 H574.5 V106.3 H536.2 V69.0 H489.6 Z"/>
+<ellipse class="arredo" cx="720.2" cy="231.5" rx="14" ry="14"/>
+<circle class="arredo" cx="429.4" cy="275.4" r="7"/>
+<circle class="arredo" cx="429.4" cy="296.2" r="7"/>
+<circle class="arredo" cx="450.6" cy="275.4" r="7"/>
+<circle class="arredo" cx="450.6" cy="296.2" r="7"/>
+<g class="etichette">
+<circle class="num-p" cx="289.6" cy="224.9" r="15"/><text class="num-t" x="289.6" y="229.9">1</text><text class="etichetta" x="311.6" y="229.9">Soggiorno e cucina</text>
+<circle class="num-p" cx="40.1" cy="244.6" r="15"/><text class="num-t" x="40.1" y="249.6">2</text><text class="etichetta" x="62.1" y="249.6">Matrimoniale</text>
+<circle class="num-p" cx="659.5" cy="122.8" r="15"/><text class="num-t" x="659.5" y="127.8">3</text><text class="etichetta" x="681.5" y="127.8">Cameretta</text>
+<circle class="num-p" cx="618.2" cy="288.0" r="15"/><text class="num-t" x="618.2" y="293.0">4</text><text class="etichetta" x="640.2" y="293.0">Bagno</text>
+<circle class="num-p" cx="591.2" cy="350" r="15"/><text class="num-t" x="591.2" y="355">5</text><text class="etichetta" x="613.2" y="355">Veranda</text><text class="etichetta-s" x="613.2" y="376">coperta</text><text class="etichetta-s" x="270" y="368">scoperta</text>
+<line class="linea-m" x1="20" y1="440" x2="840" y2="440"/><line class="linea-m" x1="20" y1="434" x2="20" y2="446"/><line class="linea-m" x1="840" y1="434" x2="840" y2="446"/><text class="misura" x="430" y="460" text-anchor="middle">8,60 × 3,00 M</text></g></svg>"""
 
 
 PIANTE = {

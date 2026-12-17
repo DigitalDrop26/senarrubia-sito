@@ -146,7 +146,10 @@
 .cassetto h3 { font-size: var(--se-fs-caption); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--se-cotto); margin: 26px 0 10px; }
 .dotazioni-l { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
 .dotazioni-l li { display: flex; gap: 10px; align-items: center; font-size: var(--se-fs-small); font-weight: 600; padding: 6px 0; }
-.dotazioni-l .ic { width: 20px; height: 20px; color: var(--se-minio); }
+.dotazioni-l .ic { width: 20px; height: 20px; color: var(--se-minio); flex: none; }
+.dotazioni-l small { display: block; font-weight: 500; color: var(--se-fg-muted); line-height: 1.4; margin-top: 2px; }
+.dotazioni-l li:has(small) { align-items: flex-start; }
+.dotazioni-l li:has(small) .ic { margin-top: .2em; }
 @media (max-width: 520px) { .lista-def > div { grid-template-columns: 1fr; gap: 4px; } .dotazioni-l { grid-template-columns: 1fr; } }
 
 /* ------------------------------------------------ PIANTA dell'alloggio */
