@@ -102,7 +102,7 @@ window.ALLOGGI = [
    prodotto = ID dell'alloggio sul motore (campo `motore` in ALLOGGI): diventa
    productsel e mette quell'alloggio per primo nei risultati (verificato il 13/11/2026). */
 window.MOTORE = {
-  url: 'https://booking.senarrubia.com/.eshop',
+  url: 'https://booking.myguestcare.com/.eshop',
   cliente: 'senaarrubia',
   preventivo: 'https://www.senarrubia.com/richiesta-disponibilita/',
   link({ arrivo, partenza, adulti = 2, bambini = 0, eta = [], prodotto } = {}) {
