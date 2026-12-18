@@ -63,7 +63,7 @@ button { font: inherit; color: inherit; }
 .testata__logo img { width: 100%; height: auto; transition: opacity .4s; }
 .testata__logo .logo-colore { position: absolute; inset: 0; opacity: 0; }
 .testata__nav { display: flex; gap: clamp(14px, 1.6vw, 28px); margin-left: auto; }
-.testata__nav a { color: inherit; text-decoration: none; font-weight: var(--se-fw-semi); font-size: .95rem; position: relative; padding: 6px 0; }
+.testata__nav a { color: inherit; text-decoration: none; font-weight: var(--se-fw-semi); font-size: .95rem; position: relative; padding: 6px 0; white-space: nowrap; }
 .testata__nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--se-minio);
   transform: scaleX(0); transform-origin: right; transition: transform .4s var(--ease); }
 .testata__nav a:hover::after, .testata__nav a[aria-current]::after { transform: scaleX(1); transform-origin: left; }
@@ -111,6 +111,12 @@ button { font: inherit; color: inherit; }
   .testata__nav { display: none; }
   .testata__azioni { margin-left: auto; }
   .testata__menu { display: block; }
+}
+/* In tedesco le voci sono più lunghe: sotto i 1230 px il menu da computer non ci sta su una riga. */
+@media (max-width: 1230px) {
+  html[lang="de"] .testata__nav { display: none; }
+  html[lang="de"] .testata__azioni { margin-left: auto; }
+  html[lang="de"] .testata__menu { display: block; }
 }
 @media (max-width: 560px) {
   .testata .btn--prenota-testata { display: none; }
@@ -359,8 +365,8 @@ button { font: inherit; color: inherit; }
 .foglio__testa strong { font-size: 1.3rem; color: var(--se-fg-title); }
 .foglio__gruppo { display: grid; gap: 10px; }
 .foglio__gruppo > span { font-weight: 800; font-size: var(--se-fs-caption); letter-spacing: .14em; text-transform: uppercase; color: var(--se-cotto); }
-.foglio__piede { position: sticky; bottom: 0; background: var(--se-bianco); padding-top: 8px; display: flex; gap: 12px; }
-.foglio__piede .btn { flex: 1; justify-content: center; }
+.foglio__piede { position: sticky; bottom: 0; background: var(--se-bianco); padding-top: 8px; display: flex; flex-wrap: wrap; gap: 12px; }
+.foglio__piede .btn { flex: 1 1 calc(50% - 6px); justify-content: center; }
 
 /* ------------------------------------------------------- RISULTATI */
 .risultati { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: clamp(20px, 2.4vw, 36px); padding-block: 24px clamp(80px, 10vw, 140px); }

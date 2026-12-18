@@ -140,12 +140,28 @@ Gli altri riquadri usano le versioni ridotte: le quattro foto piccole del mosaic
 
 La mappa parte da `img/mappa.jpg`. Lo stesso script scrive le versioni in `img/web/`.
 
+## Lingue
+
+Le pagine inglesi stanno in `en/`, quelle tedesche in `de/`. Non si modificano a mano: le scrive `lingue.py` dalle pagine italiane e dai cataloghi `lingue/en.json` e `lingue/de.json`. Gli indirizzi delle tre lingue stanno in `lingue/config.json`.
+
+Quando cambia un testo italiano:
+
+1. Se il testo sta in una scheda alloggio o nelle FAQ, lancia prima `python3 genera-schede.py` e `python3 genera-faq.py`.
+2. `python3 lingue.py estrai` aggiorna il catalogo. Le traduzioni già scritte restano; le frasi nuove o cambiate restano da tradurre.
+3. Traduci i testi nuovi in `lingue/en.json` e `lingue/de.json`.
+4. `python3 lingue.py costruisci` riscrive le pagine in `en/` e `de/`, i cataloghi letti dagli script e `sitemap.xml`.
+
+Per cambiare un indirizzo si modifica il percorso di quella pagina in `lingue/config.json` (le chiavi `it`, `en` e `de`), poi si lancia `python3 lingue.py costruisci`. Lo script aggiorna anche la tabella in `js/catalogo.js`.
+
 ## Prima della pubblicazione
 
 - Togliere `<meta name="robots" content="noindex">` da tutte le pagine (c'è perché l'anteprima è pubblica)
+- Aggiungere `robots.txt` (oggi il file non c'è)
 - Collegare il modulo di «Lavora con noi» a una casella email: oggi controlla i campi e mostra il messaggio di conferma, ma non invia nulla
-- Selettore lingua: c'è solo il pulsante IT, le traduzioni non sono ancora fatte (il motore accetta già `lang`)
-- Privacy e Cookie nel piede: link vuoti
+- Pagine Privacy e Cookie, in italiano, inglese e tedesco: nel piè di pagina i due link sono ancora vuoti
+- Il link Brochure nel piè di pagina punta ancora al PDF del vecchio sito (`/wp-content/uploads/brochure-senarrubia.pdf`)
+- Reindirizzamenti dai vecchi indirizzi del sito (italiano, inglese, tedesco, francese e spagnolo) a quelli nuovi
+- Revisione del personale del camping sul file `da-rivedere.csv`
 - Sostituire i segnaposto in attesa della struttura:
   - date di apertura 2027 (ora 14 maggio – 4 ottobre, dalle offerte 2026) e offerte 2027
   - misure delle piazzole S, M, L e soglia di lunghezza dei camper
