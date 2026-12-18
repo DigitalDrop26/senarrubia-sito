@@ -57,6 +57,8 @@ button { font: inherit; color: inherit; }
 
 /* ------------------------------------------------------------ TESTATA */
 .testata { --btn-testata-h: calc(var(--se-lh-body) * var(--se-fs-label) + 24px + 4px); position: fixed; inset: 0 0 auto; z-index: 50; height: var(--testata-h);
+  /* Con right:0 la testata seguiva un viewport più largo dello schermo e il menu finiva sul bordo. */
+  width: 100vw; max-width: 100%;
   display: flex; align-items: center; gap: var(--se-space-6); padding-inline: var(--se-gutter);
   color: var(--se-bianco); transition: background .4s var(--ease), color .4s var(--ease), box-shadow .4s, transform .5s var(--ease); }
 .testata__logo { flex: none; display: block; width: 112px; position: relative; }
@@ -92,7 +94,7 @@ button { font: inherit; color: inherit; }
 .pagina-chiara .testata { background: var(--se-bianco); color: var(--se-fg); box-shadow: 0 1px 0 var(--se-border-soft); }
 .pagina-chiara .testata .logo-colore { opacity: 1; } .pagina-chiara .testata .logo-bianco { opacity: 0; }
 
-.menu-mobile { position: fixed; inset: 0; z-index: 49; background: var(--se-bg-dark); color: var(--se-on-brand);
+.menu-mobile { position: fixed; inset: 0; z-index: 49; width: 100vw; max-width: 100%; background: var(--se-bg-dark); color: var(--se-on-brand);
   padding: calc(var(--testata-h) + 24px) var(--se-gutter) 32px; display: flex; flex-direction: column; gap: 28px;
   clip-path: circle(0 at calc(100% - 44px) 38px); transition: clip-path .8s var(--ease); visibility: hidden; }
 .menu-mobile nav { display: grid; gap: 4px; }
@@ -550,7 +552,7 @@ button { font: inherit; color: inherit; }
   .scheda { grid-template-columns: 1fr; }
   .scheda__lato { order: 3; }
   .box-prenota { position: static; }
-  .barra-mobile { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--se-bianco); padding: 12px var(--se-gutter) calc(12px + env(safe-area-inset-bottom));
+  .barra-mobile { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; width: 100vw; max-width: 100%; background: var(--se-bianco); padding: 12px var(--se-gutter) calc(12px + env(safe-area-inset-bottom));
     box-shadow: 0 -10px 30px -10px rgba(80, 25, 18, .25); justify-content: space-between; align-items: center; gap: 12px; transform: translateY(110%); transition: transform .5s var(--ease); }
   .barra-mobile.is-visibile { transform: none; }
   .barra-mobile strong { display: block; color: var(--se-fg-title); font-size: 1rem; line-height: 1.2; }
