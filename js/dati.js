@@ -201,7 +201,7 @@ window.OFFERTE = [
 {
   const radice = document.documentElement.getAttribute('data-radice') || '';
   window.DOCUMENTI = [
-    { id: 'regolamento', nome: t('Regolamento di soggiorno'), url: radice + 'assets/documenti/regolamento-di-soggiorno-2027.pdf', peso: t('PDF · 6 pagine'), lingue: ['it'] },
+    { id: 'regolamento', nome: t('Regolamento di soggiorno'), url: { it: 'assets/documenti/regolamento-di-soggiorno-2027.pdf', en: 'assets/documenti/house-rules-2027.pdf', de: 'assets/documenti/platzordnung-2027.pdf' }, peso: lingua() === 'de' ? t('PDF · 7 pagine') : t('PDF · 6 pagine'), lingue: ['it', 'en', 'de'] },
     { id: 'mappa', nome: t('Mappa del campeggio'), url: radice + 'assets/documenti/mappa-2027.pdf', peso: t('PDF · A3'), lingue: ['it', 'en'] },
     { id: 'pet', nome: t('Regolamento Dog Beach'), url: radice + 'assets/documenti/regolamento-dog-beach.pdf', peso: t('PDF · 1 pagina'), lingue: ['it'] },
     { id: 'piscina', nome: t('Regolamento piscina'), url: radice + 'assets/documenti/regolamento-piscina.pdf', peso: t('PDF · 1 pagina'), lingue: ['it', 'en'] },

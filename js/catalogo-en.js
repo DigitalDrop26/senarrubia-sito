@@ -204,6 +204,7 @@ window.CATALOGO.en = {
   "PDF": "PDF",
   "PDF · 1 pagina": "PDF · 1 page",
   "PDF · 6 pagine": "PDF · 6 pages",
+  "PDF · 7 pagine": "PDF · 7 pages",
   "PDF · A3": "PDF · A3",
   "Pagamento": "Payment",
   "Parcheggio": "Car park",

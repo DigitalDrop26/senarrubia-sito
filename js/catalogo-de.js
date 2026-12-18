@@ -204,6 +204,7 @@ window.CATALOGO.de = {
   "PDF": "PDF",
   "PDF · 1 pagina": "PDF · 1 Seite",
   "PDF · 6 pagine": "PDF · 6 Seiten",
+  "PDF · 7 pagine": "PDF · 7 Seiten",
   "PDF · A3": "PDF · A3",
   "Pagamento": "Zahlung",
   "Parcheggio": "Parkplatz",
