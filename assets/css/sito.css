@@ -239,6 +239,9 @@ button { font: inherit; color: inherit; }
 .pannello__img { position: absolute; inset: 0; }
 .pannello__img img { width: 100%; height: 100%; object-fit: cover; }
 .pannello::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(40, 14, 10, .62) 0%, rgba(40, 14, 10, .1) 60%); pointer-events: none; }
+/* La pineta è chiara e piena di luci e ombre: il velo resta più scuro solo dove stanno testo e icone. */
+.pannello--pineta::after { background: radial-gradient(170% 145% at 0% 100%, rgba(40, 14, 10, .84) 0%, rgba(40, 14, 10, .74) 38%, rgba(40, 14, 10, .42) 58%, rgba(40, 14, 10, 0) 78%); }
+.pannello--pineta .pannello__num { opacity: 1; }
 .pannello__corpo { position: relative; z-index: 2; padding: 0 var(--se-gutter) clamp(56px, 10vh, 110px); max-width: 760px; }
 .pannello__num { font-weight: 800; font-size: var(--se-fs-label); letter-spacing: .2em; opacity: .85; margin-bottom: 18px; display: block; }
 .pannello h2 { font-size: clamp(2.6rem, 6vw, 5.5rem); font-weight: 900; line-height: .95; letter-spacing: -.03em; color: inherit; margin: 0 0 22px; }
