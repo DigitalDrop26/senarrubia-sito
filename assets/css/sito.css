@@ -112,7 +112,11 @@ button { font: inherit; color: inherit; }
   .testata__azioni { margin-left: auto; }
   .testata__menu { display: block; }
 }
-@media (max-width: 560px) { .testata .btn--prenota-testata { display: none; } .testata__logo { width: 96px; } }
+@media (max-width: 560px) {
+  .testata .btn--prenota-testata { display: none; }
+  .testata__logo { width: 96px; }
+  .testata__lingua { min-height: var(--btn-testata-h); padding: 0 8px; }
+}
 
 /* ------------------------------------------------------------ HERO */
 .hero { position: relative; height: 100svh; min-height: 600px; color: var(--se-bianco); overflow: hidden; background: var(--se-cotto); }

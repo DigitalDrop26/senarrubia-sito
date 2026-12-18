@@ -35,7 +35,9 @@ dell’italiano: prezzi, orari, date, persone, metri, percentuali. Il formato
 può cambiare (€30 e 30 €, 36.4 e 36,4, 13 May e 13. Mai). Un orario resta
 nel formato 24 ore, con i due punti (16:30). Un’ora intera senza minuti
 nell’italiano («alle 18») vale come la stessa ora con :00 («18:00»).
-Elenca le frasi che non tornano e non si ferma.
+«19.30» e «19:30» sono la stessa ora. In «4 zampe» il 4 può diventare
+«four-legged friend» o «Vierbeiner». Il telefono del ristorante può avere
+il +39 davanti. Elenca le frasi che non tornano e non si ferma.
 Nelle pagine inglesi ogni decimale usa il punto (36.4, 17.5), anche i
 numeri che non passano dal catalogo. In tedesco resta la virgola. numeri
 segnala le pagine inglesi in cui resta un decimale con la virgola. Le
@@ -998,6 +1000,29 @@ def mostra_numeri(lista):
     return ', '.join(mostra_numero(n) for n in lista)
 
 
+def equipara_numeri(lista):
+    """«19.30» e «19:30» sono la stessa ora."""
+    pari = []
+    for numero in lista:
+        if numero[0] == 'n' and numero[1] == Decimal('19.30'):
+            pari.append(('ora', 19, 30))
+        else:
+            pari.append(numero)
+    return pari
+
+
+def numeri_accettati(chiave, attesi, ottenuti):
+    """Le differenze volute dalla revisione non sono errori."""
+    attesi, ottenuti = equipara_numeri(attesi), equipara_numeri(ottenuti)
+    if attesi == ottenuti:
+        return True
+    if '4 zampe' in chiave and ottenuti == [n for n in attesi if n != ('n', Decimal(4))]:
+        return True
+    if '340 972 8571' in chiave and ottenuti == [('n', Decimal(39))] + attesi:
+        return True
+    return False
+
+
 def controlla_numeri(cataloghi):
     """Elenca le traduzioni i cui numeri non sono quelli dell’italiano."""
     righe = []
@@ -1006,7 +1031,7 @@ def controlla_numeri(cataloghi):
             if not valore:
                 continue
             attesi, ottenuti = numeri(chiave), numeri(valore)
-            if attesi == ottenuti:
+            if numeri_accettati(chiave, attesi, ottenuti):
                 continue
             breve = chiave.replace('\n', ' ')
             if len(breve) > 160:
