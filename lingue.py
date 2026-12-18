@@ -1308,7 +1308,15 @@ def frasi_script():
     for percorso in percorsi:
         frasi = []
         testo = percorso.read_text(encoding='utf-8')
-        scansiona(testo, 0, len(testo), None, frasi)
+        # Nell’HTML le virgolette del testo farebbero perdere le frasi degli script.
+        if percorso.suffix == '.html':
+            blocchi = [
+                m.group(1) for m in re.finditer(r'<script\b[^>]*>(.*?)</script>', testo, re.I | re.S)
+            ]
+        else:
+            blocchi = [testo]
+        for blocco in blocchi:
+            scansiona(blocco, 0, len(blocco), None, frasi)
         for frase in frasi:
             if not ha_parola(frase) or frase in visti:
                 continue
