@@ -95,7 +95,6 @@
     const z = e.target.closest('[data-zona-c]');
     if (z) { premi(null); mappa.zona(+z.dataset.zonaC); window.lenis ? lenis.scrollTo('#mappa', { offset: -140 }) : document.getElementById('mappa').scrollIntoView({ block: 'center' }); }
   });
-  premi('reception');
 })();
 </script>
 <script src="../js/sito.js"></script>
