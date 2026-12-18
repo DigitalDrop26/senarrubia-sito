@@ -18,7 +18,7 @@ window.PAGINE = {
   'servizi': { it: '/servizi', en: '/en/services', de: '/de/services' },
   'offerte': { it: '/offerte', en: '/en/offers', de: '/de/angebote' },
   'pet': { it: '/pet', en: '/en/pets', de: '/de/pets' },
-  'info-utili': { it: '/info-utili', en: '/en/useful-info', de: '/de/praktische-infos' },
+  'info-utili': { it: '/info-utili', en: '/en/useful-info', de: '/de/nuetzliche-infos' },
   'mappa': { it: '/mappa', en: '/en/map', de: '/de/platzplan' },
   'faq': { it: '/faq', en: '/en/faq', de: '/de/faq' },
   'traghetti': { it: '/traghetti', en: '/en/ferry', de: '/de/faehren' },

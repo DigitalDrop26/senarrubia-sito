@@ -32,7 +32,7 @@ Aggiornato al 18 dicembre 2026.
 | Offerte | Offers | Angebote | Tedesco: non «Sonderangebote» (decisione del 18 dic 2026) |
 | Offerte della stagione | This season's offers | Angebote der Saison | Inglese corretto dal personale (18 dic 2026) |
 | Pet | Pets | Pets | «Pets» anche in tedesco, deciso con la proprietà il 18 dic 2026. Indirizzi /en/pets e /de/pets |
-| Info utili | Useful info | Nützliche Infos | Sempre così, anche dentro una frase (18 dic 2026). L'indirizzo resta /de/praktische-infos |
+| Info utili | Useful info | Nützliche Infos | Sempre così, anche dentro una frase (18 dic 2026). Indirizzo: /de/nuetzliche-infos |
 | Mappa | Map | Platzplan | |
 | Domande frequenti | Frequently asked questions | Häufig gestellte Fragen | |
 | Traghetti | Ferries | Fähren | |
