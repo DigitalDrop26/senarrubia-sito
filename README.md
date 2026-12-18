@@ -161,7 +161,6 @@ Per cambiare un indirizzo si modifica il percorso di quella pagina in `lingue/co
 - Aggiungere `robots.txt` (oggi il file non c'è)
 - Collegare il modulo di «Lavora con noi» a una casella email: oggi controlla i campi e mostra il messaggio di conferma, ma non invia nulla
 - Pagine Privacy e Cookie, in italiano, inglese e tedesco: nel piè di pagina i due link sono ancora vuoti
-- Il link Brochure nel piè di pagina punta ancora al PDF del vecchio sito (`/wp-content/uploads/brochure-senarrubia.pdf`)
 - Reindirizzamenti dai vecchi indirizzi del sito (italiano, inglese, tedesco, francese e spagnolo) a quelli nuovi
 - Revisione del personale del camping sul file `da-rivedere.csv`
 - Sostituire i segnaposto in attesa della struttura:
