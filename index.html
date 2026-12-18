@@ -26,8 +26,26 @@
   <section class="hero" aria-label="S'Ena Arrubia">
     <div class="hero__media">
       <video muted loop playsinline preload="auto" aria-hidden="true" poster="assets/video/camping-village-sena-arrubia-hero-poster.jpg">
-        <source src="assets/video/camping-village-sena-arrubia-hero.mp4" type="video/mp4">
+        <source src="assets/video/camping-village-sena-arrubia-hero.mp4" type="video/mp4" media="(min-width: 761px)">
       </video>
+      <div class="hero__foto" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/foto/web/spiaggia-drone-2400.webp">
+          <img alt="Il mare della Marina di Arborea visto dall'alto" width="2400" height="1797" decoding="async" fetchpriority="high">
+        </picture>
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/foto/web/camping-village-sena-arrubia-campeggio-pineta-casette-01-2400.webp">
+          <img alt="Le case mobili all'ombra della pineta" width="2400" height="1264" decoding="async">
+        </picture>
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/foto/web/camping-village-sena-arrubia-oasi-fenicotteri-01-2400.webp">
+          <img alt="Fenicotteri nello stagno dell'oasi" width="2400" height="1350" decoding="async">
+        </picture>
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/foto/web/piscina-2400.webp">
+          <img alt="La piscina del campeggio" width="2400" height="1348" decoding="async">
+        </picture>
+      </div>
       <div class="hero__velo" aria-hidden="true"></div>
     </div>
     <div class="hero__corpo contenitore">

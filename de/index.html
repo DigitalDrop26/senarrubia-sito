@@ -26,8 +26,26 @@
   <section class="hero" aria-label="S'Ena Arrubia">
     <div class="hero__media">
       <video muted loop playsinline preload="auto" aria-hidden="true" poster="../assets/video/camping-village-sena-arrubia-hero-poster.jpg">
-        <source src="../assets/video/camping-village-sena-arrubia-hero.mp4" type="video/mp4">
+        <source src="../assets/video/camping-village-sena-arrubia-hero.mp4" type="video/mp4" media="(min-width: 761px)">
       </video>
+      <div class="hero__foto" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 760px)" srcset="../assets/foto/web/spiaggia-drone-2400.webp">
+          <img alt="Das Meer der Marina di Arborea von oben" width="2400" height="1797" decoding="async" fetchpriority="high">
+        </picture>
+        <picture>
+          <source media="(max-width: 760px)" srcset="../assets/foto/web/camping-village-sena-arrubia-campeggio-pineta-casette-01-2400.webp">
+          <img alt="Die Mobilheime im Schatten des Pinienwalds" width="2400" height="1264" decoding="async">
+        </picture>
+        <picture>
+          <source media="(max-width: 760px)" srcset="../assets/foto/web/camping-village-sena-arrubia-oasi-fenicotteri-01-2400.webp">
+          <img alt="Flamingos in der Lagune der Oase" width="2400" height="1350" decoding="async">
+        </picture>
+        <picture>
+          <source media="(max-width: 760px)" srcset="../assets/foto/web/piscina-2400.webp">
+          <img alt="Der Pool des Campingplatzes" width="2400" height="1348" decoding="async">
+        </picture>
+      </div>
       <div class="hero__velo" aria-hidden="true"></div>
     </div>
     <div class="hero__corpo contenitore">

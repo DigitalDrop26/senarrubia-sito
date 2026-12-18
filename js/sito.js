@@ -279,7 +279,9 @@
 
   /* ------------------------------------------------------- video della hero
      Prima del controllo su GSAP: la riproduzione non dipende dalle animazioni.
-     Con «riduci movimento» il pulsante è nascosto dal CSS e qui non si avvia nulla. */
+     Con «riduci movimento» il pulsante è nascosto dal CSS e qui non si avvia nulla.
+     Sul telefono il video non parte mai: al suo posto scorrono le foto di prima. */
+  const telefono = matchMedia('(max-width: 760px)');
   const videoHero = document.querySelector('.hero video');
   const tastoVideo = document.querySelector('.hero__video');
   if (videoHero && tastoVideo && !FERMO) {
@@ -289,19 +291,62 @@
       tastoVideo.classList.toggle('is-pausa', fermo);
       tastoVideo.setAttribute('aria-label', fermo ? t('Riproduci il video') : t('Metti in pausa il video'));
     };
-    const avvia = () => videoHero.play().catch(() => aggiorna());
+    const avvia = () => {
+      if (telefono.matches) return;
+      videoHero.play().catch(() => aggiorna());
+    };
     tastoVideo.addEventListener('click', () => {
+      if (telefono.matches) return;
       if (videoHero.paused) { pausaUtente = false; avvia(); }
       else { pausaUtente = true; videoHero.pause(); }
     });
     videoHero.addEventListener('play', aggiorna);
     videoHero.addEventListener('pause', aggiorna);
     new IntersectionObserver(([e]) => {
-      if (pausaUtente) return;
+      if (pausaUtente || telefono.matches) return;
       if (e.isIntersecting) avvia();
       else videoHero.pause();
     }).observe(videoHero.closest('.hero'));
+    telefono.addEventListener('change', () => {
+      if (telefono.matches) videoHero.pause();
+      else if (!pausaUtente) avvia();
+    });
     avvia();
+  }
+
+  const fotoHero = document.querySelector('.hero__foto');
+  if (fotoHero) {
+    const quadri = [...fotoHero.querySelectorAll('picture')];
+    let n = 0;
+    let timer = 0;
+    const mostra = i => {
+      n = (i + quadri.length) % quadri.length;
+      fotoHero.classList.add('is-pronto');
+      quadri.forEach((q, k) => q.classList.toggle('is-attiva', k === n));
+    };
+    const ferma = () => { clearInterval(timer); timer = 0; };
+    const gira = () => {
+      ferma();
+      if (FERMO || !telefono.matches) return;
+      timer = setInterval(() => mostra(n + 1), 5500);
+    };
+    mostra(0);
+    gira();
+    telefono.addEventListener('change', gira);
+    let x0 = null;
+    const heroBox = fotoHero.closest('.hero');
+    heroBox.addEventListener('pointerdown', e => {
+      if (e.target.closest('button, a, input, label')) return;
+      x0 = e.clientX;
+    });
+    heroBox.addEventListener('pointerup', e => {
+      if (x0 == null || !telefono.matches) return;
+      const dx = e.clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) < 40) return;
+      mostra(n + (dx < 0 ? 1 : -1));
+      gira();
+    });
   }
 
   /* ------------------------------------------------------- animazioni */

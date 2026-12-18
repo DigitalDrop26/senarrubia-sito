@@ -3694,6 +3694,50 @@
       }
     ]
   },
+  "piscina": {
+    "base": "assets/foto/web",
+    "w": 2400,
+    "h": 1348,
+    "versioni": [
+      {
+        "file": "piscina-800.webp",
+        "w": 800,
+        "h": 449
+      },
+      {
+        "file": "piscina-1600.webp",
+        "w": 1600,
+        "h": 899
+      },
+      {
+        "file": "piscina-2400.webp",
+        "w": 2400,
+        "h": 1348
+      }
+    ]
+  },
+  "spiaggia-drone": {
+    "base": "assets/foto/web",
+    "w": 2400,
+    "h": 1797,
+    "versioni": [
+      {
+        "file": "spiaggia-drone-800.webp",
+        "w": 800,
+        "h": 599
+      },
+      {
+        "file": "spiaggia-drone-1600.webp",
+        "w": 1600,
+        "h": 1198
+      },
+      {
+        "file": "spiaggia-drone-2400.webp",
+        "w": 2400,
+        "h": 1797
+      }
+    ]
+  },
   "mappa": {
     "base": "img/web",
     "w": 3307,
