@@ -395,6 +395,8 @@ button { font: inherit; color: inherit; }
 .alloggio__tipo .ic { width: 16px; height: 16px; }
 .alloggio__corpo { padding: 24px 24px 22px; display: grid; gap: 16px; align-content: start; }
 .alloggio__nome { font-size: 1.5rem; font-weight: 800; line-height: 1.1; color: var(--se-fg-title); margin: 0; letter-spacing: -.01em; }
+/* I nomi lunghi (Sunset Comfort Plus Mobile Home) vanno a capo tra il nome e «Mobile Home», non sulla parola Home. */
+.alloggio__nome, .card-s__nome, .scheda__testa h1, .box-prenota__testa strong, .barra-mobile strong { text-wrap: balance; }
 .alloggio__nome a { color: inherit; text-decoration: none; }
 .alloggio__frase { margin: 0; font-size: var(--se-fs-small); color: var(--se-fg-muted); }
 .dati3 { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--se-border-soft); }

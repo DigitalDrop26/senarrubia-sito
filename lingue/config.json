@@ -89,8 +89,8 @@
     "pet": {
       "file": "pet.html",
       "it": "/pet",
-      "en": "/en/dogs",
-      "de": "/de/hunde"
+      "en": "/en/pets",
+      "de": "/de/pets"
     },
     "info-utili": {
       "file": "info-utili.html",

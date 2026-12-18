@@ -276,23 +276,23 @@
   <url>
     <loc>https://www.senarrubia.com/pet</loc>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.senarrubia.com/pet"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.senarrubia.com/en/dogs"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.senarrubia.com/de/hunde"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.senarrubia.com/en/dogs"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.senarrubia.com/en/pets"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.senarrubia.com/de/pets"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.senarrubia.com/en/pets"/>
   </url>
   <url>
-    <loc>https://www.senarrubia.com/en/dogs</loc>
+    <loc>https://www.senarrubia.com/en/pets</loc>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.senarrubia.com/pet"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.senarrubia.com/en/dogs"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.senarrubia.com/de/hunde"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.senarrubia.com/en/dogs"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.senarrubia.com/en/pets"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.senarrubia.com/de/pets"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.senarrubia.com/en/pets"/>
   </url>
   <url>
-    <loc>https://www.senarrubia.com/de/hunde</loc>
+    <loc>https://www.senarrubia.com/de/pets</loc>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.senarrubia.com/pet"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.senarrubia.com/en/dogs"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.senarrubia.com/de/hunde"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.senarrubia.com/en/dogs"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.senarrubia.com/en/pets"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.senarrubia.com/de/pets"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.senarrubia.com/en/pets"/>
   </url>
   <url>
     <loc>https://www.senarrubia.com/info-utili</loc>
