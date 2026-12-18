@@ -4,6 +4,7 @@ Uso:
   python3 lingue.py estrai
   python3 lingue.py costruisci
   python3 lingue.py costruisci --prova
+  python3 lingue.py numeri
 
 estrai legge le pagine elencate in lingue/config.json e le frasi t() degli
 script, e aggiorna lingue/en.json e lingue/de.json. La chiave è il testo
@@ -28,6 +29,13 @@ dopo si traduce a parte. Gli elementi con data-stagione diventano {{nome}}.
 costruisci rifiuta una traduzione già compilata se tag, href o segnaposto
 {{…}} non sono gli stessi dell’italiano, nello stesso ordine. Span entra nel
 controllo solo perché una frase degli script lo usa.
+
+numeri confronta, in ogni traduzione già compilata, i numeri con quelli
+dell’italiano: prezzi, orari, date, persone, metri, percentuali. Il formato
+può cambiare (€30 e 30 €, 36.4 e 36,4, 13 May e 13. Mai). Un orario resta
+nel formato 24 ore, con i due punti (16:30). Un’ora intera senza minuti
+nell’italiano («alle 18») vale come la stessa ora con :00 («18:00»).
+Elenca le frasi che non tornano e non si ferma.
 """
 import difflib
 import html as html_lib
@@ -36,6 +44,7 @@ import re
 import subprocess
 import sys
 import unicodedata
+from decimal import Decimal
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
@@ -921,6 +930,102 @@ def controlla_traduzioni(cataloghi):
             )
 
 
+NUMERO = re.compile(
+    r'(?<!\d)(?:\d{1,2}:\d{2}(?!\d)|-?\d+(?:[.,]\d+)+|-?\d+\.(?!\d)|-?\d+)'
+)
+
+
+def testo_numeri(frase):
+    """Toglie tag e segnaposto: i numeri si leggono nel testo visibile."""
+    frase = html_lib.unescape(frase)
+    frase = re.sub(r'\{\{[^{}]+\}\}', ' ', frase)
+    return re.sub(r'<[^>]+>', ' ', frase)
+
+
+def valore_numero(token):
+    """Porta un numero al valore, indipendentemente dal formato."""
+    if ':' in token:
+        ora, minuto = token.split(':')
+        ora, minuto = int(ora), int(minuto)
+        # «alle 18» e «18:00» sono la stessa ora.
+        if minuto == 0:
+            return ('n', Decimal(ora))
+        return ('ora', ora, minuto)
+    negativo = token.startswith('-')
+    corpo = token[1:] if negativo else token
+    if corpo.endswith('.'):
+        numero = Decimal(corpo[:-1])
+    elif ',' in corpo and '.' in corpo:
+        if corpo.rfind(',') > corpo.rfind('.'):
+            corpo = corpo.replace('.', '').replace(',', '.')
+        else:
+            corpo = corpo.replace(',', '')
+        numero = Decimal(corpo)
+    elif ',' in corpo or '.' in corpo:
+        sep = ',' if ',' in corpo else '.'
+        parti = corpo.split(sep)
+        if all(len(parte) == 3 for parte in parti[1:]):
+            numero = Decimal(''.join(parti))
+        else:
+            numero = Decimal(parti[0] + '.' + ''.join(parti[1:]))
+    else:
+        numero = Decimal(corpo)
+    if negativo:
+        numero = -numero
+    return ('n', numero)
+
+
+def numeri(frase):
+    return [valore_numero(token) for token in NUMERO.findall(testo_numeri(frase))]
+
+
+def mostra_numero(numero):
+    if numero[0] == 'ora':
+        return f'{numero[1]}:{numero[2]:02d}'
+    valore = numero[1]
+    if valore == valore.to_integral():
+        return str(int(valore))
+    return format(valore.normalize(), 'f')
+
+
+def mostra_numeri(lista):
+    if not lista:
+        return 'nessuno'
+    return ', '.join(mostra_numero(n) for n in lista)
+
+
+def controlla_numeri(cataloghi):
+    """Elenca le traduzioni i cui numeri non sono quelli dell’italiano."""
+    righe = []
+    for lingua, catalogo in cataloghi.items():
+        for chiave, valore in catalogo.items():
+            if not valore:
+                continue
+            attesi, ottenuti = numeri(chiave), numeri(valore)
+            if attesi == ottenuti:
+                continue
+            breve = chiave.replace('\n', ' ')
+            if len(breve) > 160:
+                breve = breve[:157] + '...'
+            righe.append(
+                f'{lingua}: «{breve}»\n'
+                f'  italiano: {mostra_numeri(attesi)}\n'
+                f'  {lingua}: {mostra_numeri(ottenuti)}'
+            )
+    return righe
+
+
+def comando_numeri():
+    cataloghi = {lingua: carica(QUI / 'lingue' / f'{lingua}.json') for lingua in ('en', 'de')}
+    righe = controlla_numeri(cataloghi)
+    if not righe:
+        print('Numeri: tutte le traduzioni tornano')
+        return
+    print(f'Numeri: {len(righe)} frasi non tornano')
+    for riga in righe:
+        print(riga)
+
+
 def costruisci(prova):
     config = json.loads(CONFIG.read_text(encoding='utf-8'))
     controlla_tabella(config)
@@ -1253,8 +1358,10 @@ def main():
         estrai()
     elif args == ['costruisci'] or args == ['costruisci', '--prova']:
         costruisci('--prova' in args)
+    elif args == ['numeri']:
+        comando_numeri()
     else:
-        print('Uso: python3 lingue.py estrai | python3 lingue.py costruisci [--prova]', file=sys.stderr)
+        print('Uso: python3 lingue.py estrai | python3 lingue.py costruisci [--prova] | python3 lingue.py numeri', file=sys.stderr)
         sys.exit(2)
 
 
