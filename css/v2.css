@@ -54,19 +54,22 @@
   .hero__video { display: none; }
 }
 
-/* Telefono: al posto del video, le quattro foto dell'hero di prima. */
+/* Telefono: al posto del video, le quattro foto dell'hero di prima.
+   La foto nuova copre la precedente in dissolvenza; intanto zooma appena. */
 .hero__foto { display: none; }
 @media (max-width: 760px) {
   .hero video { display: none; }
-  .hero__foto { display: block; position: absolute; inset: 0; }
-  .hero__foto picture { position: absolute; inset: 0; opacity: 0; transition: opacity .9s var(--ease); }
+  .hero__foto { display: block; position: absolute; inset: 0; overflow: hidden; }
+  .hero__foto picture { position: absolute; inset: 0; opacity: 0; }
   .hero__foto picture:first-child { opacity: 1; }
-  .hero__foto.is-pronto picture { opacity: 0; }
-  .hero__foto.is-pronto picture.is-attiva { opacity: 1; }
-  .hero__foto img { width: 100%; height: 100%; object-fit: cover; }
+  .hero__foto.is-pronto picture { opacity: 0; transition: opacity 0s linear 1.5s; }
+  .hero__foto.is-pronto picture.is-attiva { opacity: 1; z-index: 1; transition: opacity 1.5s ease-in-out; }
+  .hero__foto img { width: 100%; height: 100%; object-fit: cover; transform: scale(1); transition: transform 0s linear 1.5s; }
+  .hero__foto picture.is-attiva img { transform: scale(1.07); transition: transform 6.5s linear; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero__foto picture { transition: none; }
+  .hero__foto picture,
+  .hero__foto img { transition: none; transform: none; }
 }
 
 /* ------------------------------------------------ STRISCIA con le info che scorrono */
