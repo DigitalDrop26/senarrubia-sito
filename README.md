@@ -148,8 +148,10 @@ Quando cambia un testo italiano:
 
 1. Se il testo sta in una scheda alloggio o nelle FAQ, lancia prima `python3 genera-schede.py` e `python3 genera-faq.py`.
 2. `python3 lingue.py estrai` aggiorna il catalogo. Le traduzioni già scritte restano; le frasi nuove o cambiate restano da tradurre.
-3. Traduci i testi nuovi in `lingue/en.json` e `lingue/de.json`.
+3. Traduci i testi nuovi in `lingue/en.json` e `lingue/de.json` seguendo `lingue/GLOSSARIO.md`.
 4. `python3 lingue.py costruisci` riscrive le pagine in `en/` e `de/`, i cataloghi letti dagli script e `sitemap.xml`.
+
+Quando la proprietà o il personale decidono un termine, aggiungilo al glossario con la data.
 
 Per cambiare un indirizzo si modifica il percorso di quella pagina in `lingue/config.json` (le chiavi `it`, `en` e `de`), poi si lancia `python3 lingue.py costruisci`. Lo script aggiorna anche la tabella in `js/catalogo.js`.
 
