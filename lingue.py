@@ -36,6 +36,10 @@ può cambiare (€30 e 30 €, 36.4 e 36,4, 13 May e 13. Mai). Un orario resta
 nel formato 24 ore, con i due punti (16:30). Un’ora intera senza minuti
 nell’italiano («alle 18») vale come la stessa ora con :00 («18:00»).
 Elenca le frasi che non tornano e non si ferma.
+Nelle pagine inglesi ogni decimale usa il punto (36.4, 17.5), anche i
+numeri che non passano dal catalogo. In tedesco resta la virgola. numeri
+segnala le pagine inglesi in cui resta un decimale con la virgola. Le
+migliaia in inglese (120,000) non contano.
 """
 import difflib
 import html as html_lib
@@ -1015,14 +1019,71 @@ def controlla_numeri(cataloghi):
     return righe
 
 
+FUORI_TESTO = re.compile(r'<script\b[^>]*>.*?</script>|<style\b[^>]*>.*?</style>', re.I | re.S)
+VIRGOLA_DECIMALE = re.compile(r'\d+,(\d+)')
+
+
+def punti_decimali(testo):
+    """Virgola decimale → punto. 120,000 resta: in inglese è un migliaio."""
+    def sostituisci(trovato):
+        if len(trovato.group(1)) == 3:
+            return trovato.group(0)
+        return trovato.group(0).replace(',', '.', 1)
+    return VIRGOLA_DECIMALE.sub(sostituisci, testo)
+
+
+def decimali_inglesi(testo):
+    """Converte i decimali nel testo della pagina, non dentro script e style."""
+    pezzi = []
+    i = 0
+    for trovato in FUORI_TESTO.finditer(testo):
+        pezzi.append(punti_decimali(testo[i:trovato.start()]))
+        pezzi.append(trovato.group(0))
+        i = trovato.end()
+    pezzi.append(punti_decimali(testo[i:]))
+    return ''.join(pezzi)
+
+
+def virgole_decimali(testo):
+    pulito = FUORI_TESTO.sub(' ', testo)
+    trovati = []
+    for trovato in VIRGOLA_DECIMALE.finditer(pulito):
+        if len(trovato.group(1)) == 3:
+            continue
+        if trovato.group(0) not in trovati:
+            trovati.append(trovato.group(0))
+    return trovati
+
+
+def controlla_decimali_inglesi():
+    config = json.loads(CONFIG.read_text(encoding='utf-8'))
+    righe = []
+    for voce in config['pagine'].values():
+        percorso = file_tradotto(voce['en'])
+        if not percorso.exists():
+            continue
+        trovati = virgole_decimali(percorso.read_text(encoding='utf-8'))
+        if trovati:
+            nome = percorso.relative_to(QUI).as_posix()
+            righe.append(f'{nome}: {", ".join(trovati)}')
+    return righe
+
+
 def comando_numeri():
     cataloghi = {lingua: carica(QUI / 'lingue' / f'{lingua}.json') for lingua in ('en', 'de')}
     righe = controlla_numeri(cataloghi)
     if not righe:
         print('Numeri: tutte le traduzioni tornano')
+    else:
+        print(f'Numeri: {len(righe)} frasi non tornano')
+        for riga in righe:
+            print(riga)
+    pagine = controlla_decimali_inglesi()
+    if not pagine:
+        print('Decimali: nelle pagine inglesi non resta nessuna virgola')
         return
-    print(f'Numeri: {len(righe)} frasi non tornano')
-    for riga in righe:
+    print(f'Decimali: {len(pagine)} pagine inglesi hanno una virgola')
+    for riga in pagine:
         print(riga)
 
 
@@ -1065,6 +1126,8 @@ def costruisci(prova):
             testo = metti_blocco(testo, blocco_lingue(config, voce, lingua))
             if sottocartella:
                 testo = aggiungi_catalogo(testo, lingua, voce['file'])
+            if lingua == 'en':
+                testo = decimali_inglesi(testo)
             if lingua == 'it':
                 destinazione = QUI / voce['file']
             else:
